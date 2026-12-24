@@ -141,7 +141,7 @@ function loadData(){
 }
 function showLoading(){
   var sk='<div class="lc-skel">'+Array(8).join('<i></i>')+'</div>';
-  ['kpis','skudist','platformBody','tableHost','directionBody','skumonthBody','topBody','gapsBody','sourcesBody','governanceBody'].forEach(function(id){
+  ['kpis','skudist','platformBody','tableHost','skumonthBody','topBody','sourcesBody','governanceBody'].forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     el.classList.remove('is-empty');
     el.innerHTML=sk;
@@ -149,7 +149,7 @@ function showLoading(){
 }
 function showError(msg){
   var html='<div class="lc-state err"><div class="t">数据加载失败</div><div class="d">'+esc(msg)+' · 请检查网络后重试</div><span class="x" data-retry="1">重试</span></div>';
-  ['kpis','skudist','platformBody','tableHost','directionBody','skumonthBody','topBody','gapsBody','sourcesBody','governanceBody'].forEach(function(id){
+  ['kpis','skudist','platformBody','tableHost','skumonthBody','topBody','sourcesBody','governanceBody'].forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     el.classList.remove('is-empty');
     el.innerHTML=html;
@@ -330,7 +330,7 @@ function renderSkuMonth(){
   });
   var html='<div class="matrix"><div class="mrow h"><span class="mlab">SKU线</span>';
   months.forEach(function(m){
-    html+='<span class="mcol'+(STATE.month===m?' sel':'')+'" data-set="month" data-val="'+attr(m)+'" data-tip="按月筛选：'+esc(m)+'">'+esc(m.slice(5))+'月</span>';
+    html+='<span class="mcol'+(STATE.month===m?' sel':'')+'" data-set="month" data-val="'+attr(m)+'" data-tip="按月筛选：'+esc(m)+'">'+esc(m.slice(5))+'</span>';
   });
   html+='<span class="mtot" style="text-align:right">合计</span></div>';
   skus.forEach(function(s){
@@ -471,11 +471,11 @@ function renderGovernance(){
   host.innerHTML=html;
 }
 function renderStaticModules(){
-  renderGaps();renderSources();renderGovernance();
+  renderSources();renderGovernance();
 }
 function renderDataModules(){
   if(!DATA)return;
-  renderKpis();renderSkuDist();renderPlatform();renderDirection();renderSkuMonth();renderTop();renderTable();
+  renderKpis();renderSkuDist();renderPlatform();renderSkuMonth();renderTop();renderTable();
   updateSb();
 }
 
@@ -624,7 +624,7 @@ function sbAttach(cardId,elId){
   sync();
 }
 function updateSb(){
-  var map=[['m-governance','governanceBody'],['m-skudist','skudist'],['m-platform','platformBody'],['m-table','tableHost'],['m-direction','directionBody'],['m-skumonth','skumonthBody'],['m-top','topBody'],['m-gaps','gapsBody'],['m-sources','sourcesBody']];
+  var map=[['m-governance','governanceBody'],['m-skudist','skudist'],['m-platform','platformBody'],['m-table','tableHost'],['m-skumonth','skumonthBody'],['m-top','topBody'],['m-sources','sourcesBody']];
   map.forEach(function(p){sbAttach(p[0],p[1]);});
   // force sync of existing bars by scroll event/refresh: call sync on bars? use scrollHeight change triggers; simply re-fire resize-less: set class removed.
   setTimeout(function(){
