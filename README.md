@@ -6,7 +6,7 @@
 - 覆盖 2026-06-01 至 2026-12-22 的已发布种草内容，一行一个内容素材单元，按内容链接（笔记 ID）去重。
 - 品牌市场 205 条 + 切果NOW 34 条（切果NOW 独立口径，不混入五条品牌 SKU 线合计）。
 - 页面运行时会以 `data.json?t=时间戳` 重新拉取数据；更新 `data.json` 并推送后，刷新页面即显示最新版本，不会使用旧缓存。
-- 数据台账与缺口见页面「数据缺口与补法」卡和主表 xlsx（`files/asset-library-v0.2.xlsx`）。
+- 数据台账与缺口见主表 xlsx（`files/asset-library-v0.2.xlsx`，sheet 09_数据缺口与补法）。
 
 ## 月更/更新方式
 1. 更新主表数据后，重新生成 `data.json`（同时更新 `meta.version` / `meta.asOf` / `meta.generated`）。
