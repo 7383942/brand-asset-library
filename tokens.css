@@ -1,0 +1,97 @@
+/* 乐纯 UI · Design Tokens（唯一定义源，页面只 import，不要各自复制改）
+   版本：1.1 · 2026-12-01（只补了一条内容规则，变量未变） */
+:root{
+  /* 底色与分隔 */
+  --lc-bg:#fff;
+  --lc-gutter:#e6e6e6;      /* 模块之间 3px 沟槽 */
+  --lc-line:#eeeeee;        /* 行分隔线 */
+  --lc-line-strong:#e0e3eb; /* 控件描边 */
+  --lc-hover:#f0f3fa;       /* 行/按钮 hover */
+  --lc-active:#e8ebf2;      /* 按下/展开 */
+
+  /* 文字 */
+  --lc-ink:#131722;
+  --lc-ink-2:#434651;
+  --lc-ink-3:#787b86;
+  --lc-ink-4:#b2b5be;
+
+  /* 语义 */
+  --lc-up:#089981;          /* 好 */
+  --lc-down:#f23645;        /* 差 */
+  --lc-accent:#2962ff;      /* 选中/排序激活 */
+  --lc-warn:#f0a020;
+
+  /* 尺寸 */
+  --lc-radius:6px;          /* 卡片 */
+  --lc-radius-ctl:4px;      /* 控件 */
+  --lc-gap:3px;
+  --lc-head-h:34px;         /* 面板头 */
+  --lc-row-h:24px;          /* 数据行 */
+  --lc-font:11px;           /* 正文 */
+  --lc-font-sm:10px;
+  --lc-font-xs:9px;
+
+  /* 字体 */
+  --lc-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  --lc-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+html,body{height:100%;margin:0;overflow:hidden;background:var(--lc-gutter);color:var(--lc-ink);font:var(--lc-font)/1.35 var(--lc-sans)}
+*,*::before,*::after{box-sizing:border-box;font-variant-numeric:tabular-nums}
+
+/* 卡片 */
+.lc-card{background:var(--lc-bg);border-radius:var(--lc-radius);padding:8px 10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.lc-card>header{display:flex;align-items:center;gap:6px;flex:0 0 var(--lc-head-h);margin:-8px -10px 6px;padding:0 10px;border-bottom:1px solid var(--lc-line);min-width:0}
+.lc-title{font-size:13px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.lc-sub{margin-left:auto;flex:0 0 auto;white-space:nowrap;font-size:var(--lc-font-sm);color:var(--lc-ink-4);padding:2px 5px;margin-right:-5px;border-radius:3px;cursor:pointer}
+.lc-sub:hover{background:var(--lc-hover);color:var(--lc-ink-2)}
+
+/* 模块 tab：下划线，不换粗体（换粗会推移） */
+.lc-tabs{display:flex;align-items:center;gap:12px;margin-left:12px;flex:0 0 auto}
+.lc-tab{position:relative;height:var(--lc-head-h);min-width:44px;display:flex;align-items:center;justify-content:center;font-size:var(--lc-font);color:var(--lc-ink-3);cursor:pointer;user-select:none;white-space:nowrap}
+.lc-tab:hover{color:var(--lc-ink-2)}
+.lc-tab.on{color:var(--lc-ink)}
+.lc-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lc-ink)}
+
+/* 表头排序 */
+.lc-th{cursor:pointer;user-select:none;text-align:right;white-space:nowrap}
+.lc-th:hover{color:var(--lc-ink-2)}
+.lc-th.on{color:var(--lc-accent);font-weight:600}
+
+/* 提示气泡 */
+.lc-tip{position:fixed;z-index:80;background:var(--lc-ink);color:#fff;font-size:var(--lc-font-sm);line-height:1;padding:5px 7px;border-radius:var(--lc-radius-ctl);pointer-events:none;opacity:0;transition:opacity .1s;white-space:nowrap}
+.lc-tip.on{opacity:1}
+
+/* 滚动条：必须自绘，原生一律 0 宽 */
+.lc-scroll{overflow-y:auto;overflow-x:hidden;-ms-overflow-style:none;scrollbar-width:none}
+.lc-scroll::-webkit-scrollbar{width:0!important;height:0!important}
+
+/* ───────── 状态：空 / 加载 / 错误 ─────────
+   原则：模块没有数据时，不允许留白、不允许显示 0，必须显式说明为什么空。 */
+.lc-state{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center}
+.lc-state .t{font-size:11px;color:var(--lc-ink-3)}
+.lc-state .d{font-size:10px;color:var(--lc-ink-4);line-height:1.5;max-width:260px}
+.lc-state .x{font-size:10px;color:var(--lc-accent);cursor:pointer;border-radius:3px;padding:2px 6px}
+.lc-state .x:hover{background:var(--lc-hover)}
+.lc-state.err .t{color:var(--lc-down)}
+
+/* 加载：骨架行，保持与真实行同高，避免跳动 */
+.lc-skel{display:flex;flex-direction:column;gap:0}
+.lc-skel i{display:block;height:var(--lc-row-h);border-bottom:1px solid var(--lc-line);position:relative;overflow:hidden}
+.lc-skel i::after{content:"";position:absolute;inset:6px 0;background:#f4f5f7;border-radius:3px;animation:lc-pulse 1.2s ease-in-out infinite}
+@keyframes lc-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* ───────── 响应式 ─────────
+   ≥1440 四列；1200–1439 三列（把最窄列收到第二行）；
+   <1200 两列；<900 单列并允许页面整体滚动。 */
+.lc-grid{display:grid;gap:var(--lc-gap);grid-template-columns:250px minmax(0,1fr) 270px 196px}
+@media (max-width:1439px){
+  .lc-grid{grid-template-columns:220px minmax(0,1fr) 240px}
+}
+@media (max-width:1199px){
+  .lc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:899px){
+  html,body{overflow:auto}
+  .lc-grid{grid-template-columns:minmax(0,1fr)}
+}
