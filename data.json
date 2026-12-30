@@ -37,9 +37,11 @@
   "contentTypeCovered": 226,
   "reportedCovered": 162,
   "linkCovered": 239,
-  "linkMode": "original-link-recorded",
+  "linkMode": "pgy-fresh-link",
   "linkUpdated": "2026-12-30",
-  "videosEmbedded": 23
+  "videosEmbedded": 23,
+  "linkUpdatedCount": 130,
+  "linkUnresolvedCount": 6
  },
  "rows": [
   {
@@ -60,7 +62,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3a51840000000008025bfc?xsec_token=ABhYCeIW0BGdBwULQ9IavW_2uWKBl0bTc6BBOTs3OE3eg=&xsec_source=pc_user",
+   "url": "https://www.xiaohongshu.com/explore/6a3a51840000000008025bfc?xsec_token=MBrtdSq83x1exzMTOjwTmmkQIbwMmaNGZ2xIJBozD1V1E=&xsec_source=pc_pgy",
    "title": "工位直推，冰凉酸甜，涂贝果",
    "direction": null,
    "costK": 0.0,
@@ -85,7 +87,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-22;2026-06-23",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3a51840000000008025bfc?xsec_token=ABhYCeIW0BGdBwULQ9IavW_2uWKBl0bTc6BBOTs3OE3eg=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "工位的酸甜我先品为鉴🧊"
   },
   {
    "id": "YT-202606-002",
@@ -105,7 +112,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3a5246000000000f01de03?xsec_token=ABhYCeIW0BGdBwULQ9IavW_8JI4I8c5kwYstOxYWELqaY=&xsec_source=pc_user",
+   "url": "https://www.xiaohongshu.com/explore/6a3a5246000000000f01de03?xsec_token=MBrtdSq83x1exzMTOjwTmmkTLCjZIRBtd0It3LNjzqkLg=&xsec_source=pc_pgy",
    "title": "管理期邪修，直推，夹贝果",
    "direction": null,
    "costK": 252.0,
@@ -130,7 +137,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3a5246000000000f01de03?xsec_token=ABhYCeIW0BGdBwULQ9IavW_8JI4I8c5kwYstOxYWELqaY=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "管理期邪修，请把这口冰凉山楂厚奶堡炫嘴里"
   },
   {
    "id": "YT-202606-003",
@@ -150,7 +162,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3b5948000000001101b82f?app_platform=ios&app_version=9.3&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBEKWJBfX6MOV_yRC4WNvSlGvphLBTR1DCoBBbAQ4Li7A=&author_share=1&xhsshare=CopyLink&shareRedId=N0pGMEVKPDk2NzUyOTgwNjY0OTc3OTs5&apptime=1782299988&share_id=db53925542c842b9b0045984f6b673fa&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3b5948000000001101b82f?xsec_token=MB4CzPw9KdIfmESQXlgOQjp7nNwyhPmU1Mj92UhAZhRz4=&xsec_source=pc_pgy",
    "title": "减脂人一日三餐，吃的干净真的会瘦",
    "direction": null,
    "costK": 0.0,
@@ -175,7 +187,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-23;2026-06-24",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3b5948000000001101b82f?app_platform=ios&app_version=9.3&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBEKWJBfX6MOV_yRC4WNvSlGvphLBTR1DCoBBbAQ4Li7A=&author_share=1&xhsshare=CopyLink&shareRedId=N0pGMEVKPDk2NzUyOTgwNjY0OTc3OTs5&apptime=1782299988&share_id=db53925542c842b9b0045984f6b673fa&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "减脂人一日三餐｜吃的干净真的会瘦🍃"
   },
   {
    "id": "YT-202606-004",
@@ -195,7 +212,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3bdab5000000001101f612?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBD2fT3mydRNEy9fwf4FN8YTG-WkahoYbKUpP2X94ZuOE=&author_share=1&xhsshare=CopyLink&shareRedId=ODgyMjhJN0s2NzUyOTgwNjczOTc9OzdM&apptime=1782357149&share_id=dda9ab0a78ac444b967a07d35d17d1a2&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3bdab5000000001101f612?xsec_token=MB4CzPw9KdIfmESQXlgOQjp3sQecpsrO2iwXzMRlLXjo4=&xsec_source=pc_pgy",
    "title": "vlog搬家的日常一天吃什么，高碳饮食表情",
    "direction": null,
    "costK": 0.0,
@@ -220,7 +237,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-24;2026-06-25",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3bdab5000000001101f612?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBD2fT3mydRNEy9fwf4FN8YTG-WkahoYbKUpP2X94ZuOE=&author_share=1&xhsshare=CopyLink&shareRedId=ODgyMjhJN0s2NzUyOTgwNjczOTc9OzdM&apptime=1782357149&share_id=dda9ab0a78ac444b967a07d35d17d1a2&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog | 馒头仙人的快碳高蛋白"
   },
   {
    "id": "YT-202606-005",
@@ -240,7 +262,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3bbfd9000000001c0244ef?app_platform=ios&app_version=9.19.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBocfFxQXk_RNR2ZIYoVZPnQiMy_MgaPVeCqr0vzBfxFw=&author_share=1&xhsshare=WeixinSession&shareRedId=N0k0NEc-Nj42NzUyOTgwNjY4OTdHOj5C&apptime=1782307151&share_id=a9a31305bf714e169719ab14f5319a20&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3bbfd9000000001c0244ef?xsec_token=MB4CzPw9KdIfmESQXlgOQjp5SAce118byi3Qklftu21lY=&xsec_source=pc_pgy",
    "title": "直推特写，甜品蛋糕替代",
    "direction": null,
    "costK": 161.0,
@@ -265,7 +287,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3bbfd9000000001c0244ef?app_platform=ios&app_version=9.19.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBocfFxQXk_RNR2ZIYoVZPnQiMy_MgaPVeCqr0vzBfxFw=&author_share=1&xhsshare=WeixinSession&shareRedId=N0k0NEc-Nj42NzUyOTgwNjY4OTdHOj5C&apptime=1782307151&share_id=a9a31305bf714e169719ab14f5319a20&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "在小象买的报恩酸奶"
   },
   {
    "id": "YT-202606-006",
@@ -285,7 +312,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3cf9f600000000070113de?app_platform=ios&app_version=9.34.3&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBFNHjnjCek6b5gVcrRtLfnU9lw4F9hIYaS3s49qS8isA=&author_share=1&xhsshare=CopyLink&shareRedId=Nz05NTc-OUI7TD05Tj8yR0s0Ojo1PDs-&apptime=1782383138&share_id=cf3d2f59dc714248bec633fc3f1a7df8&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3cf9f600000000070113de?xsec_token=MB1dPPMR2APmAgsj2v1f0tFqfcN20jsPSJQxmrLG39VZI=&xsec_source=pc_pgy",
    "title": "健身房场景，练后补给",
    "direction": null,
    "costK": 0.0,
@@ -310,7 +337,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-24;2026-06-25",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3cf9f600000000070113de?app_platform=ios&app_version=9.34.3&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBFNHjnjCek6b5gVcrRtLfnU9lw4F9hIYaS3s49qS8isA=&author_share=1&xhsshare=CopyLink&shareRedId=Nz05NTc-OUI7TD05Tj8yR0s0Ojo1PDs-&apptime=1782383138&share_id=cf3d2f59dc714248bec633fc3f1a7df8&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "156/100 练后补给全靠小象超市乐纯酸奶"
   },
   {
    "id": "YT-202606-007",
@@ -330,7 +362,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3bbe3d000000000803cc2a?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBMnq8AhSAA-w-4pYZQ2atqBy_OAs_4TnDsp7sHohGvtk=&author_share=1&xhsshare=WeixinSession&shareRedId=N0k3MkU5Rk02NzUyOTgwNjc7OTg3R0xC&apptime=1782300229&share_id=029857c9daf84b76af20ed4b1bb9f370&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3bbe3d000000000803cc2a?xsec_token=MB4CzPw9KdIfmESQXlgOQjp17Ywr6kjodPjrZG4_ms4gM=&xsec_source=pc_pgy",
    "title": "小象超市平价必买清单，管理期如何选择",
    "direction": null,
    "costK": 186.0,
@@ -355,7 +387,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3bbe3d000000000803cc2a?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBMnq8AhSAA-w-4pYZQ2atqBy_OAs_4TnDsp7sHohGvtk=&author_share=1&xhsshare=WeixinSession&shareRedId=N0k3MkU5Rk02NzUyOTgwNjc7OTg3R0xC&apptime=1782300229&share_id=029857c9daf84b76af20ed4b1bb9f370&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "🔥小象超市平价必买清单❗️管理期如何选择"
   },
   {
    "id": "YT-202606-008",
@@ -375,7 +412,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a3bb2860000000006034e9d?xsec_token=AB_eDNJfNB7Roycyv-YePI6FIcPl660Fox1dG65izHtqQ=&xsec_source=pc_user",
+   "url": "https://www.xiaohongshu.com/explore/6a3bb2860000000006034e9d?xsec_token=MB4CzPw9KdIfmESQXlgOQjp9110FvdnvIGArI4Q-O6KvY=&xsec_source=pc_pgy",
    "title": "下班vlog，沉浸式晚间做饭日常",
    "direction": null,
    "costK": 214.0,
@@ -400,7 +437,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3bb2860000000006034e9d?xsec_token=AB_eDNJfNB7Roycyv-YePI6FIcPl660Fox1dG65izHtqQ=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "下班vlog｜i人沉浸式晚间の做饭日常"
   },
   {
    "id": "YT-202606-009",
@@ -420,7 +462,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3c87ba0000000006037570?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBUFyJKc3u-5iPYr_aV9zH9RPUhoS9g97tN-5MUDlpjsM=&author_share=1&xhsshare=CopyLink&shareRedId=ODZDNjM4O0s2NzUyOTgwNjY0OTdFOTpO&apptime=1782431367&share_id=b6741f159f5340b69fb6af8b6f4cbf6e",
+   "url": "https://www.xiaohongshu.com/explore/6a3c87ba0000000006037570?xsec_token=MB1dPPMR2APmAgsj2v1f0tFnFrPQ81KS6_8IiUC3pkuDA=&xsec_source=pc_pgy",
    "title": "适合打工人维持低体重的妙招，说到高蛋白干净饮食，搭配日常运动场景图",
    "direction": null,
    "costK": 248.0,
@@ -445,7 +487,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3c87ba0000000006037570?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBUFyJKc3u-5iPYr_aV9zH9RPUhoS9g97tN-5MUDlpjsM=&author_share=1&xhsshare=CopyLink&shareRedId=ODZDNjM4O0s2NzUyOTgwNjY0OTdFOTpO&apptime=1782431367&share_id=b6741f159f5340b69fb6af8b6f4cbf6e",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "一些适合打工人维持低体重的小妙招（亲测版"
   },
   {
    "id": "YT-202606-010",
@@ -465,7 +512,7 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3ceaa5000000000803fbc1?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CB1SYAg0060iXqLB0nwQnJ36VNPzg1wsYjQyESuUebiWY=&author_share=1&xhsshare=WeixinSession&shareRedId=N0dFNUU2OU46TEZFSkowSDs7PTw7NThA&apptime=1782378293&share_id=324585f87b1342eeaacfa47f61dc6eb8&code=2FmXz0qfG7y&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3ceaa5000000000803fbc1?xsec_token=MB1dPPMR2APmAgsj2v1f0tFlvKzdtqJ2UqDKRaFprL6F4=&xsec_source=pc_pgy",
    "title": "瘦的吃饭方式，原生粗糙图，搭配其他一日三餐",
    "direction": null,
    "costK": 0.0,
@@ -490,7 +537,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-06-24;2026-06-25",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3ceaa5000000000803fbc1?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CB1SYAg0060iXqLB0nwQnJ36VNPzg1wsYjQyESuUebiWY=&author_share=1&xhsshare=WeixinSession&shareRedId=N0dFNUU2OU46TEZFSkowSDs7PTw7NThA&apptime=1782378293&share_id=324585f87b1342eeaacfa47f61dc6eb8&code=2FmXz0qfG7y&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "终于知道我为什么瘦了（坦白局"
   },
   {
    "id": "YT-202606-011",
@@ -510,7 +562,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3dc57e000000001101e3e3?app_platform=android&ignoreEngage=true&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBirItRNeJWTnsjcsbZgofTWxhfBsJ6y1rNZj3WpximAI=&author_share=1&xhsshare=CopyLink&shareRedId=OD05QUU7NT02NzUyOTgwNjc7OTg6OjtN&apptime=1782445185&share_id=86a4249914d14c348fe500c0f9eea0ac&share_channel=copy_link&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a3dc57e000000001101e3e3?xsec_token=MB7FZJe7dEjW7VNAzrKaWZmcj3edJYnN_EtBWhFro0wbM=&xsec_source=pc_pgy",
    "title": "单品测评",
    "direction": null,
    "costK": 0.0,
@@ -535,7 +587,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-25;2026-06-26",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3dc57e000000001101e3e3?app_platform=android&ignoreEngage=true&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBirItRNeJWTnsjcsbZgofTWxhfBsJ6y1rNZj3WpximAI=&author_share=1&xhsshare=CopyLink&shareRedId=OD05QUU7NT02NzUyOTgwNjc7OTg6OjtN&apptime=1782445185&share_id=86a4249914d14c348fe500c0f9eea0ac&share_channel=copy_link&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "乐纯仙楂干噎酸奶热量测评（附口感测评）"
   },
   {
    "id": "YT-202606-012",
@@ -555,7 +612,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3d0978000000000701086c?note_flow_source=wechat&xsec_token=CBhXFCb4qdamkB0VKKwpjWeCChYC-ktUl73j40Au_nH3Q=",
+   "url": "https://www.xiaohongshu.com/explore/6a3d0978000000000701086c?xsec_token=MB7FZJe7dEjW7VNAzrKaWZmfqqfYrBLZ867Rqm0iUbcT0=&xsec_source=pc_pgy",
    "title": "大学生控制饮食一天吃什么，宿舍场景，vlog",
    "direction": null,
    "costK": 794.0,
@@ -580,7 +637,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3d0978000000000701086c?note_flow_source=wechat&xsec_token=CBhXFCb4qdamkB0VKKwpjWeCChYC-ktUl73j40Au_nH3Q=",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "控制饮食day22🍞宅寝^^期末周来也"
   },
   {
    "id": "YT-202606-013",
@@ -600,7 +662,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a3ce90d00000000080246ca?note_flow_source=wechat&xsec_token=CB0CqcGlezrlWOfmSNcXu0FygW-gF2Wj_8wX86pxPcYZI=",
+   "url": "https://www.xiaohongshu.com/explore/6a3ce90d00000000080246ca?xsec_token=MB1dPPMR2APmAgsj2v1f0tFtdlpu3v6cw03-BCnVcGLH0=&xsec_source=pc_pgy",
    "title": "宿舍自制vlog，冰爽糯叽叽酸奶小方",
    "direction": null,
    "costK": 156.0,
@@ -625,7 +687,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3ce90d00000000080246ca?note_flow_source=wechat&xsec_token=CB0CqcGlezrlWOfmSNcXu0FygW-gF2Wj_8wX86pxPcYZI=",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "Vlog｜宿舍夏日小甜品之冰爽糯叽叽酸奶小方～"
   },
   {
    "id": "YT-202606-014",
@@ -645,7 +712,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a3f3d270000000006035b69?app_platform=ios&app_version=9.35&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBHCZQNOFCLD-JDpKM--n1lE3tiz1rF2eHEOLakJIZoF4=&author_share=1&xhsshare=CopyLink&shareRedId=N0pEMTw8OEA2NzUyOTgwNjY0OTc9Rzo9&apptime=1782554331&share_id=5dfcbfff810c4a68ab855757867f1b0b",
+   "url": "https://www.xiaohongshu.com/explore/6a3f3d270000000006035b69?xsec_token=MBa-KxJJMwhkaISoWU4WvmzGwruGwhIw26VA0sZfs2w7w=&xsec_source=pc_pgy",
    "title": "一日吃播，vlog，干噎酸奶直接吃+夹麻薯",
    "direction": null,
    "costK": 0.0,
@@ -670,7 +737,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-26;2026-06-27",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a3f3d270000000006035b69?app_platform=ios&app_version=9.35&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBHCZQNOFCLD-JDpKM--n1lE3tiz1rF2eHEOLakJIZoF4=&author_share=1&xhsshare=CopyLink&shareRedId=N0pEMTw8OEA2NzUyOTgwNjY0OTc9Rzo9&apptime=1782554331&share_id=5dfcbfff810c4a68ab855757867f1b0b",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "吃的干干净净也是吃的干净"
   },
   {
    "id": "YT-202606-015",
@@ -690,7 +762,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a40a6ec000000001603ff7c?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBsd3VBROqA44asgx4IWk3ZZ7TvyQA-W_V3uG5Xx1oFgg=&author_share=1&xhsshare=WeixinSession&shareRedId=ODk3RjQ9Rk82NzUyOTgwNjc8OThJPjlM&apptime=1782637543&share_id=90a61b8543f846e3a25f5896f5719270&code=6xet6B2FYDb&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a40a6ec000000001603ff7c?xsec_token=MBck34IZTfgHeiXUiuB78lFeI40JoI4adhy5iEVjgjn2E=&xsec_source=pc_pgy",
    "title": "做饭vlog，干噎酸奶版山楂猕猴桃三明治",
    "direction": null,
    "costK": 0.0,
@@ -715,7 +787,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-27;2026-06-28",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a40a6ec000000001603ff7c?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBsd3VBROqA44asgx4IWk3ZZ7TvyQA-W_V3uG5Xx1oFgg=&author_share=1&xhsshare=WeixinSession&shareRedId=ODk3RjQ9Rk82NzUyOTgwNjc8OThJPjlM&apptime=1782637543&share_id=90a61b8543f846e3a25f5896f5719270&code=6xet6B2FYDb&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "一人食记🍒｜干噎酸奶版山楂猕猴桃三明治"
   },
   {
    "id": "YT-202606-016",
@@ -735,7 +812,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a3f88ee0000000007013b4b?source=webshare&xhsshare=pc_web&xsec_token=ABKK8AVJUPHxYEdN8_0Bh2H9m0EdPw3q5GiGedAguaPQ8=&xsec_source=pc_share",
+   "url": "https://www.xiaohongshu.com/explore/6a3f88ee0000000007013b4b?xsec_token=MBa-KxJJMwhkaISoWU4WvmzBG12J1TLGdGtziC_Cm-mnY=&xsec_source=pc_pgy",
    "title": "已瘦30斤！小象超市自用减脂低卡好物合集",
    "direction": null,
    "costK": 939.0,
@@ -760,7 +837,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a3f88ee0000000007013b4b?source=webshare&xhsshare=pc_web&xsec_token=ABKK8AVJUPHxYEdN8_0Bh2H9m0EdPw3q5GiGedAguaPQ8=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "已瘦30斤！！小象超市自用减脂低卡好物！"
   },
   {
    "id": "YT-202606-017",
@@ -780,7 +862,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "http://xhslink.com/o/33dZyRAadBz",
+   "url": "https://www.xiaohongshu.com/explore/6a40ba330000000008024515?xsec_token=MBck34IZTfgHeiXUiuB78lFTcBvUXAtkeSA4GZD1LQ3Tw=&xsec_source=pc_pgy",
    "title": "夏日宅家必买零食合集",
    "direction": null,
    "costK": 0.0,
@@ -805,7 +887,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-27;2026-06-28",
-   "note": null
+   "note": null,
+   "oldUrl": "http://xhslink.com/o/33dZyRAadBz",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "🔥小象超市挖到宝！夏日宅家必买零食分享！"
   },
   {
    "id": "YT-202606-018",
@@ -825,7 +912,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a4238920000000017008814?source=webshare&xhsshare=pc_web&xsec_token=ABbqaVJIHg-uL11oe2eklM1DK3Uo8IbvH38yvGDJsvTps=&xsec_source=pc_share",
+   "url": "https://www.xiaohongshu.com/explore/6a4238920000000017008814?xsec_token=MBeH_cec95WHQ_y93fhlkt47ixH1fINMaJiiTG_Wv0qoE=&xsec_source=pc_pgy",
    "title": "沉浸式吃朴朴爆火小甜品，干噎酸奶直接吃+夹馒头",
    "direction": null,
    "costK": 0.0,
@@ -850,7 +937,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-28;2026-06-29",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a4238920000000017008814?source=webshare&xhsshare=pc_web&xsec_token=ABbqaVJIHg-uL11oe2eklM1DK3Uo8IbvH38yvGDJsvTps=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "沉浸式吃吃朴朴爆火小甜品～🍵"
   },
   {
    "id": "YT-202606-019",
@@ -870,7 +962,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a4126eb00000000220182c6?app_platform=ios&app_version=8.97.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBsr0cA0JQTwgpSZLWNIKxqLOtgBP8gkyXb1Z51pCMJEA=&author_share=1&xhsshare=WeixinSession&shareRedId=OD84NzdGOUo2NzUyOTgwNjk6OTo1OzlO&apptime=1782655271&share_id=287d3f69befe410aba9077838e345d1c&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a4126eb00000000220182c6?xsec_token=MBDorVAIb6zLUX2b0IPR7PHhwvTypD7w5-QemgGq8m0eA=&xsec_source=pc_pgy",
    "title": "38岁一日吃练vlog，早餐结合酸奶，练后单独吃酸奶",
    "direction": null,
    "costK": 394.0,
@@ -895,7 +987,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a4126eb00000000220182c6?app_platform=ios&app_version=8.97.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBsr0cA0JQTwgpSZLWNIKxqLOtgBP8gkyXb1Z51pCMJEA=&author_share=1&xhsshare=WeixinSession&shareRedId=OD84NzdGOUo2NzUyOTgwNjk6OTo1OzlO&apptime=1782655271&share_id=287d3f69befe410aba9077838e345d1c&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "Vlog｜吃练日记：能让你感到幸福的就是好东西"
   },
   {
    "id": "YT-202606-020",
@@ -915,7 +1012,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a4219ba0000000011012b89?xsec_token=MBeH_cec95WHQ_y93fhlkt40SbLbIffJZBj2t0o6gs2Gg=&xsec_source=pc_pgy",
+   "url": "https://www.xiaohongshu.com/explore/6a4219ba0000000011012b89?xsec_token=MBeH_cec95WHQ_y93fhlkt49ojzMPNX4atrlDkGhg6R_w=&xsec_source=pc_pgy",
    "title": "生产管理一日三餐",
    "direction": null,
    "costK": 0.0,
@@ -940,7 +1037,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-28;2026-06-29",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a4219ba0000000011012b89?xsec_token=MBeH_cec95WHQ_y93fhlkt40SbLbIffJZBj2t0o6gs2Gg=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "Day33｜155 42.2小基数管理期一天吃什么"
   },
   {
    "id": "YT-202606-021",
@@ -960,7 +1062,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a41ef7300000000080251b6?source=webshare&xhsshare=pc_web&xsec_token=CB6V-4qDJyExnLrE4LhWRSdLW8KphZRHcOMWXL_eLcEdA=&xsec_source=pc_share",
+   "url": "https://www.xiaohongshu.com/explore/6a41ef7300000000080251b6?xsec_token=MBDorVAIb6zLUX2b0IPR7PHjDVL1RdGkoDZLFpEml9M6g=&xsec_source=pc_pgy",
    "title": "身材管理饮食DIY，酒酿小圆子酸奶冰沙",
    "direction": null,
    "costK": 0.0,
@@ -985,7 +1087,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": "2026-06-28;2026-06-29",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a41ef7300000000080251b6?source=webshare&xhsshare=pc_web&xsec_token=CB6V-4qDJyExnLrE4LhWRSdLW8KphZRHcOMWXL_eLcEdA=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "我的食欲稳定碗"
   },
   {
    "id": "YT-202606-022",
@@ -1005,7 +1112,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a40afb8000000001c0254e8?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBzk8h_2V2oYlvXG1bEWxRK-PPdVf5k-z-hiiGah7jdCY=&author_share=1&xhsshare=CopyLink&shareRedId=ODdFQTo8Rj02NzUyOTgwNjg0OTlFNUc-&apptime=1782642488&share_id=c0eecbf6138a4cf88d2313a6d109e14a&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a40afb8000000001c0254e8?xsec_token=MBck34IZTfgHeiXUiuB78lFXCMVM4pzixlyXzN7INb70A=&xsec_source=pc_pgy",
    "title": "volg自制干噎酸奶冰浆",
    "direction": null,
    "costK": 823.0,
@@ -1030,7 +1137,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a40afb8000000001c0254e8?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBzk8h_2V2oYlvXG1bEWxRK-PPdVf5k-z-hiiGah7jdCY=&author_share=1&xhsshare=CopyLink&shareRedId=ODdFQTo8Rj02NzUyOTgwNjg0OTlFNUc-&apptime=1782642488&share_id=c0eecbf6138a4cf88d2313a6d109e14a&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "管理期嘴馋🍧这个干噎酸奶冰浆给我救回来了"
   },
   {
    "id": "YT-202606-023",
@@ -1050,7 +1162,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a40f4be00000000200384d0?source=webshare&xhsshare=pc_web&xsec_token=AB6gJTYfJwtczdTf9e_5njjFvGa18osahNNnbfTnbevVo=&xsec_source=pc_share",
+   "url": "https://www.xiaohongshu.com/explore/6a40f4be00000000200384d0?xsec_token=MBck34IZTfgHeiXUiuB78lFaqOQzcQ9wPLewqVoC8Xj4g=&xsec_source=pc_pgy",
    "title": "我不是没钱我在减脂，大学生宿舍场景，一天吃什么，一天生活vlog，玩梗",
    "direction": null,
    "costK": 912.0,
@@ -1075,7 +1187,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a40f4be00000000200384d0?source=webshare&xhsshare=pc_web&xsec_token=AB6gJTYfJwtczdTf9e_5njjFvGa18osahNNnbfTnbevVo=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "我不是没钱我在减脂｜今日热量约1500"
   },
   {
    "id": "YT-202606-024",
@@ -1140,7 +1257,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a410bdf0000000021023860?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBBotXt2An43WLj4DcAeii1-_TDEh9nNbQOq9r3v4Y12M=&author_share=1&xhsshare=CopyLink&shareRedId=N0ozQzs5Nj82NzUyOTgwNjc1OTpFNjg-&apptime=1782660326&share_id=0d04a6a9424a47de88691f2071ac3b17&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a410bdf0000000021023860?xsec_token=MBDorVAIb6zLUX2b0IPR7PHq9SnLW_nWPiAqlNr7H_b0k=&xsec_source=pc_pgy",
    "title": "Vlog/朴朴超市烘焙甜品合集，酸奶单独吃+夹厚面包",
    "direction": null,
    "costK": 476.0,
@@ -1165,7 +1282,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a410bdf0000000021023860?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBBotXt2An43WLj4DcAeii1-_TDEh9nNbQOq9r3v4Y12M=&author_share=1&xhsshare=CopyLink&shareRedId=N0ozQzs5Nj82NzUyOTgwNjc1OTpFNjg-&apptime=1782660326&share_id=0d04a6a9424a47de88691f2071ac3b17&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "Vlog/朴朴超市的快乐我懂了..."
   },
   {
    "id": "YT-202606-026",
@@ -1210,7 +1332,10 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "linkStatus": "unresolved",
+   "linkUpdatedAt": "2026-12-30",
+   "oldUrl": "https://www.xiaohongshu.com/user/profile/68bd731700000000190169f9"
   },
   {
    "id": "YT-202606-027",
@@ -1230,7 +1355,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a41e1a3000000001503dfe4?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBDe7rT8LY8KOyCaCN46iC3u34Q9L6A2M-fG9ZeNMehVQ=&author_share=1&xhsshare=CopyLink&shareRedId=N0w1MTRLN0w2NzUyOTgwNjY0OThJNThN&apptime=1782731890&share_id=b7e27e9d8016476ba9f6c91e0c7a9eb8&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a41e1a3000000001503dfe4?xsec_token=MBDorVAIb6zLUX2b0IPR7PHpB1KsqcIXf_uUlMH0ZsvkM=&xsec_source=pc_pgy",
    "title": "朴朴超市红黑榜清单",
    "direction": null,
    "costK": 211.0,
@@ -1255,7 +1380,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a41e1a3000000001503dfe4?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBDe7rT8LY8KOyCaCN46iC3u34Q9L6A2M-fG9ZeNMehVQ=&author_share=1&xhsshare=CopyLink&shareRedId=N0w1MTRLN0w2NzUyOTgwNjY0OThJNThN&apptime=1782731890&share_id=b7e27e9d8016476ba9f6c91e0c7a9eb8&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "🔥被网友种草朴朴超市夯到爆的吃吃喝喝！"
   },
   {
    "id": "YT-202606-028",
@@ -1275,7 +1405,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a42333600000000060312b7?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBM1Zt6w8OmF9Z6mq-yrWHPW03HmjykRxQwYdWqHAg7pk=&author_share=1&xhsshare=CopyLink&shareRedId=ODo5QTY4Rz82NzUyOTgwNjg4OTo4S0lM&apptime=1782733218&share_id=fa5f1a7f358e4bca9211f43512c47b4b&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a42333600000000060312b7?xsec_token=MBeH_cec95WHQ_y93fhlkt40ipDYJSTeoqKlPHH4UeyPs=&xsec_source=pc_pgy",
    "title": "DIY，干噎酸奶西瓜冰沙",
    "direction": null,
    "costK": 220.0,
@@ -1300,7 +1430,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a42333600000000060312b7?app_platform=ios&app_version=9.34.4&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBM1Zt6w8OmF9Z6mq-yrWHPW03HmjykRxQwYdWqHAg7pk=&author_share=1&xhsshare=CopyLink&shareRedId=ODo5QTY4Rz82NzUyOTgwNjg4OTo4S0lM&apptime=1782733218&share_id=fa5f1a7f358e4bca9211f43512c47b4b&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "今年暑假没有作业，只有西瓜冰沙"
   },
   {
    "id": "YT-202606-029",
@@ -1410,7 +1545,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a4215f9000000000f01fdb5?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CB1DnZ2MhosnJ9vk0H64JLdvtomvevTAwWQYMySSBydR8=&author_share=1&xhsshare=CopyLink&shareRedId=ODo4RDw2RUo2NzUyOTgwNjhFOTdFN0xL&apptime=1782729313&share_id=1006490909c344cf991ac17703528904&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a4215f9000000000f01fdb5?xsec_token=MBeH_cec95WHQ_y93fhlkt49BEbEEnO9h0bVs5fZ3kf1g=&xsec_source=pc_pgy",
    "title": "上班备餐vlog，山楂干噎单独+夹麻薯",
    "direction": null,
    "costK": 557.0,
@@ -1435,7 +1570,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a4215f9000000000f01fdb5?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CB1DnZ2MhosnJ9vk0H64JLdvtomvevTAwWQYMySSBydR8=&author_share=1&xhsshare=CopyLink&shareRedId=ODo4RDw2RUo2NzUyOTgwNjhFOTdFN0xL&apptime=1782729313&share_id=1006490909c344cf991ac17703528904&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "早起备餐｜对干噎酸奶很上头的最近"
   },
   {
    "id": "YT-202606-032",
@@ -1480,7 +1620,10 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "linkStatus": "unresolved",
+   "linkUpdatedAt": "2026-12-30",
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a43a8010000000007027646?xsec_token=MB3rSe2_5FNIsagKauRxi6lHQk6RAGqCYlqqSKU_-ftKM=&xsec_source=pc_pgy"
   },
   {
    "id": "YT-202606-033",
@@ -1500,7 +1643,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a4337c000000000110046be?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBZIgjOaBba5fy3EptVqJ5sISiFlxVJidztIgw9J8o2Go=&author_share=1&xhsshare=CopyLink&shareRedId=Nz43OTk1Njs7TD05Tj80Pjk4Oz45N0tN&apptime=1782798583&share_id=bffffd49c20e4b35b439431de3e5b46b&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a4337c000000000110046be?xsec_token=MB3rSe2_5FNIsagKauRxi6lCGgsMS-v0gKLu-niX43YDo=&xsec_source=pc_pgy",
    "title": "夏天超上头的打工人救赎型甜品，办公室场景直推",
    "direction": null,
    "costK": 887.0,
@@ -1525,7 +1668,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a4337c000000000110046be?app_platform=ios&app_version=9.35.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBZIgjOaBba5fy3EptVqJ5sISiFlxVJidztIgw9J8o2Go=&author_share=1&xhsshare=CopyLink&shareRedId=Nz43OTk1Njs7TD05Tj80Pjk4Oz45N0tN&apptime=1782798583&share_id=bffffd49c20e4b35b439431de3e5b46b&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "夏天超上头的打工人救赎型甜品！"
   },
   {
    "id": "YT-202606-034",
@@ -1545,7 +1693,7 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a434bc6000000000f014791?app_platform=ios&app_version=9.36&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBY9EMFac-nIuWrtop4o5rxv61UHQzLF4DFhqqYNWLfLs=&author_share=1&xhsshare=CopyLink&shareRedId=N0c7MjZLPDw3OEdHOjgzPkw4OkpIPD5O&apptime=1782825303&share_id=b40362216c484b40a92a2be825110041&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a434bc6000000000f014791?xsec_token=MB3rSe2_5FNIsagKauRxi6lBMLKhtl30LjwVSG6omZPrk=&xsec_source=pc_pgy",
    "title": "身材管理一天吃什么，三餐图",
    "direction": null,
    "costK": 0.0,
@@ -1570,7 +1718,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-06-29;2026-06-30",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a434bc6000000000f014791?app_platform=ios&app_version=9.36&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBY9EMFac-nIuWrtop4o5rxv61UHQzLF4DFhqqYNWLfLs=&author_share=1&xhsshare=CopyLink&shareRedId=N0c7MjZLPDw3OEdHOjgzPkw4OkpIPD5O&apptime=1782825303&share_id=b40362216c484b40a92a2be825110041&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "Day2｜158/46 身材管理一天吃什么"
   },
   {
    "id": "YT-202606-035",
@@ -1590,7 +1743,7 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a43a959000000001603fc5e?app_platform=ios&app_version=9.36&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBBI9HzNSYhYQ_SlI1l4RFj9AQxYTWcS5roKKHaFB_reU=&author_share=1&xhsshare=CopyLink&shareRedId=N0s3RTNHNEs2NzUyOTgwNjY0OTc2PExO&apptime=1782825146&share_id=dc3bc1996df4462593de125f14b98bbd&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a43a959000000001603fc5e?xsec_token=MB3rSe2_5FNIsagKauRxi6lM2ZWyy9pTSDFFkVnSbYxgg=&xsec_source=pc_pgy",
    "title": "朴朴好吃必买夯品合集推荐，大馋丫头停不下来",
    "direction": null,
    "costK": 472.0,
@@ -1615,7 +1768,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a43a959000000001603fc5e?app_platform=ios&app_version=9.36&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBBI9HzNSYhYQ_SlI1l4RFj9AQxYTWcS5roKKHaFB_reU=&author_share=1&xhsshare=CopyLink&shareRedId=N0s3RTNHNEs2NzUyOTgwNjY0OTc2PExO&apptime=1782825146&share_id=dc3bc1996df4462593de125f14b98bbd&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "朴朴好吃必买夯品，大馋丫头停不下来"
   },
   {
    "id": "YT-202606-036",
@@ -1660,7 +1818,9 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "linkStatus": "unresolved",
+   "linkUpdatedAt": "2026-12-30"
   },
   {
    "id": "YT-202606-037",
@@ -1680,7 +1840,7 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a4256e0000000001502416a?app_platform=ios&app_version=9.34.3&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CB5ZjlwjCKryQ_iVUEwtzS_OVntQVewhC96DDsFwce8XI=&author_share=1&xhsshare=CopyLink&shareRedId=ODhDNjVHSEw2NzUyOTgwNjdFOTk6O0o6&apptime=1782813740&share_id=5bbb2d8b655f45c0acd6df614c7d6a07&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "url": "https://www.xiaohongshu.com/explore/6a4256e0000000001502416a?xsec_token=MBeH_cec95WHQ_y93fhlkt4yatfQWl13GGbKYUcb2Z3Lc=&xsec_source=pc_pgy",
    "title": "上班备餐vlog，早餐夹贝果，酸奶也单独带到办公室吃",
    "direction": null,
    "costK": 237.0,
@@ -1705,7 +1865,12 @@
    "sourceUrl": "https://y26m6-talent-dashboard.pages.dev",
    "enrich": "6月K&fs实际执行数据-0707（AIC 848）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a4256e0000000001502416a?app_platform=ios&app_version=9.34.3&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CB5ZjlwjCKryQ_iVUEwtzS_OVntQVewhC96DDsFwce8XI=&author_share=1&xhsshare=CopyLink&shareRedId=ODhDNjVHSEw2NzUyOTgwNjdFOTk6O0o6&apptime=1782813740&share_id=5bbb2d8b655f45c0acd6df614c7d6a07&wechatWid=210aea0f57c334f21f0fde6b4b6fefe8&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "早起10分钟🥣：蟹柳滑蛋希腊酸奶贝果三明治"
   },
   {
    "id": "YT-202607-001",
@@ -1725,8 +1890,8 @@
    "channel": "线下",
    "channel1": "O2O",
    "channel2": "定投线下",
-   "url": "https://www.xiaohongshu.com/explore/6a585e7c000000001b01e64e?xsec_token=ABcqTb4kXIDyG84eIz2mROwxIUC_DErnoj7QJ3mL7UWF8=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a585e7c000000001b01e64e?xsec_token=MBNiOQiip1OFeDdUEbA9pXTS7_P3f2-PN-xRKEu4A0qik=&xsec_source=pc_pgy",
+   "title": "养姨妈能吃冰的吗，大热天练车的慰藉🥹🙏",
    "direction": "大学宿舍",
    "costK": 0.0,
    "fs": 78.8,
@@ -1750,7 +1915,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-15;2026-07-16",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a585e7c000000001b01e64e?xsec_token=ABcqTb4kXIDyG84eIz2mROwxIUC_DErnoj7QJ3mL7UWF8=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "养姨妈能吃冰的吗，大热天练车的慰藉🥹🙏"
   },
   {
    "id": "YT-202607-002",
@@ -1770,8 +1940,8 @@
    "channel": "线下",
    "channel1": "定投线下",
    "channel2": "定投线下",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a5b3c39000000001b01ef3f?source=webshare&xhsshare=pc_web&xsec_token=AB3_Nzo_OsiYHvKicg3Ij-JjvKpPqnSA9GWgwDeZjQ6gk=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a5b3c39000000001b01ef3f?xsec_token=MBP_fnzsDuQ5T304ZkMCtsMi-7nWZzCtJ1akrzSUO7TbU=&xsec_source=pc_pgy",
+   "title": "噎门🙏🏻 被酸奶捂嘴了",
    "direction": "饮食记录",
    "costK": 0.0,
    "fs": 0.0,
@@ -1795,7 +1965,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a5b3c39000000001b01ef3f?source=webshare&xhsshare=pc_web&xsec_token=AB3_Nzo_OsiYHvKicg3Ij-JjvKpPqnSA9GWgwDeZjQ6gk=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "噎门🙏🏻 被酸奶捂嘴了"
   },
   {
    "id": "YT-202607-003",
@@ -1815,8 +1990,8 @@
    "channel": "朴朴",
    "channel1": "O2O",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a5892a000000000010339c3?xsec_token=ABcqTb4kXIDyG84eIz2mROw-Z5Ntl9RNnkDdnb4dPCURM=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a5892a000000000010339c3?xsec_token=MBNiOQiip1OFeDdUEbA9pXTRov0kMH7IgtOBOTOU1R91E=&xsec_source=pc_pgy",
+   "title": "160 81 健康瘦女 饮食实录",
    "direction": "生活化减脂",
    "costK": 0.0,
    "fs": 321.5,
@@ -1840,7 +2015,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-16;2026-07-17",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a5892a000000000010339c3?xsec_token=ABcqTb4kXIDyG84eIz2mROw-Z5Ntl9RNnkDdnb4dPCURM=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "160 81 健康瘦女 饮食实录"
   },
   {
    "id": "YT-202607-004",
@@ -1860,8 +2040,8 @@
    "channel": "朴朴",
    "channel1": "O2O",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a5b1bc9000000001101aa80?xsec_token=ABBONVjARr6DgP9K-NwKBWtpMnBL9rWVc_ViLb4M7RgrM=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a5b1bc9000000001101aa80?xsec_token=MBP_fnzsDuQ5T304ZkMCtsMqj6UUBryZVxCwU_6200dxY=&xsec_source=pc_pgy",
+   "title": "158 95斤小基数｜快乐维持一天吃什么🍧",
    "direction": "生活化减脂",
    "costK": 0.0,
    "fs": 40.9,
@@ -1885,7 +2065,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-18;2026-07-19",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a5b1bc9000000001101aa80?xsec_token=ABBONVjARr6DgP9K-NwKBWtpMnBL9rWVc_ViLb4M7RgrM=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "158 95斤小基数｜快乐维持一天吃什么🍧"
   },
   {
    "id": "YT-202607-005",
@@ -1905,8 +2090,8 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a5f2464000000000f00b8ca?xsec_token=ABui7qkuQRp7fn3uI3_yl_QKuLqSBV5cfACgoRO5laPbY=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a5f2464000000000f00b8ca?xsec_token=MBZtAMQNZ5cbu3QYRrV7a8hCakagm__DHn81AByBaNgIg=&xsec_source=pc_pgy",
+   "title": "vlog/酸奶面包天才搭配",
    "direction": "测评试吃",
    "costK": 166.4,
    "fs": 0.0,
@@ -1930,7 +2115,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a5f2464000000000f00b8ca?xsec_token=ABui7qkuQRp7fn3uI3_yl_QKuLqSBV5cfACgoRO5laPbY=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog/酸奶面包天才搭配"
   },
   {
    "id": "YT-202607-006",
@@ -1950,8 +2140,8 @@
    "channel": "朴朴",
    "channel1": "朴朴",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a5f5138000000001f01dffb?app_platform=android&ignoreEngage=true&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBXmxf-_GJJCb9-l45AMDv0uEmV_rgKuBzCR6viJwynvc=&author_share=1&xhsshare=CopyLink&shareRedId=OD1INEQ6RTo2NzUyOTgwNjZIOTlIRz5K&apptime=1784633955&share_id=ebd32aefe4c8431dae239030d76005a6&share_channel=copy_link",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a5f5138000000001f01dffb?xsec_token=MBZtAMQNZ5cbu3QYRrV7a8hOABElL10dhghOM02UKO7TE=&xsec_source=pc_pgy",
+   "title": "早8人的朴朴超市合集分享❗️(附热量🔥)",
    "direction": "合集",
    "costK": 38.7,
    "fs": 0.0,
@@ -1975,7 +2165,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a5f5138000000001f01dffb?app_platform=android&ignoreEngage=true&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBXmxf-_GJJCb9-l45AMDv0uEmV_rgKuBzCR6viJwynvc=&author_share=1&xhsshare=CopyLink&shareRedId=OD1INEQ6RTo2NzUyOTgwNjZIOTlIRz5K&apptime=1784633955&share_id=ebd32aefe4c8431dae239030d76005a6&share_channel=copy_link",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "早8人的朴朴超市合集分享❗️(附热量🔥)"
   },
   {
    "id": "YT-202607-007",
@@ -2040,8 +2235,8 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a61e1cf0000000010028128?app_platform=ios&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBZhEOSSTgOLDONJUp_Nz0J20UvjtC_YtcR4W-SfSRjQ8=&author_share=1&xhsshare=CopyLink&shareRedId=N0g4QkY4PDpITD42PTgwNjY0PDc2SzxM&apptime=1784801928&share_id=2697459364164ed0be4eb82385fcbca1&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a61e1cf0000000010028128?xsec_token=MBWG4kjlMEf1W0rIOE04W9hJCeAlO7Wfyub3pMWX9BfEM=&xsec_source=pc_pgy",
+   "title": "170/49kg｜超厚山楂酸奶豆奶米碱水堡😋",
    "direction": "大学宿舍",
    "costK": 693.9,
    "fs": 0.0,
@@ -2065,7 +2260,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a61e1cf0000000010028128?app_platform=ios&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBZhEOSSTgOLDONJUp_Nz0J20UvjtC_YtcR4W-SfSRjQ8=&author_share=1&xhsshare=CopyLink&shareRedId=N0g4QkY4PDpITD42PTgwNjY0PDc2SzxM&apptime=1784801928&share_id=2697459364164ed0be4eb82385fcbca1&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "170/49kg｜超厚山楂酸奶豆奶米碱水堡😋"
   },
   {
    "id": "YT-202607-009",
@@ -2085,8 +2285,8 @@
    "channel": "朴朴",
    "channel1": "O2O",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a5ee77c00000000040296cd?app_platform=ios&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBAfepW_13f33mUE76J2YUszkiQ4MO9NgRV6RjT-5s7rA=&author_share=1&xhsshare=WeixinSession&shareRedId=OD0zMzRKSks2NzUyOTgwNjdHOTk0O0pB&apptime=1784685919&share_id=f38b34c8661c48a8961016965821cdb0&code=2QEq83jrfAL&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a5ee77c00000000040296cd?xsec_token=MBZfYowt42PEd0SRi4DR1wui_fIe3el9pSqXQAhoRUJus=&xsec_source=pc_pgy",
+   "title": "吃练vlog｜酸奶你善良！今日的自律卡get！",
    "direction": "运动、生活化减脂",
    "costK": 0.0,
    "fs": 5.9,
@@ -2110,7 +2310,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-21;2026-07-22",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a5ee77c00000000040296cd?app_platform=ios&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBAfepW_13f33mUE76J2YUszkiQ4MO9NgRV6RjT-5s7rA=&author_share=1&xhsshare=WeixinSession&shareRedId=OD0zMzRKSks2NzUyOTgwNjdHOTk0O0pB&apptime=1784685919&share_id=f38b34c8661c48a8961016965821cdb0&code=2QEq83jrfAL&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "吃练vlog｜酸奶你善良！今日的自律卡get！"
   },
   {
    "id": "YT-202607-010",
@@ -2130,8 +2335,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a60462d000000001d00d9fd?xsec_token=AB1qoLXvdpxm8tgJfWa0dkdX0HpaJfRZqt9lh4PyDwCyE=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a60462d000000001d00d9fd?xsec_token=MBWy823dnfgTGjqbDAQMrOfND-vufe-ZEfsfx2GpG6zn8=&xsec_source=pc_pgy",
+   "title": "400大卡吃到满足❗️快手升级版冰岛沙拉😋",
    "direction": "美食教程",
    "costK": 0.0,
    "fs": 0.0,
@@ -2155,7 +2360,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-21;2026-07-22",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a60462d000000001d00d9fd?xsec_token=AB1qoLXvdpxm8tgJfWa0dkdX0HpaJfRZqt9lh4PyDwCyE=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "400大卡吃到满足❗️快手升级版冰岛沙拉😋"
   },
   {
    "id": "YT-202607-011",
@@ -2175,8 +2385,8 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a6311dd000000001f01f400?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPqIq0uMC7Mr1yx8u1VGlYjw=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a6311dd000000001f01f400?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPhv6rH1Xl8riX6XRiwRr0NU=&xsec_source=pc_pgy",
+   "title": "意外发现上班一直瘦的方法！！",
    "direction": "减脂配餐",
    "costK": 299.9,
    "fs": 0.0,
@@ -2200,7 +2410,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a6311dd000000001f01f400?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPqIq0uMC7Mr1yx8u1VGlYjw=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "意外发现上班一直瘦的方法！！"
   },
   {
    "id": "YT-202607-012",
@@ -2310,8 +2525,8 @@
    "channel": "线下",
    "channel1": "O2O",
    "channel2": "定投线下",
-   "url": "https://www.xiaohongshu.com/explore/6a62ea41000000000f03352a?xsec_token=ABv6SBtfmT1B_h6CfwYv1-Zf3TQ0FXOoZycWv_dVgaGmU=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a62ea41000000000f03352a?xsec_token=MB_HfH20FPeR0PW1SEu9IltJ83A9a0ww7YL0xQM9I5qDw=&xsec_source=pc_pgy",
+   "title": "Vlog｜小基数佛系维持一天吃什么｜1400kcal",
    "direction": "生活方式；二次元人群，内容测试。小基数夏天无限复购/爱吃爱用",
    "costK": 0.0,
    "fs": 32.7,
@@ -2335,7 +2550,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-23;2026-07-24",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a62ea41000000000f03352a?xsec_token=ABv6SBtfmT1B_h6CfwYv1-Zf3TQ0FXOoZycWv_dVgaGmU=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "Vlog｜小基数佛系维持一天吃什么｜1400kcal"
   },
   {
    "id": "YT-202607-015",
@@ -2355,8 +2575,8 @@
    "channel": "线下",
    "channel1": "线下经销商",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a63189e000000001303d9f1?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPsqV9seK2jJLTY_sjQrJ_b8=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a63189e000000001303d9f1?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPkiauWveCtBQYH_jQ9LSAKU=&xsec_source=pc_pgy",
+   "title": "外地人狠狠羡慕的保定惠友…本地人真实感受",
    "direction": "线下经销：保定",
    "costK": 319.8,
    "fs": 0.0,
@@ -2380,7 +2600,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a63189e000000001303d9f1?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPsqV9seK2jJLTY_sjQrJ_b8=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "外地人狠狠羡慕的保定惠友…本地人真实感受"
   },
   {
    "id": "YT-202607-016",
@@ -2400,8 +2625,8 @@
    "channel": "线下",
    "channel1": "线下经销商",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a637122000000000503927c?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPhz-2ABgUXjaBGxmV_aHCvo=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a637122000000000503927c?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPqjIQ7Id5bTowUN1nWYDQzc=&xsec_source=pc_pgy",
+   "title": "在惠友超市买到的！太太太惊艳！（附价格）",
    "direction": "线下经销：保定",
    "costK": 233.6,
    "fs": 0.0,
@@ -2425,7 +2650,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a637122000000000503927c?xsec_token=MBhjks4y3J3YXeJ5lRyLvRPhz-2ABgUXjaBGxmV_aHCvo=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "在惠友超市买到的！太太太惊艳！（附价格）"
   },
   {
    "id": "YT-202607-017",
@@ -2445,8 +2675,8 @@
    "channel": "线下",
    "channel1": "O2O",
    "channel2": "定投线下",
-   "url": "https://www.xiaohongshu.com/explore/6a62fb3a00000000010309a9?xsec_token=ABv6SBtfmT1B_h6CfwYv1-ZW4Sy-I0uLwi7hF2fiGD5Yw=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a62fb3a00000000010309a9?xsec_token=MB_HfH20FPeR0PW1SEu9IltINcbGhwajKGoiotSq9QQyg=&xsec_source=pc_pgy",
+   "title": "粉乎乎山楂干噎酸奶❗️解锁爆火吃法～",
    "direction": "甜品吃播",
    "costK": 0.0,
    "fs": 2.5,
@@ -2470,7 +2700,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-23;2026-07-24",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a62fb3a00000000010309a9?xsec_token=ABv6SBtfmT1B_h6CfwYv1-ZW4Sy-I0uLwi7hF2fiGD5Yw=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "粉乎乎山楂干噎酸奶❗️解锁爆火吃法～"
   },
   {
    "id": "YT-202607-018",
@@ -2535,8 +2770,8 @@
    "channel": "线下",
    "channel1": "线下经销商",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a6b27440000000022013a12?xsec_token=ABbn9rtxvn9HS_m9aRqimqm5XS7mRjWmMi15Vtqn04j54=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a6b27440000000022013a12?xsec_token=MB5toN3K3DEBmf9XZzisoUF0h8QsXvNLPJ2YBOGQoFZhk=&xsec_source=pc_pgy",
+   "title": "保定本地人整理❗️惠友超市最全逛吃攻略！",
    "direction": "线下经销：保定",
    "costK": 219.8,
    "fs": 0.0,
@@ -2560,7 +2795,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a6b27440000000022013a12?xsec_token=ABbn9rtxvn9HS_m9aRqimqm5XS7mRjWmMi15Vtqn04j54=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "保定本地人整理❗️惠友超市最全逛吃攻略！"
   },
   {
    "id": "YT-202607-020",
@@ -2580,8 +2820,8 @@
    "channel": "线下",
    "channel1": "线下经销商",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a69c993000000001c010e78?app_platform=ios&app_version=9.39&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBSTT3ccjBSutT2TdRz01YaNrrGqXiSOupHd7A9UwaimU=&author_share=1&xhsshare=CopyLink&shareRedId=N0oyRjZIST82NzUyOTgwNjc0OTg6Oj9P&apptime=1785319552&share_id=7da3c1fcc4a1474c9fb267b55d698c51&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a6abdfc000000001400476b?xsec_token=MBjC608Vd_9hV6kPvvcvNDJhWN9wbaewE-8lSuQ2kHM94=&xsec_source=pc_pgy",
+   "title": "谁懂下班后。。。来一场酣畅淋漓地购物🛒",
    "direction": "线下经销：保定",
    "costK": 169.8,
    "fs": 0.0,
@@ -2605,7 +2845,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a69c993000000001c010e78?app_platform=ios&app_version=9.39&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBSTT3ccjBSutT2TdRz01YaNrrGqXiSOupHd7A9UwaimU=&author_share=1&xhsshare=CopyLink&shareRedId=N0oyRjZIST82NzUyOTgwNjc0OTg6Oj9P&apptime=1785319552&share_id=7da3c1fcc4a1474c9fb267b55d698c51&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "谁懂下班后。。。来一场酣畅淋漓地购物🛒"
   },
   {
    "id": "YT-202607-021",
@@ -2625,8 +2870,8 @@
    "channel": "线下",
    "channel1": "线下经销商",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a6b4155000000003400ef6f?xsec_token=MB5toN3K3DEBmf9XZzisoUFz4RMo1TTbm2wcqcHaNO58A=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a6b4155000000003400ef6f?xsec_token=MB5toN3K3DEBmf9XZzisoUF6b1NadI7Hy86nZTfvL-I8w=&xsec_source=pc_pgy",
+   "title": "i人在保定，下班后沉浸式逛超市",
    "direction": "线下经销：保定",
    "costK": 319.8,
    "fs": 0.0,
@@ -2650,7 +2895,12 @@
    "sourceUrl": "https://brand-market-dashboard.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a6b4155000000003400ef6f?xsec_token=MB5toN3K3DEBmf9XZzisoUFz4RMo1TTbm2wcqcHaNO58A=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "i人在保定，下班后沉浸式逛超市"
   },
   {
    "id": "YT-202607-022",
@@ -2670,8 +2920,8 @@
    "channel": "线下",
    "channel1": "O2O",
    "channel2": "定投线下",
-   "url": "https://www.xiaohongshu.com/explore/6a6a06ce000000000f032338?app_platform=ios&app_version=9.39&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBJIzBgJZ8wWPu7ZXdaenZfyhr81JOinT-SdYDr7Cf7wQ=&author_share=1&xhsshare=WeixinSession&shareRedId=N0g3MkZIOktLP0ZFO0o0O0g5SjdHN0tA&apptime=1785408940&share_id=342ffce58c0b4853bbe11989487fde46&code=4X4g05yJx98&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a6a06ce000000000f032338?xsec_token=MBjC608Vd_9hV6kPvvcvNDJqcpBSIgw75lHxfYXjL9Cdw=&xsec_source=pc_pgy",
+   "title": "沉浸式啃干噎酸奶",
    "direction": "甜品吃播",
    "costK": 0.0,
    "fs": 0.0,
@@ -2695,7 +2945,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "Do-达人list（AIC 848，M7工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": "2026-07-29;2026-07-30",
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a6a06ce000000000f032338?app_platform=ios&app_version=9.39&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBJIzBgJZ8wWPu7ZXdaenZfyhr81JOinT-SdYDr7Cf7wQ=&author_share=1&xhsshare=WeixinSession&shareRedId=N0g3MkZIOktLP0ZFO0o0O0g5SjdHN0tA&apptime=1785408940&share_id=342ffce58c0b4853bbe11989487fde46&code=4X4g05yJx98&wechatWid=4ad5d32eb8f12f0e7f9bc5a8c8c33675&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "沉浸式啃干噎酸奶"
   },
   {
    "id": "YT-202608-001",
@@ -2715,8 +2970,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a7fcdc3000000003400fe94?xsec_token=ABe9CA07M56QEoLRSrSLMtKGV_s5W8zMwsQT9dOrfXZSA=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a7fcdc3000000003400fe94?xsec_token=MBVDLXMBzXqsJJrb6PN3THycqG7_j1H2DvXwoQqoIZJPY=&xsec_source=pc_pgy",
+   "title": "我妈说我吃得好猎奇。",
    "direction": null,
    "costK": 0.0,
    "fs": 37.0,
@@ -2740,7 +2995,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": "CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a7fcdc3000000003400fe94?xsec_token=ABe9CA07M56QEoLRSrSLMtKGV_s5W8zMwsQT9dOrfXZSA=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "我妈说我吃得好猎奇。"
   },
   {
    "id": "YT-202608-002",
@@ -2805,8 +3065,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a83df98000000002402c6a4?xsec_token=MBaQFIwhuLQXYlitqHeHbE-24EjQQGC1dZjERxP9zvigo=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a83df98000000002402c6a4?xsec_token=MBaQFIwhuLQXYlitqHeHbE-16f6eM9tDewK6GOJWskU3w=&xsec_source=pc_pgy",
+   "title": "日更vlog 早餐一人食",
    "direction": "快手餐食",
    "costK": 0.0,
    "fs": 1.2,
@@ -2830,7 +3090,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a83df98000000002402c6a4?xsec_token=MBaQFIwhuLQXYlitqHeHbE-24EjQQGC1dZjERxP9zvigo=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "日更vlog 早餐一人食"
   },
   {
    "id": "YT-202608-004",
@@ -2895,8 +3160,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a853ae1000000003300aa9f?xsec_token=AB_iHRXgiqXtatBOQUCZdxnyQe9RNN0duOeonFGy5TL7c=&xsec_source=pc_search",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a853ae1000000003300aa9f?xsec_token=MBy5ZdMscJS6teYeA7bCxUns6vu0c3T7-dQI-Ty4UkWpQ=&xsec_source=pc_pgy",
+   "title": "沉浸式吃希腊酸奶",
    "direction": "挤挤袋-视觉冲击",
    "costK": 0.0,
    "fs": 5.0,
@@ -2920,7 +3185,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a853ae1000000003300aa9f?xsec_token=AB_iHRXgiqXtatBOQUCZdxnyQe9RNN0duOeonFGy5TL7c=&xsec_source=pc_search",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "沉浸式吃希腊酸奶"
   },
   {
    "id": "YT-202608-006",
@@ -2940,8 +3210,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a880fe0000000000501541a?xsec_token=MB3teQKpPluQdQptUkgIP776ZFjObGsvR5XKf-zQ9dyaI=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a880fe0000000000501541a?xsec_token=MB3teQKpPluQdQptUkgIP77zJtfqJogXbHTlzbPhif3qo=&xsec_source=pc_pgy",
+   "title": "清爽轻负担的夏日下午茶🥭",
    "direction": null,
    "costK": 588.6,
    "fs": 0.83,
@@ -2965,7 +3235,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a880fe0000000000501541a?xsec_token=MB3teQKpPluQdQptUkgIP776ZFjObGsvR5XKf-zQ9dyaI=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "清爽轻负担的夏日下午茶🥭"
   },
   {
    "id": "YT-202608-007",
@@ -3120,8 +3395,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8c18e9000000002b02425f?xsec_token=MBVEumUyla0118iHkLfgrDScIEwE9O5NECG8MdsQXnM2Q=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8c18e9000000002b02425f?xsec_token=MBVEumUyla0118iHkLfgrDSYvmRE_APY5QUPE440rT0LA=&xsec_source=pc_pgy",
+   "title": "打工人哄自己：酸酸甜甜水果酸奶碗",
    "direction": null,
    "costK": 550.0,
    "fs": 2.69,
@@ -3145,7 +3420,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8c18e9000000002b02425f?xsec_token=MBVEumUyla0118iHkLfgrDScIEwE9O5NECG8MdsQXnM2Q=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "打工人哄自己：酸酸甜甜水果酸奶碗"
   },
   {
    "id": "YT-202608-011",
@@ -3165,8 +3445,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://xhslink.cn/o/8SKHaCHJIQ7",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8bda710000000014028731?xsec_token=MBZoyYA2b-N6_FNcVTh4f3OwNQeeuEELi1XpUVpm3LkpY=&xsec_source=pc_pgy",
+   "title": "淡人vlog🌰令人幸福的酸奶碗",
    "direction": "cheat day / 轻甜品替代",
    "costK": 0.0,
    "fs": 5051.2,
@@ -3190,7 +3470,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/8SKHaCHJIQ7",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "淡人vlog🌰令人幸福的酸奶碗"
   },
   {
    "id": "YT-202608-012",
@@ -3255,8 +3540,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8d3dde000000001700385a?xsec_token=MBOqebGlCdktWNyomHJnZ2GUuJodmi_dXUsgRI2DIZfQQ=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8d3dde000000001700385a?xsec_token=MBOqebGlCdktWNyomHJnZ2GV70cGTa0qZdITK53jXEJSg=&xsec_source=pc_pgy",
+   "title": "去了切果NOW线下门店🫴被拿捏住了...",
    "direction": null,
    "costK": 420.0,
    "fs": 499.1,
@@ -3280,7 +3565,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8d3dde000000001700385a?xsec_token=MBOqebGlCdktWNyomHJnZ2GUuJodmi_dXUsgRI2DIZfQQ=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "去了切果NOW线下门店🫴被拿捏住了..."
   },
   {
    "id": "YT-202608-014",
@@ -3300,8 +3590,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8c69cc000000002802aa9d?xsec_token=MBVEumUyla0118iHkLfgrDSaMOcgdA0t7nTgQVarAfv1o=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8c69cc000000002802aa9d?xsec_token=MBVEumUyla0118iHkLfgrDSXEzdGGLv0q5wtPik854aIM=&xsec_source=pc_pgy",
+   "title": "终于吃上馋了好久的干噎酸奶果切😭好吃鼠了",
    "direction": null,
    "costK": 440.0,
    "fs": 27.86,
@@ -3325,7 +3615,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8c69cc000000002802aa9d?xsec_token=MBVEumUyla0118iHkLfgrDSaMOcgdA0t7nTgQVarAfv1o=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "终于吃上馋了好久的干噎酸奶果切😭好吃鼠了"
   },
   {
    "id": "YT-202608-015",
@@ -3345,8 +3640,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6a8d57d1000000002802e2f9?app_platform=ios&app_version=9.44.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBIGu6HKZal-CGvBhLwfH_e7XcnhfzVWliG3_706sbHJ0=&author_share=1&xhsshare=WeixinSession&shareRedId=N0gzRDM5R01LP0ZFO0oxNz01OkA0OklC&apptime=1787712311&share_id=cc900d79e6e24758a1eef2117d63487e&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8d57d1000000002802e2f9?xsec_token=MBOqebGlCdktWNyomHJnZ2GWmWiblglPXEyS7_WJfmHR8=&xsec_source=pc_pgy",
+   "title": "自律但不吃苦的打工人必囤好物分享🍽️",
    "direction": null,
    "costK": 0.0,
    "fs": 152.4,
@@ -3370,7 +3665,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8d57d1000000002802e2f9?app_platform=ios&app_version=9.44.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBIGu6HKZal-CGvBhLwfH_e7XcnhfzVWliG3_706sbHJ0=&author_share=1&xhsshare=WeixinSession&shareRedId=N0gzRDM5R01LP0ZFO0oxNz01OkA0OklC&apptime=1787712311&share_id=cc900d79e6e24758a1eef2117d63487e&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "自律但不吃苦的打工人必囤好物分享🍽️"
   },
   {
    "id": "YT-202608-016",
@@ -3390,8 +3690,8 @@
    "channel": "朴朴",
    "channel1": "O2O",
    "channel2": "朴朴",
-   "url": "https://xhslink.cn/o/3F8TEEXkTx0",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8d1f6d0000000033009d61?xsec_token=MBOqebGlCdktWNyomHJnZ2GeDDpS1U8VeVoZL_nStE0xQ=&xsec_source=pc_pgy",
+   "title": "vlog.🍜在发财和发光中选择了发福",
    "direction": null,
    "costK": 0.0,
    "fs": 0.3,
@@ -3415,7 +3715,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/3F8TEEXkTx0",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog.🍜在发财和发光中选择了发福"
   },
   {
    "id": "YT-202608-017",
@@ -3435,8 +3740,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8e9da50000000006011584?xsec_token=MBAPfpMrMtgHw4E1d78m8qwYSiWoGQ_Nk93tYI7eOk0lo=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8e9da50000000006011584?xsec_token=MBAPfpMrMtgHw4E1d78m8qwVq4mkoL-gJ2Tv-nOgzh4T4=&xsec_source=pc_pgy",
+   "title": "工位沉浸式大Try🫐🥭水果满满干噎酸奶碗",
    "direction": null,
    "costK": 456.5,
    "fs": 2.95,
@@ -3460,7 +3765,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8e9da50000000006011584?xsec_token=MBAPfpMrMtgHw4E1d78m8qwYSiWoGQ_Nk93tYI7eOk0lo=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "工位沉浸式大Try🫐🥭水果满满干噎酸奶碗"
   },
   {
    "id": "YT-202608-018",
@@ -3480,8 +3790,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8e7bde000000000b024b0d?xsec_token=MBhbdHdz9eB1Zsqi6c5GSMDldPXrrY0M5rvQJ3vif1zGw=&xsec_source=pc_pgyexport",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8e7bde000000000b024b0d?xsec_token=MBAPfpMrMtgHw4E1d78m8qwUGOy1h2OxqMIE7urUg6D1Y=&xsec_source=pc_pgy",
+   "title": "163 108｜一天吃什么｜干噎酸奶碗🥣",
    "direction": null,
    "costK": 400.0,
    "fs": 24.12,
@@ -3505,7 +3815,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8e7bde000000000b024b0d?xsec_token=MBhbdHdz9eB1Zsqi6c5GSMDldPXrrY0M5rvQJ3vif1zGw=&xsec_source=pc_pgyexport",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "163 108｜一天吃什么｜干噎酸奶碗🥣"
   },
   {
    "id": "YT-202608-019",
@@ -3525,8 +3840,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8ea232000000000b026665?xsec_token=MBAPfpMrMtgHw4E1d78m8qwcoKtTtL7DNdIds1Y1-DYeY=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8ea232000000000b026665?xsec_token=MBAPfpMrMtgHw4E1d78m8qwYTgNzFi9U6h_JThjcTu7hw=&xsec_source=pc_pgy",
+   "title": "vlog沉浸式宅家⋆˙🍪 ˖ . ݁",
    "direction": null,
    "costK": 960.0,
    "fs": 23.33,
@@ -3550,7 +3865,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8ea232000000000b026665?xsec_token=MBAPfpMrMtgHw4E1d78m8qwcoKtTtL7DNdIds1Y1-DYeY=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog沉浸式宅家⋆˙🍪 ˖ . ݁"
   },
   {
    "id": "YT-202608-020",
@@ -3570,8 +3890,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a87caf50000000032023979?xsec_token=ABPvWlbjmOOP62ud5G0qpxnbPKF2Alnqp4P5c8_oRSaNk=&xsec_source=pc_share&source=webshare",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a87caf50000000032023979?xsec_token=MBPef4SJ9izujI5rUHMJvw4XsZyaJhUCCdp-pZHYiGvaw=&xsec_source=pc_pgy",
+   "title": "欺骗餐/甜品｜伪提拉米苏",
    "direction": "白底食物-轻DIY",
    "costK": 0.0,
    "fs": null,
@@ -3595,7 +3915,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）;CHECK-种草执行追踪（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a87caf50000000032023979?xsec_token=ABPvWlbjmOOP62ud5G0qpxnbPKF2Alnqp4P5c8_oRSaNk=&xsec_source=pc_share&source=webshare",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "欺骗餐/甜品｜伪提拉米苏"
   },
   {
    "id": "YT-202608-021",
@@ -3615,8 +3940,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a8eb33a000000002501bb9d?xsec_token=MBAPfpMrMtgHw4E1d78m8qwR4ClFbiR3AoMyI6CFZPoJ8=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8eb33a000000002501bb9d?xsec_token=MBAPfpMrMtgHw4E1d78m8qwXf-s5J6zqavQrunvz09tGk=&xsec_source=pc_pgy",
+   "title": "158cm|105斤 最后的一步有多难",
    "direction": "运动、生活化减脂",
    "costK": 0.0,
    "fs": 535.6,
@@ -3640,7 +3965,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8eb33a000000002501bb9d?xsec_token=MBAPfpMrMtgHw4E1d78m8qwR4ClFbiR3AoMyI6CFZPoJ8=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "158cm|105斤 最后的一步有多难"
   },
   {
    "id": "YT-202608-022",
@@ -3660,8 +3990,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a8fd673000000002501e837?xsec_token=MBJ2w6LaYVYQQ5_zRvexHota9HyI4pck17aTSJQxcHmc8=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8fd673000000002501e837?xsec_token=MBJ2w6LaYVYQQ5_zRvexHotQyoHuOEbf7llpZwdRMKUWA=&xsec_source=pc_pgy",
+   "title": "长大真好 独居真好",
    "direction": null,
    "costK": 1170.0,
    "fs": 620.26,
@@ -3685,7 +4015,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8fd673000000002501e837?xsec_token=MBJ2w6LaYVYQQ5_zRvexHota9HyI4pck17aTSJQxcHmc8=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "长大真好 独居真好"
   },
   {
    "id": "YT-202608-023",
@@ -3705,8 +4040,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a8ecf3300000000260057c8?source=webshare&xhsshare=pc_web&xsec_token=ABH9iaatSaHjW_Gh7f5RQfncOVthLB46f3-3tN9UB6auM=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8ecf3300000000260057c8?xsec_token=MBAPfpMrMtgHw4E1d78m8qwYmbe-pNnd48OrmFTJVx_MM=&xsec_source=pc_pgy",
+   "title": "五分钟的隔夜燕麦杯 糯糯叽叽",
    "direction": null,
    "costK": 0.0,
    "fs": 7.0,
@@ -3730,7 +4065,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a8ecf3300000000260057c8?source=webshare&xhsshare=pc_web&xsec_token=ABH9iaatSaHjW_Gh7f5RQfncOVthLB46f3-3tN9UB6auM=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "五分钟的隔夜燕麦杯 糯糯叽叽"
   },
   {
    "id": "YT-202608-024",
@@ -3840,8 +4180,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a8ff00a000000001f005c0c?app_platform=ios&app_version=9.44.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBbGx6zlcFwkz6_cilVE_e07A4Gue-I3u9eyCp7f_vrY8=&author_share=1&xhsshare=WeixinSession&shareRedId=N0hHQkVISTk2OElETUAwNjY0Skg4Ozg5&apptime=1787822316&share_id=1f268492206e449ca1884de7e2571952&code=7kOjLyvgqF7",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8ff00a000000001f005c0c?xsec_token=MBJ2w6LaYVYQQ5_zRvexHotWMHgYhdRnJVThogPzIhmJc=&xsec_source=pc_pgy",
+   "title": "🪑🍫和我一起做巨好吃的酸奶燕麦可可挞吧",
    "direction": null,
    "costK": 0.0,
    "fs": 0.0,
@@ -3865,7 +4205,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a8ff00a000000001f005c0c?app_platform=ios&app_version=9.44.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBbGx6zlcFwkz6_cilVE_e07A4Gue-I3u9eyCp7f_vrY8=&author_share=1&xhsshare=WeixinSession&shareRedId=N0hHQkVISTk2OElETUAwNjY0Skg4Ozg5&apptime=1787822316&share_id=1f268492206e449ca1884de7e2571952&code=7kOjLyvgqF7",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "🪑🍫和我一起做巨好吃的酸奶燕麦可可挞吧"
   },
   {
    "id": "YT-202608-027",
@@ -3885,8 +4230,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a8fd6f9000000001e0157f9?source=webshare&xhsshare=pc_web&xsec_token=ABTd7IOUcUIYLC9bBvsR9brCOS0mWBD_ShA1Xsj1Np6GY=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8fd6f9000000001e0157f9?xsec_token=MBJ2w6LaYVYQQ5_zRvexHotbAubk4lGFtjZEBMIeOGyEs=&xsec_source=pc_pgy",
+   "title": "沉浸式吃酸奶版越南米纸雪媚娘-含教程",
    "direction": "挤挤袋-视觉冲击+奶油吃法吃播",
    "costK": 0.0,
    "fs": 8.9,
@@ -3910,7 +4255,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a8fd6f9000000001e0157f9?source=webshare&xhsshare=pc_web&xsec_token=ABTd7IOUcUIYLC9bBvsR9brCOS0mWBD_ShA1Xsj1Np6GY=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "沉浸式吃酸奶版越南米纸雪媚娘-含教程"
   },
   {
    "id": "YT-202608-028",
@@ -3930,8 +4280,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://xhslink.cn/o/1pi8FFswPEX",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a900f8f000000002501b13e?xsec_token=MB_VnnoyxCFqTqz2G4zoyixFn8Ny6u6CiutYZ2NhcQdw4=&xsec_source=pc_pgy",
+   "title": "分享我最近反复回购的个位数高性价比零食！",
    "direction": "个位数高性价比零食清单",
    "costK": 0.0,
    "fs": 17.0,
@@ -3955,7 +4305,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/1pi8FFswPEX",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "分享我最近反复回购的个位数高性价比零食！"
   },
   {
    "id": "YT-202608-029",
@@ -3975,8 +4330,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a8e9915000000001e01518d?source=webshare&xhsshare=pc_web&xsec_token=ABH9iaatSaHjW_Gh7f5RQfndR4hchRa9g8N-jMQnsfn7U=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8e9915000000001e01518d?xsec_token=MBAPfpMrMtgHw4E1d78m8qwf2f67QRn49Npmeu46IoqYI=&xsec_source=pc_pgy",
+   "title": "☺︎ 心情是彩色♥ '͜'\"",
    "direction": null,
    "costK": 0.0,
    "fs": 25.0,
@@ -4000,7 +4355,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a8e9915000000001e01518d?source=webshare&xhsshare=pc_web&xsec_token=ABH9iaatSaHjW_Gh7f5RQfndR4hchRa9g8N-jMQnsfn7U=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "☺︎ 心情是彩色♥ '͜'\""
   },
   {
    "id": "YT-202608-030",
@@ -4020,8 +4380,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a916f6c0000000020030900?xsec_token=MBjyeev7f_DuL-Y5ZAspE3ZsFmTkTXogHs-0NgjBLD5tY=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a916f6c0000000020030900?xsec_token=MBjyeev7f_DuL-Y5ZAspE3ZiagE5bjwPukrCYgix5fJCI=&xsec_source=pc_pgy",
+   "title": "果切已经卷成这样了吗…",
    "direction": null,
    "costK": 220.0,
    "fs": 738.86,
@@ -4045,7 +4405,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a916f6c0000000020030900?xsec_token=MBjyeev7f_DuL-Y5ZAspE3ZsFmTkTXogHs-0NgjBLD5tY=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "果切已经卷成这样了吗…"
   },
   {
    "id": "YT-202608-031",
@@ -4065,8 +4430,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a8e81e8000000000a00b4d8?app_platform=ios&app_version=9.41.2&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBX8InbqR7nlQ0uRVbIaTYJ5QApI6_5itguZMNpGe0Bfo=&author_share=1&xhsshare=WeixinSession&shareRedId=Nz44MEc3Sj4-OUpFPEE3PUo8QUA0Nkk8&apptime=1787875438&share_id=93091a1118c24790b0f038c41020fb13&code=2NSOIJ0jgk1&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a8e81e8000000000a00b4d8?xsec_token=MBAPfpMrMtgHw4E1d78m8qwV6T98rQ8lbCYGsVTcDAEAk=&xsec_source=pc_pgy",
+   "title": "◟✦🎀吃盘漂亮希腊酸奶⋆.ᐟ.ᐟ",
    "direction": null,
    "costK": 0.0,
    "fs": 103.5,
@@ -4090,7 +4455,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": "DO-达人list（AIC 848，M8工作簿）",
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a8e81e8000000000a00b4d8?app_platform=ios&app_version=9.41.2&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBX8InbqR7nlQ0uRVbIaTYJ5QApI6_5itguZMNpGe0Bfo=&author_share=1&xhsshare=WeixinSession&shareRedId=Nz44MEc3Sj4-OUpFPEE3PUo8QUA0Nkk8&apptime=1787875438&share_id=93091a1118c24790b0f038c41020fb13&code=2NSOIJ0jgk1&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "◟✦🎀吃盘漂亮希腊酸奶⋆.ᐟ.ᐟ"
   },
   {
    "id": "YT-202608-032",
@@ -4135,7 +4505,10 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "linkStatus": "unresolved",
+   "linkUpdatedAt": "2026-12-30",
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a9126da000000000700559a?app_platform=ios&app_version=9.44.1&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CBOHaqtifHM-kbwZLwY8Q4lmcAGuT9VRwUMOovxaaKIes=&author_share=1&xhsshare=WeixinSession&shareRedId=N0dDMkQ3O0BLP0ZFO0oxSTlFOT40OjxP&apptime=1787897857&share_id=995188c6dd3e4a5f9e9264f65cf996bd&code=3fPC6jHorG8&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu"
   },
   {
    "id": "YT-202608-033",
@@ -4155,8 +4528,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a901cc20000000020031e4a?source=webshare&xhsshare=pc_web&xsec_token=CBpQam2bBvhuySFxDw91hn9KIFoQt4HtdISsdhXxqhzhM=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a901cc20000000020031e4a?xsec_token=MB_VnnoyxCFqTqz2G4zoyixJOeu8ybkN5dWPxyOBcYO6Y=&xsec_source=pc_pgy",
+   "title": "vlog｜宅家自制！酸奶版提拉米苏熔岩巴斯克✨",
    "direction": null,
    "costK": 0.0,
    "fs": 7.2,
@@ -4180,7 +4553,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a901cc20000000020031e4a?source=webshare&xhsshare=pc_web&xsec_token=CBpQam2bBvhuySFxDw91hn9KIFoQt4HtdISsdhXxqhzhM=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog｜宅家自制！酸奶版提拉米苏熔岩巴斯克✨"
   },
   {
    "id": "YT-202608-034",
@@ -4200,8 +4578,8 @@
    "channel": "朴朴",
    "channel1": "O2O",
    "channel2": "朴朴",
-   "url": "https://www.xiaohongshu.com/explore/6a92bb32000000000b027207?xsec_token=MBqmceIZtfVHqbQamM1HwODhwiJyagMxDL0iBdQrA5_sE=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a92bb32000000000b027207?xsec_token=MBqmceIZtfVHqbQamM1HwODr56CkOTASOUEFC8jX64hTk=&xsec_source=pc_pgy",
+   "title": "vlog｜160/88 生活化管理一天吃什么🥣",
    "direction": null,
    "costK": 0.0,
    "fs": 7.9,
@@ -4225,7 +4603,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a92bb32000000000b027207?xsec_token=MBqmceIZtfVHqbQamM1HwODhwiJyagMxDL0iBdQrA5_sE=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog｜160/88 生活化管理一天吃什么🥣"
   },
   {
    "id": "YT-202608-035",
@@ -4245,8 +4628,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a92747e000000000502a3c7?xsec_token=MBqmceIZtfVHqbQamM1HwODlj47Q6Mza2r6PB0w7Sl29Q=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a92747e000000000502a3c7?xsec_token=MBqmceIZtfVHqbQamM1HwODtnqzP0m1HVFc5ICzdNyVk8=&xsec_source=pc_pgy",
+   "title": "谁懂啊！这口奶油酸奶太好吃了！",
    "direction": null,
    "costK": 0.0,
    "fs": 16.7,
@@ -4270,7 +4653,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a92747e000000000502a3c7?xsec_token=MBqmceIZtfVHqbQamM1HwODlj47Q6Mza2r6PB0w7Sl29Q=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "谁懂啊！这口奶油酸奶太好吃了！"
   },
   {
    "id": "YT-202608-036",
@@ -4290,8 +4678,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a94c62500000000030293f3?source=webshare&xhsshare=pc_web&xsec_token=ABPHbfOTvOPT_ZnQc2AFrb10gG9IfuSbcjHh3lcrV8Wt0=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a94c62500000000030293f3?xsec_token=MB3wr4ni5uWY0gxDoNSuIWk9H6Cz9i2VBPUFAgtgXpB1s=&xsec_source=pc_pgy",
+   "title": "厨房早餐💛黄桃青提酸奶碗🍑ʕ ᵔᴥᵔ ʔ",
    "direction": null,
    "costK": 0.0,
    "fs": 25.0,
@@ -4315,7 +4703,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a94c62500000000030293f3?source=webshare&xhsshare=pc_web&xsec_token=ABPHbfOTvOPT_ZnQc2AFrb10gG9IfuSbcjHh3lcrV8Wt0=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "厨房早餐💛黄桃青提酸奶碗🍑ʕ ᵔᴥᵔ ʔ"
   },
   {
    "id": "YT-202608-037",
@@ -4335,8 +4728,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a95668a0000000020033838?xsec_token=MB1tZYfIs4X04AMF6CsXSaptH585SUAlB2eDNgqFmkQ9c=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a95668a0000000020033838?xsec_token=MB1tZYfIs4X04AMF6CsXSapjcN9xdgl8SjV0_0NNIeNjM=&xsec_source=pc_pgy",
+   "title": "终于有好吃不胖又解馋的善良下午茶…",
    "direction": null,
    "costK": 405.0,
    "fs": 0.0,
@@ -4360,7 +4753,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a95668a0000000020033838?xsec_token=MB1tZYfIs4X04AMF6CsXSaptH585SUAlB2eDNgqFmkQ9c=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "终于有好吃不胖又解馋的善良下午茶…"
   },
   {
    "id": "YT-202608-038",
@@ -4380,8 +4778,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a955487000000001f00690f?xsec_token=MB1tZYfIs4X04AMF6CsXSapipQ_Mryj6-T4snLPhNpMS0=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a955487000000001f00690f?xsec_token=MB1tZYfIs4X04AMF6CsXSapqQC7WI8Ha5xVfVNbFEg9EE=&xsec_source=pc_pgy",
+   "title": "周末加班人怎么治愈 ૮⁔•⤙•⁔ა🥄懒人下午茶🥡",
    "direction": null,
    "costK": 1350.0,
    "fs": 5.16,
@@ -4405,7 +4803,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a955487000000001f00690f?xsec_token=MB1tZYfIs4X04AMF6CsXSapipQ_Mryj6-T4snLPhNpMS0=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "周末加班人怎么治愈 ૮⁔•⤙•⁔ა🥄懒人下午茶🥡"
   },
   {
    "id": "YT-202608-039",
@@ -4425,8 +4828,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a95512d000000001e017f27?app_platform=ios&app_version=9.16.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBZ5pBtpzm0nDjE90VzO2EI7wCDTObtxi_MO1HVebI8Y8=&author_share=1&xhsshare=CopyLink&shareRedId=ODtFREc4SE02NzUyOTgwNjY4OTo2Sj9L&apptime=1788171210&share_id=a19f81eb121f4947a1343edd368c6a86&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a95512d000000001e017f27?xsec_token=MB1tZYfIs4X04AMF6CsXSapmg9YEhEHHmm6C5CwP8bVj4=&xsec_source=pc_pgy",
+   "title": "一人食🥞｜幸福的早餐🥣超爱隔夜抹茶燕麦杯",
    "direction": null,
    "costK": 0.0,
    "fs": 7.1,
@@ -4450,7 +4853,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a95512d000000001e017f27?app_platform=ios&app_version=9.16.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBZ5pBtpzm0nDjE90VzO2EI7wCDTObtxi_MO1HVebI8Y8=&author_share=1&xhsshare=CopyLink&shareRedId=ODtFREc4SE02NzUyOTgwNjY4OTo2Sj9L&apptime=1788171210&share_id=a19f81eb121f4947a1343edd368c6a86&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "一人食🥞｜幸福的早餐🥣超爱隔夜抹茶燕麦杯"
   },
   {
    "id": "YT-202608-040",
@@ -4470,8 +4878,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6a95546c00000000280043cc?app_platform=ios&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBFdrlwHM3I7bb7d0rNGsHg0QHJNmSxM9feVK9WCogBnc=&author_share=1&xhsshare=WeixinSession&shareRedId=ODYzMztKO0s2NzUyOTgwNjY0OTc5O0tN&apptime=1788177369&share_id=9ed13118122b44018802a188e4a7f47d&code=3oOC3RgJ12k&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a95546c00000000280043cc?xsec_token=MB1tZYfIs4X04AMF6CsXSaptUauDBssjCZLywbo3CZoTw=&xsec_source=pc_pgy",
+   "title": "一周不重复的酸奶碗丨搭配公式分享",
    "direction": null,
    "costK": 0.0,
    "fs": 0.4,
@@ -4495,7 +4903,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a95546c00000000280043cc?app_platform=ios&app_version=9.38.1&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBFdrlwHM3I7bb7d0rNGsHg0QHJNmSxM9feVK9WCogBnc=&author_share=1&xhsshare=WeixinSession&shareRedId=ODYzMztKO0s2NzUyOTgwNjY0OTc5O0tN&apptime=1788177369&share_id=9ed13118122b44018802a188e4a7f47d&code=3oOC3RgJ12k&wechatWid=303519967a4c78fcd74bfe8cf6adc3e4&wechatOrigin=menu",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "一周不重复的酸奶碗丨搭配公式分享"
   },
   {
    "id": "YT-202609-001",
@@ -4515,8 +4928,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a966c5d000000000b00c1e4?source=webshare&xhsshare=pc_web&xsec_token=CBHJhJWPIj_j2_Ta1AMgcFTc8j6AXHipR_PSkL0rc2_mg=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a966c5d000000000b00c1e4?xsec_token=MB1afFbqg4CLAMFlAv2KAZxVriB987ggxOA7E0SePrRyU=&xsec_source=pc_pgy",
+   "title": "淡人vlog☕️桂花饼干茶拿铁 桃子三明治",
    "direction": null,
    "costK": 0.0,
    "fs": null,
@@ -4540,7 +4953,12 @@
    "sourceUrl": "https://brand-market-dashboard-august.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a966c5d000000000b00c1e4?source=webshare&xhsshare=pc_web&xsec_token=CBHJhJWPIj_j2_Ta1AMgcFTc8j6AXHipR_PSkL0rc2_mg=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "淡人vlog☕️桂花饼干茶拿铁 桃子三明治"
   },
   {
    "id": "YT-202609-002",
@@ -4605,8 +5023,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6a9e9027000000002802dbed?xsec_token=MBxJAWJGRRYSyeMtdd9dcPY-rMqNy1Sm9R73C_4uZFNsY=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a9e9027000000002802dbed?xsec_token=MBxJAWJGRRYSyeMtdd9dcPY2xMbHwITzOXul6eSPrkWqY=&xsec_source=pc_pgy",
+   "title": "速进，查收你的下午茶外卖爽吃榜✅",
    "direction": null,
    "costK": 690.0,
    "fs": 652.3,
@@ -4630,7 +5048,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6a9e9027000000002802dbed?xsec_token=MBxJAWJGRRYSyeMtdd9dcPY-rMqNy1Sm9R73C_4uZFNsY=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "速进，查收你的下午茶外卖爽吃榜✅"
   },
   {
    "id": "YT-202609-004",
@@ -4650,8 +5073,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a9ed55c000000000b035e7e?source=webshare&xhsshare=pc_web&xsec_token=ABJp90Qq2yyQRRQ247K2FBIKNnF0olBWT_A2HYZXGtac4=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a9ed55c000000000b035e7e?xsec_token=MBxJAWJGRRYSyeMtdd9dcPY3umv_4dw-MZt8zclel1cN0=&xsec_source=pc_pgy",
+   "title": "12款无蔗糖酸奶测评",
    "direction": null,
    "costK": 0.0,
    "fs": null,
@@ -4675,7 +5098,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a9ed55c000000000b035e7e?source=webshare&xhsshare=pc_web&xsec_token=ABJp90Qq2yyQRRQ247K2FBIKNnF0olBWT_A2HYZXGtac4=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "12款无蔗糖酸奶测评"
   },
   {
    "id": "YT-202609-005",
@@ -4695,8 +5123,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6a9ec9ce000000002b02510e?source=webshare&xhsshare=pc_web&xsec_token=ABJp90Qq2yyQRRQ247K2FBIDfEFWhsz6YxbdEUCYXySg4=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6a9ec9ce000000002b02510e?xsec_token=MBxJAWJGRRYSyeMtdd9dcPY-RqHw_V0SMTbCzmlZpzaRE=&xsec_source=pc_pgy",
+   "title": "howto｜6款无糖希腊酸奶🍼不吹不黑真实感受✨",
    "direction": null,
    "costK": 112.0,
    "fs": null,
@@ -4720,7 +5148,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6a9ec9ce000000002b02510e?source=webshare&xhsshare=pc_web&xsec_token=ABJp90Qq2yyQRRQ247K2FBIDfEFWhsz6YxbdEUCYXySg4=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "howto｜6款无糖希腊酸奶🍼不吹不黑真实感受✨"
   },
   {
    "id": "YT-202609-006",
@@ -4740,8 +5173,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6aaa76f400000000250352f0?xsec_token=AB-XJ5SKUTAVQduWclEjm79jyGeHHm8Zs5nH3NlDjG0Jc=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6aaa76f400000000250352f0?xsec_token=MBEwHvhA285yIjXRmheUjl2xPqUYf5qaciVrCQJqZkPmU=&xsec_source=pc_pgy",
+   "title": "求你们去小象一定要买这个！！！！！！！！",
    "direction": null,
    "costK": 0.0,
    "fs": 0.0,
@@ -4765,7 +5198,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6aaa76f400000000250352f0?xsec_token=AB-XJ5SKUTAVQduWclEjm79jyGeHHm8Zs5nH3NlDjG0Jc=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "求你们去小象一定要买这个！！！！！！！！"
   },
   {
    "id": "YT-202609-007",
@@ -4785,8 +5223,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6aacf8b30000000026008458?xsec_token=CBTiQ8qkA-bG6KJ43iBD7HflsE1AMG1HQDKr7JCk2PnRE=&xsec_source=app_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6aacf8b30000000026008458?xsec_token=MBTqRuZ4fCoMSl9YJwVXfqdkVFbznMxx6vWFBYhjL8Mws=&xsec_source=pc_pgy",
+   "title": "*请选择你的都市运动人设（2）：",
    "direction": null,
    "costK": 0.0,
    "fs": 97.8,
@@ -4810,7 +5248,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6aacf8b30000000026008458?xsec_token=CBTiQ8qkA-bG6KJ43iBD7HflsE1AMG1HQDKr7JCk2PnRE=&xsec_source=app_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "*请选择你的都市运动人设（2）："
   },
   {
    "id": "YT-202609-008",
@@ -4830,8 +5273,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6aaf430b0000000029014bf3?xsec_token=MBg7oPx-aaA5x0_NZ_1GzX9E3POZLa76BPvCdJNJw2IBc=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6aaf430b0000000029014bf3?xsec_token=MBg7oPx-aaA5x0_NZ_1GzX9AODvUxF7EOPZttHDkh_Ug0=&xsec_source=pc_pgy",
+   "title": "宅家秋日下午茶(☆):😚get吃柚子的仪式感🍂",
    "direction": null,
    "costK": 1980.0,
    "fs": 95.0,
@@ -4855,7 +5298,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6aaf430b0000000029014bf3?xsec_token=MBg7oPx-aaA5x0_NZ_1GzX9E3POZLa76BPvCdJNJw2IBc=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "宅家秋日下午茶(☆):😚get吃柚子的仪式感🍂"
   },
   {
    "id": "YT-202609-009",
@@ -4875,8 +5323,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6aaf7a9900000000290138dc?xsec_token=MBg7oPx-aaA5x0_NZ_1GzX9C5vO5aIW-_FpUzkfGGMWb4=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6aaf7a9900000000290138dc?xsec_token=MBg7oPx-aaA5x0_NZ_1GzX9Flb26lmYaXtf6WwTcwix1U=&xsec_source=pc_pgy",
+   "title": "当我突然意识到。。月饼🥮只是一种形状。。",
    "direction": null,
    "costK": 0.0,
    "fs": 0.0,
@@ -4900,7 +5348,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6aaf7a9900000000290138dc?xsec_token=MBg7oPx-aaA5x0_NZ_1GzX9C5vO5aIW-_FpUzkfGGMWb4=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "当我突然意识到。。月饼🥮只是一种形状。。"
   },
   {
    "id": "YT-202609-010",
@@ -4920,8 +5373,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab0f91d0000000035023a78?xsec_token=MBEhXHQSWhLhZ2WN8420sSY0xkUA5Awi0hKvOni6LkOHI=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab0f91d0000000035023a78?xsec_token=MBEhXHQSWhLhZ2WN8420sSY6EomKhtP3B_2BvCH8duUnc=&xsec_source=pc_pgy",
+   "title": "一不小心看到了切果Now的原材料",
    "direction": null,
    "costK": 880.0,
    "fs": 32.0,
@@ -4945,7 +5398,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab0f91d0000000035023a78?xsec_token=MBEhXHQSWhLhZ2WN8420sSY0xkUA5Awi0hKvOni6LkOHI=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "一不小心看到了切果Now的原材料"
   },
   {
    "id": "YT-202609-011",
@@ -4965,8 +5423,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab228c7000000003102405f?xsec_token=MBa1n2qUy5AisRnfBoo1xxIEyLO4YaBXTn9Wl_7v89LpA=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab228c7000000003102405f?xsec_token=MBa1n2qUy5AisRnfBoo1xxIKRZ7Kp0xYxIeReJ5fOIFac=&xsec_source=pc_pgy",
+   "title": "158 93斤｜生活化饮食快乐吃喝vlog🍧",
    "direction": null,
    "costK": 850.0,
    "fs": 1186.3,
@@ -4990,7 +5448,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab228c7000000003102405f?xsec_token=MBa1n2qUy5AisRnfBoo1xxIEyLO4YaBXTn9Wl_7v89LpA=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "158 93斤｜生活化饮食快乐吃喝vlog🍧"
   },
   {
    "id": "YT-202609-012",
@@ -5035,7 +5498,10 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "linkStatus": "unresolved",
+   "linkUpdatedAt": "2026-12-30",
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6aabca58000000001202409a?source=webshare&xhsshare=pc_web&xsec_token=ABDyMaFQL7B5iDzEPrckZrN5znEuWCtrTqhOg5CRrv6c4=&xsec_source=pc_share"
   },
   {
    "id": "YT-202609-013",
@@ -5055,8 +5521,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab22f41000000003400102d?xsec_token=MBa1n2qUy5AisRnfBoo1xxIIKI8t6R7BExokmcxaLoB9Y=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab22f41000000003400102d?xsec_token=MBa1n2qUy5AisRnfBoo1xxIF4rAL6e-3Hn_Y9682tKVdA=&xsec_source=pc_pgy",
+   "title": "VLOG🥲北京快乐打工人｜为什么要有调休🧨",
    "direction": null,
    "costK": 660.0,
    "fs": 228.6,
@@ -5080,7 +5546,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab22f41000000003400102d?xsec_token=MBa1n2qUy5AisRnfBoo1xxIIKI8t6R7BExokmcxaLoB9Y=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "VLOG🥲北京快乐打工人｜为什么要有调休🧨"
   },
   {
    "id": "YT-202609-014",
@@ -5145,8 +5616,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "分销",
-   "url": "https://www.xiaohongshu.com/discovery/item/6ab3793d0000000018012169?source=webshare&xhsshare=pc_web&xsec_token=MBo4uyrpgbJSLRXRFJWnFhdTX03hztq8dIznsoB_x7yHY=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab3793d0000000018012169?xsec_token=MB8Ml404TN8j-6wUkACuM4lWMO3GXjPf82jOEui-E8Ujo=&xsec_source=pc_pgy",
+   "title": "中秋快手免烤箱版🥮冰皮酸奶黑巧夹心月饼",
    "direction": null,
    "costK": 0.0,
    "fs": 0.0,
@@ -5170,7 +5641,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6ab3793d0000000018012169?source=webshare&xhsshare=pc_web&xsec_token=MBo4uyrpgbJSLRXRFJWnFhdTX03hztq8dIznsoB_x7yHY=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "中秋快手免烤箱版🥮冰皮酸奶黑巧夹心月饼"
   },
   {
    "id": "YT-202609-016",
@@ -5190,8 +5666,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab39388000000001c00e721?xsec_token=ABzlT7euqJ__Sb5fcnCc4YGr_nVIv4JOPxx2WPdWgQJaI=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab39388000000001c00e721?xsec_token=MB8Ml404TN8j-6wUkACuM4le0rKl6CKCbycrznnYKPNnY=&xsec_source=pc_pgy",
+   "title": "周四｜10:01到公司 打卡",
    "direction": null,
    "costK": 220.0,
    "fs": 2137.7,
@@ -5215,7 +5691,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab39388000000001c00e721?xsec_token=ABzlT7euqJ__Sb5fcnCc4YGr_nVIv4JOPxx2WPdWgQJaI=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "周四｜10:01到公司 打卡"
   },
   {
    "id": "YT-202609-017",
@@ -5235,8 +5716,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab49af1000000001b023618?xsec_token=ABkLGEj6z5rFne_31a0NquIryY_0PSjN8CTfZ1TA_xAdc=&xsec_source=app_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab49af1000000001b023618?xsec_token=MBeNO2JomCAdJ90OxMh-VHONkoWniAsh9oocfTepyVQGA=&xsec_source=pc_pgy",
+   "title": "独居vlog🥭上五休一的日子终于结束！",
    "direction": null,
    "costK": 570.0,
    "fs": 48.3,
@@ -5260,7 +5741,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab49af1000000001b023618?xsec_token=ABkLGEj6z5rFne_31a0NquIryY_0PSjN8CTfZ1TA_xAdc=&xsec_source=app_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "独居vlog🥭上五休一的日子终于结束！"
   },
   {
    "id": "YT-202609-018",
@@ -5280,8 +5766,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab4fab4000000001500d558?xsec_token=CBmDZXjBUhiC0TY8iKs07S793UOKqbh4fZS23Gjsdk6tc=&xsec_source=app_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab4fab4000000001500d558?xsec_token=MBeNO2JomCAdJ90OxMh-VHOMm_eimEXDJ9uXf9erC0roE=&xsec_source=pc_pgy",
+   "title": "生活日記/淡人宅家日常记录꙳✧˖°",
    "direction": null,
    "costK": 800.0,
    "fs": 9.3,
@@ -5305,7 +5791,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab4fab4000000001500d558?xsec_token=CBmDZXjBUhiC0TY8iKs07S793UOKqbh4fZS23Gjsdk6tc=&xsec_source=app_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "生活日記/淡人宅家日常记录꙳✧˖°"
   },
   {
    "id": "YT-202609-019",
@@ -5325,8 +5816,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab4e958000000001a021f1d?xsec_token=ABkLGEj6z5rFne_31a0NquIiz1p1L9d6fQY6Gs_rtauKw=&xsec_source=app_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab4e958000000001a021f1d?xsec_token=MBeNO2JomCAdJ90OxMh-VHOFrfabI7LDy_4E5YcR2GVz0=&xsec_source=pc_pgy",
+   "title": "外卖合集，好吃又善良的下午茶们🫶",
    "direction": null,
    "costK": 1690.0,
    "fs": 123.0,
@@ -5350,7 +5841,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab4e958000000001a021f1d?xsec_token=ABkLGEj6z5rFne_31a0NquIiz1p1L9d6fQY6Gs_rtauKw=&xsec_source=app_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "外卖合集，好吃又善良的下午茶们🫶"
   },
   {
    "id": "YT-202609-020",
@@ -5370,8 +5866,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "分销",
-   "url": "https://www.xiaohongshu.com/explore/6ab2469c000000003302eeb4?xsec_token=CBAgie2h7QPdyypOK3_qrCCzJKrZ1Ooqir2pYfhs7LmmI=&xsec_source=app_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab2469c000000003302eeb4?xsec_token=MBa1n2qUy5AisRnfBoo1xxIB5agw3y3Cc62gu3YrwGaeU=&xsec_source=pc_pgy",
+   "title": "秋冬应季酸奶碗|这4款我愿意吃千千万万次",
    "direction": null,
    "costK": 0.0,
    "fs": 1046.5,
@@ -5395,7 +5891,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab2469c000000003302eeb4?xsec_token=CBAgie2h7QPdyypOK3_qrCCzJKrZ1Ooqir2pYfhs7LmmI=&xsec_source=app_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "秋冬应季酸奶碗|这4款我愿意吃千千万万次"
   },
   {
    "id": "YT-202609-021",
@@ -5415,8 +5916,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/discovery/item/6ab4c7f6000000001203e343?source=webshare&xhsshare=pc_web&xsec_token=ABn5CQEmC6kso3cxgc84bd4zvS7QLlZQUmEtOOO3INr1Y=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab4c7f6000000001203e343?xsec_token=MBeNO2JomCAdJ90OxMh-VHOCYDf5KV5zaAQWYFUqkys28=&xsec_source=pc_pgy",
+   "title": "自制牛油果蛋黄蟹柳脆脆三明治🥪",
    "direction": null,
    "costK": 0.0,
    "fs": 91.1,
@@ -5440,7 +5941,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6ab4c7f6000000001203e343?source=webshare&xhsshare=pc_web&xsec_token=ABn5CQEmC6kso3cxgc84bd4zvS7QLlZQUmEtOOO3INr1Y=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "自制牛油果蛋黄蟹柳脆脆三明治🥪"
   },
   {
    "id": "YT-202609-022",
@@ -5460,8 +5966,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/discovery/item/6ab4b40d000000001500541f?source=webshare&xhsshare=pc_web&xsec_token=ABn5CQEmC6kso3cxgc84bd48RODf6eGniZspvcv6eyv0I=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab4b40d000000001500541f?xsec_token=MBeNO2JomCAdJ90OxMh-VHOLm-E5tN-R0vm-vyjZfaN1k=&xsec_source=pc_pgy",
+   "title": "芝士肉酱薯条🍟裹满酸奶酱❗️好吃到爆～",
    "direction": null,
    "costK": 0.0,
    "fs": 284.6,
@@ -5485,7 +5991,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6ab4b40d000000001500541f?source=webshare&xhsshare=pc_web&xsec_token=ABn5CQEmC6kso3cxgc84bd48RODf6eGniZspvcv6eyv0I=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "芝士肉酱薯条🍟裹满酸奶酱❗️好吃到爆～"
   },
   {
    "id": "YT-202609-023",
@@ -5505,8 +6016,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6ab787fc000000001a02bc31?xsec_token=MB3MZiOB47UXb23_IfiZ8wnr70idxhy0e8xBjcNVB5olE=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab787fc000000001a02bc31?xsec_token=MB3MZiOB47UXb23_IfiZ8wngqPURHFQy54FOpJin30I9Y=&xsec_source=pc_pgy",
+   "title": "原来柚子的吃法已经进化成这样了",
    "direction": null,
    "costK": 550.0,
    "fs": 0.8,
@@ -5530,7 +6041,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab787fc000000001a02bc31?xsec_token=MB3MZiOB47UXb23_IfiZ8wnr70idxhy0e8xBjcNVB5olE=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "原来柚子的吃法已经进化成这样了"
   },
   {
    "id": "YT-202609-024",
@@ -5640,8 +6156,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ab7334a000000000a020f89?xsec_token=MB3MZiOB47UXb23_IfiZ8wniKiguuhRXhx-TFvOXsfVok=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab7334a000000000a020f89?xsec_token=MB3MZiOB47UXb23_IfiZ8wnrykfKcsLWZQFXjvmdUdSpo=&xsec_source=pc_pgy",
+   "title": "健身基础一次吃透｜重新认识碳水蛋白脂肪",
    "direction": null,
    "costK": 484.0,
    "fs": null,
@@ -5665,7 +6181,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab7334a000000000a020f89?xsec_token=MB3MZiOB47UXb23_IfiZ8wniKiguuhRXhx-TFvOXsfVok=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "健身基础一次吃透｜重新认识碳水蛋白脂肪"
   },
   {
    "id": "YT-202609-027",
@@ -5730,8 +6251,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6ab8b6c7000000001203a146?xsec_token=MB-saXHKCbeVqTL_VQ-M7n0atiF7z3iCFQRULFd0veYVM=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab8b6c7000000001203a146?xsec_token=MB-saXHKCbeVqTL_VQ-M7n0YOskUJfOATk9h90TOXqY-E=&xsec_source=pc_pgy",
+   "title": "铁人五项（干噎版）赢了 又好像没赢",
    "direction": null,
    "costK": 0.0,
    "fs": 0.0,
@@ -5755,7 +6276,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab8b6c7000000001203a146?xsec_token=MB-saXHKCbeVqTL_VQ-M7n0atiF7z3iCFQRULFd0veYVM=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "铁人五项（干噎版）赢了 又好像没赢"
   },
   {
    "id": "YT-202609-029",
@@ -5775,8 +6301,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ab8d2b50000000015001674?xsec_token=MB-saXHKCbeVqTL_VQ-M7n0cyNSx5MUolbRCIBkG2lUa8=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ab8d2b50000000015001674?xsec_token=MB-saXHKCbeVqTL_VQ-M7n0VglZwMtlXMwqGeujgbIZgw=&xsec_source=pc_pgy",
+   "title": "谭成义老师饮食思路分享",
    "direction": null,
    "costK": 0.0,
    "fs": 13.0,
@@ -5800,7 +6326,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ab8d2b50000000015001674?xsec_token=MB-saXHKCbeVqTL_VQ-M7n0cyNSx5MUolbRCIBkG2lUa8=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "谭成义老师饮食思路分享"
   },
   {
    "id": "YT-202609-030",
@@ -5820,8 +6351,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6aba9c8200000000180108b6?source=webshare&xhsshare=pc_web&xsec_token=ABbxFGZl_28YFHUKelGTK5Pj9BlGIbDuKAUMP8GFB1ydA=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6aba9c8200000000180108b6?xsec_token=MB9vl4P35BV0ZxCpZ1aUPm70A0QSj0Qt8tY0DxyFpc0Wg=&xsec_source=pc_pgy",
+   "title": "plog.🍏留学回来 慢慢找回自己的生活节奏",
    "direction": null,
    "costK": 0.0,
    "fs": 1.0,
@@ -5845,7 +6376,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6aba9c8200000000180108b6?source=webshare&xhsshare=pc_web&xsec_token=ABbxFGZl_28YFHUKelGTK5Pj9BlGIbDuKAUMP8GFB1ydA=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "plog.🍏留学回来 慢慢找回自己的生活节奏"
   },
   {
    "id": "YT-202609-031",
@@ -5865,8 +6401,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6abb9570000000001a02ad88?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k3yzzRUO8CsxLbHTRDOPCp-w=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6abb9570000000001a02ad88?xsec_token=MBDTAHU7iz6PO5scR5lccUQerweQDDU4WP5ZU2fCxryKs=&xsec_source=pc_pgy",
+   "title": "谁懂！人生第一次掏马桶🚽💩",
    "direction": null,
    "costK": 0.0,
    "fs": 44.0,
@@ -5890,7 +6426,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6abb9570000000001a02ad88?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k3yzzRUO8CsxLbHTRDOPCp-w=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "谁懂！人生第一次掏马桶🚽💩"
   },
   {
    "id": "YT-202609-032",
@@ -5910,8 +6451,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/discovery/item/6abb793c000000000a0250e3?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k3z08uh3a9Epw1vNNep3eElI=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6abb793c000000000a0250e3?xsec_token=MBDTAHU7iz6PO5scR5lccUQQ1s0t3Ov-wN8mJGhlCNdvs=&xsec_source=pc_pgy",
+   "title": "猪瘾减速带，炫饭刹车皮~",
    "direction": null,
    "costK": 4500.0,
    "fs": null,
@@ -5935,7 +6476,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6abb793c000000000a0250e3?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k3z08uh3a9Epw1vNNep3eElI=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "猪瘾减速带，炫饭刹车皮~"
   },
   {
    "id": "YT-202609-033",
@@ -6000,8 +6546,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6abb6330000000001301bdd1?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k36ose9ICBxr5v8xBFhDmEoA=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6abb6330000000001301bdd1?xsec_token=MBDTAHU7iz6PO5scR5lccUQeyqDHEBh8QL9ok95qnvpaY=&xsec_source=pc_pgy",
+   "title": "吃练Vlog｜假期恢复训练📝直角肩塑造",
    "direction": null,
    "costK": 0.0,
    "fs": 1.0,
@@ -6025,7 +6571,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6abb6330000000001301bdd1?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k36ose9ICBxr5v8xBFhDmEoA=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "吃练Vlog｜假期恢复训练📝直角肩塑造"
   },
   {
    "id": "YT-202609-035",
@@ -6045,8 +6596,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6abb64320000000015017888?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k3394ey3cTxyc-2cGQ7YdgCQ=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6abb64320000000015017888?xsec_token=MBDTAHU7iz6PO5scR5lccUQdQhRFm948xmSBQVk3MFXiw=&xsec_source=pc_pgy",
+   "title": "节后恢复计划｜跟练＋一日饮食分享",
    "direction": null,
    "costK": 0.0,
    "fs": 6.0,
@@ -6070,7 +6621,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6abb64320000000015017888?source=webshare&xhsshare=pc_web&xsec_token=ABMNuXpZ4pelFvb2Og9V0k3394ey3cTxyc-2cGQ7YdgCQ=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "节后恢复计划｜跟练＋一日饮食分享"
   },
   {
    "id": "YT-202609-036",
@@ -6090,8 +6646,8 @@
    "channel": "切果NOW",
    "channel1": null,
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/explore/6abcb07b0000000014033738?xsec_token=MBl-17OHfazhrvRMRKYoLw1BBglLo62lcoisciqV6IhVw=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6abcb07b0000000014033738?xsec_token=MBl-17OHfazhrvRMRKYoLw1A_ZLtT9dfD525n5fQzEEuY=&xsec_source=pc_pgy",
+   "title": "没招了是我的最后一招",
    "direction": null,
    "costK": 550.0,
    "fs": null,
@@ -6115,7 +6671,12 @@
    "sourceUrl": "https://brand-market-dashboard-september.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6abcb07b0000000014033738?xsec_token=MBl-17OHfazhrvRMRKYoLw1BBglLo62lcoisciqV6IhVw=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "没招了是我的最后一招"
   },
   {
    "id": "YT-202609-037",
@@ -6135,8 +6696,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6abc8355000000001a029885?xsec_token=MBl-17OHfazhrvRMRKYoLw1H5KLJn-Pp0OhDWPW-H_4kc=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6abc8355000000001a029885?xsec_token=MBl-17OHfazhrvRMRKYoLw1NHPN0hnDbxZy5hC9hBppB0=&xsec_source=pc_pgy",
+   "title": "停止热量内耗 多咀嚼+百搭基底食物太香了",
    "direction": null,
    "costK": 0.0,
    "fs": 1.4,
@@ -6160,7 +6721,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6abc8355000000001a029885?xsec_token=MBl-17OHfazhrvRMRKYoLw1H5KLJn-Pp0OhDWPW-H_4kc=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "停止热量内耗 多咀嚼+百搭基底食物太香了"
   },
   {
    "id": "YT-202610-001",
@@ -6180,8 +6746,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ac8bc4c000000001b023ac4?xsec_token=MB188-waZVDU3ZUvbXZj6KDnXA7gt1AixHLjYBFGVUcks=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ac8bc4c000000001b023ac4?xsec_token=MB188-waZVDU3ZUvbXZj6KDkOJLkgkcEMOZEh3Zz4YwQo=&xsec_source=pc_pgy",
+   "title": "“我的身体里有只怪兽….”",
    "direction": null,
    "costK": 990.0,
    "fs": 0.0,
@@ -6205,7 +6771,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ac8bc4c000000001b023ac4?xsec_token=MB188-waZVDU3ZUvbXZj6KDnXA7gt1AixHLjYBFGVUcks=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "“我的身体里有只怪兽….”"
   },
   {
    "id": "YT-202610-002",
@@ -6225,8 +6796,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6accc5b30000000018007ce0?xsec_token=MB76fqN51hNPMHGkJlG__0UWHeMdDc1M3qh1Z3k-uYsh4=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6accc5b30000000018007ce0?xsec_token=MB76fqN51hNPMHGkJlG__0UQUKXvwvJk14vkap7a0YrC8=&xsec_source=pc_pgy",
+   "title": "留子勇闯互联网week4｜节后上班不沮丧教程🐮",
    "direction": null,
    "costK": 1200.0,
    "fs": 3.0,
@@ -6250,7 +6821,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6accc5b30000000018007ce0?xsec_token=MB76fqN51hNPMHGkJlG__0UWHeMdDc1M3qh1Z3k-uYsh4=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "留子勇闯互联网week4｜节后上班不沮丧教程🐮"
   },
   {
    "id": "YT-202610-003",
@@ -6270,8 +6846,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://xhslink.cn/o/9y0IGHwRApY",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ad5b9b6000000002f033914?xsec_token=MBaXr5Ui7xa1sWlPk0VCWBJHTLPtjpzLjfr6Cfg2eHXrA=&xsec_source=pc_pgy",
+   "title": "vlog｜超长固体杨枝甘露挞！煎饼改良版🥭✨",
    "direction": null,
    "costK": 0.0,
    "fs": 1536.6,
@@ -6295,7 +6871,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/9y0IGHwRApY",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog｜超长固体杨枝甘露挞！煎饼改良版🥭✨"
   },
   {
    "id": "YT-202610-004",
@@ -6315,8 +6896,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6ad6c18200000000270149ce?xsec_token=MBdek2YC8gzEvuKWOnT4jSfYeMJEFzVN0dBn_ZiErpeoM=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ad6c18200000000270149ce?xsec_token=MBdek2YC8gzEvuKWOnT4jSfXkcUmpDO4YzkeKPXlHGP7I=&xsec_source=pc_pgy",
+   "title": "写点我吃过的小象（1/100）",
    "direction": null,
    "costK": 140.0,
    "fs": 470.0,
@@ -6340,7 +6921,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ad6c18200000000270149ce?xsec_token=MBdek2YC8gzEvuKWOnT4jSfYeMJEFzVN0dBn_ZiErpeoM=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "写点我吃过的小象（1/100）"
   },
   {
    "id": "YT-202610-005",
@@ -6385,7 +6971,10 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "linkStatus": "unresolved",
+   "linkUpdatedAt": "2026-12-30",
+   "oldUrl": "https://www.xiaohongshu.com/user/profile/57addeb66a6a6933cee7b6e9?xsec_token=YBAH2bn12tyGZXoeKomkDAZ19H0qFgpZDf6DV0QB0ahMU=&xsec_source=app_share&xhsshare=WeixinSession&appuid=57addeb66a6a6933cee7b6e9&apptime=1791538737&share_id=260e2dafa4ac41e4a8ecc87f76468151&track_code=8K0sZ9sFK6R"
   },
   {
    "id": "YT-202610-006",
@@ -6405,8 +6994,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/discovery/item/6ad9e49f000000003300f3bd?source=webshare&xhsshare=pc_web&xsec_token=ABE5VEiFWywqtNYsdaWudQoy_dailSigIuSa5e7qar8pI=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ad9e49f000000003300f3bd?xsec_token=MB-x7kNoLwuoMEhyZ905Mo1KEF9THL77qkGS8Om6M6Rnw=&xsec_source=pc_pgy",
+   "title": "我承认，你让我变了心🥹",
    "direction": null,
    "costK": 0.0,
    "fs": 5.2,
@@ -6430,7 +7019,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6ad9e49f000000003300f3bd?source=webshare&xhsshare=pc_web&xsec_token=ABE5VEiFWywqtNYsdaWudQoy_dailSigIuSa5e7qar8pI=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "我承认，你让我变了心🥹"
   },
   {
    "id": "YT-202610-007",
@@ -6450,8 +7044,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ad9f80c000000003102e436?xsec_token=MB-x7kNoLwuoMEhyZ905Mo1L8xmVLVIcLV4cERN3DkhMU=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ad9f80c000000003102e436?xsec_token=MB-x7kNoLwuoMEhyZ905Mo1K9IO21Dxo0OAnkPFHVYy_4=&xsec_source=pc_pgy",
+   "title": "李家珍、干噎酸奶和crush，谁更烧心",
    "direction": null,
    "costK": 0.0,
    "fs": 22.1,
@@ -6475,7 +7069,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ad9f80c000000003102e436?xsec_token=MB-x7kNoLwuoMEhyZ905Mo1L8xmVLVIcLV4cERN3DkhMU=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "李家珍、干噎酸奶和crush，谁更烧心"
   },
   {
    "id": "YT-202610-008",
@@ -6495,8 +7094,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6adae38a000000002a03b674?xsec_token=MBD9wlp63PkaO2WisFlLGp6Sj_RY99HTg3SzF2gaANAOo=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6adae38a000000002a03b674?xsec_token=MBD9wlp63PkaO2WisFlLGp6UpnukBMYEvCtmJs24CWJZU=&xsec_source=pc_pgy",
+   "title": "36岁 半年减出8块腹肌！减脂餐抄作业！",
    "direction": null,
    "costK": 2400.0,
    "fs": null,
@@ -6520,7 +7119,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6adae38a000000002a03b674?xsec_token=MBD9wlp63PkaO2WisFlLGp6Sj_RY99HTg3SzF2gaANAOo=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "36岁 半年减出8块腹肌！减脂餐抄作业！"
   },
   {
    "id": "YT-202610-009",
@@ -6540,8 +7144,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://xhslink.cn/o/5RmDZmhlFO2",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6adb58e4000000002403be2d?xsec_token=MBZQWr1jOM55p61hUKpNHRIwcOmefT_q3Fbys_nIYAclk=&xsec_source=pc_pgy",
+   "title": "固体杨枝甘露脆脆角🥭吃商开挂邪修diy！",
    "direction": null,
    "costK": 0.0,
    "fs": 134.8,
@@ -6565,7 +7169,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/5RmDZmhlFO2",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "固体杨枝甘露脆脆角🥭吃商开挂邪修diy！"
   },
   {
    "id": "YT-202610-010",
@@ -6585,8 +7194,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/explore/6adf1b8c0000000015011d11?xsec_token=ABvR397KHSm-HwaE2Z-9BcuXU0rEXLYnQVoPreuBKQlTU=&xsec_source=pc_user",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6adf1b8c0000000015011d11?xsec_token=MBwCBoWF3sncz0GzZcdlKm0qr5nTHylvrM8xCvtx9TOe4=&xsec_source=pc_pgy",
+   "title": "固体酸奶糕做法来啦",
    "direction": null,
    "costK": 1100.0,
    "fs": null,
@@ -6610,7 +7219,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6adf1b8c0000000015011d11?xsec_token=ABvR397KHSm-HwaE2Z-9BcuXU0rEXLYnQVoPreuBKQlTU=&xsec_source=pc_user",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "固体酸奶糕做法来啦"
   },
   {
    "id": "YT-202610-011",
@@ -6630,8 +7244,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/discovery/item/6adf2586000000000200bf9b?source=webshare&xhsshare=pc_web&xsec_token=AB5S9ZERdqLpGaGT8mZbvu90PuDjWVENcPEq4ROTGV0Z4=&xsec_source=pc_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6adf2586000000000200bf9b?xsec_token=MBwCBoWF3sncz0GzZcdlKm0oJArgj9xmzQUtFC16q3MXQ=&xsec_source=pc_pgy",
+   "title": "vlog｜如何提升上班幸福感（好物分享3.0 🧾",
    "direction": null,
    "costK": 3000.0,
    "fs": 269.0,
@@ -6655,7 +7269,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/discovery/item/6adf2586000000000200bf9b?source=webshare&xhsshare=pc_web&xsec_token=AB5S9ZERdqLpGaGT8mZbvu90PuDjWVENcPEq4ROTGV0Z4=&xsec_source=pc_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "vlog｜如何提升上班幸福感（好物分享3.0 🧾"
   },
   {
    "id": "YT-202610-012",
@@ -6765,8 +7384,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ae04c1f000000001703f099?xsec_token=AB5x0Yo1_tnYOBAXJK1s5hxlrciFCqgTKfveypTfdvqIY=&xsec_source=app_share",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ae04c1f000000001703f099?xsec_token=MBWH272qSeI9qnQxfDe8VXheuU-HPfU9zdIcoC9u9WdSU=&xsec_source=pc_pgy",
+   "title": "超绝脆皮巧克力麻薯干噎酸奶糖葫芦！附做法",
    "direction": null,
    "costK": 0.0,
    "fs": 199.9,
@@ -6790,7 +7409,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ae04c1f000000001703f099?xsec_token=AB5x0Yo1_tnYOBAXJK1s5hxlrciFCqgTKfveypTfdvqIY=&xsec_source=app_share",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "超绝脆皮巧克力麻薯干噎酸奶糖葫芦！附做法"
   },
   {
    "id": "YT-202610-015",
@@ -6855,8 +7479,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ae0318100000000190006b4?xsec_token=MBWH272qSeI9qnQxfDe8VXhZ1XDdNOKw780WsjVB42od4=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ae0318100000000190006b4?xsec_token=MBWH272qSeI9qnQxfDe8VXhSrLHbPx-FCkuxFthJvqas4=&xsec_source=pc_pgy",
+   "title": "不是油炸胜似油炸！天妇罗空气炸锅一锅出！",
    "direction": null,
    "costK": 0.0,
    "fs": 0.1,
@@ -6880,7 +7504,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ae0318100000000190006b4?xsec_token=MBWH272qSeI9qnQxfDe8VXhZ1XDdNOKw780WsjVB42od4=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "不是油炸胜似油炸！天妇罗空气炸锅一锅出！"
   },
   {
    "id": "YT-202610-017",
@@ -6945,8 +7574,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ae17bb2000000002b01fc6b?xsec_token=MBgYCtgoCPIzn-p2MKOpnfHJ3ucevDgzjVj_XkrCRI8rE=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ae17bb2000000002b01fc6b?xsec_token=MBgYCtgoCPIzn-p2MKOpnfHOC6v4ilS6FXcYDAfGqv8bM=&xsec_source=pc_pgy",
+   "title": "",
    "direction": null,
    "costK": 0.0,
    "fs": 8050.0,
@@ -6970,7 +7599,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ae17bb2000000002b01fc6b?xsec_token=MBgYCtgoCPIzn-p2MKOpnfHJ3ucevDgzjVj_XkrCRI8rE=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": ""
   },
   {
    "id": "YT-202610-019",
@@ -7035,8 +7669,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://www.xiaohongshu.com/explore/6ae1a773000000002800bac7?xsec_token=MBgYCtgoCPIzn-p2MKOpnfHCqv3a457S2B5YTA3iY0heQ=&xsec_source=pc_pgy",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ae1a773000000002800bac7?xsec_token=MBgYCtgoCPIzn-p2MKOpnfHAK_-ASpNJSzryTKbDhP0J8=&xsec_source=pc_pgy",
+   "title": "165/95吃什么 | 3️⃣份秋冬美拉德低卡酸奶杯",
    "direction": null,
    "costK": 0.0,
    "fs": 5.1,
@@ -7060,7 +7694,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/explore/6ae1a773000000002800bac7?xsec_token=MBgYCtgoCPIzn-p2MKOpnfHCqv3a457S2B5YTA3iY0heQ=&xsec_source=pc_pgy",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "165/95吃什么 | 3️⃣份秋冬美拉德低卡酸奶杯"
   },
   {
    "id": "YT-202610-021",
@@ -7080,8 +7719,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://www.xiaohongshu.com/user/profile/61d2c3fb0000000010005ce6",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6ae3218d0000000015014f2a?xsec_token=MB9Yvhq_-qTcX2dynHFpnzidrqJtT_JYvz_nw7sw8-mQg=&xsec_source=pc_pgy",
+   "title": "天呐🔥我做脆皮布朗尼已经是next level❗️🫐",
    "direction": null,
    "costK": 450.0,
    "fs": null,
@@ -7105,7 +7744,12 @@
    "sourceUrl": "https://brand-market-dashboard-october.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/user/profile/61d2c3fb0000000010005ce6",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "天呐🔥我做脆皮布朗尼已经是next level❗️🫐"
   },
   {
    "id": "YT-202610-022",
@@ -7800,8 +8444,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://xhslink.cn/o/3pDKC1KpYg3",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6afd78ea000000002b0352fc?xsec_token=MB2uBsUy8E1XYuZBkF0vPPfvezNH6mC7WpVd2m7HlqtBo=&xsec_source=pc_pgy",
+   "title": "自制咒语版糖葫芦",
    "direction": null,
    "costK": 609.4,
    "fs": 6730.6,
@@ -7825,7 +8469,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/3pDKC1KpYg3",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "自制咒语版糖葫芦"
   },
   {
    "id": "YT-202611-011",
@@ -8475,8 +9124,8 @@
    "channel": "全线",
    "channel1": "全线",
    "channel2": "全线",
-   "url": "https://xhslink.cn/o/1mFxai07M9z",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6b03e7b3000000002903d0c5?xsec_token=MB63ddh9kac9W6o3O4dZk-BZ1yEyGMSVhWnNfch9vNbz8=&xsec_source=pc_pgy",
+   "title": "孕晚期干饭指南｜嘴馋也能吃得稳稳当当",
    "direction": null,
    "costK": 330.0,
    "fs": 119.0,
@@ -8500,7 +9149,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/1mFxai07M9z",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "孕晚期干饭指南｜嘴馋也能吃得稳稳当当"
   },
   {
    "id": "YT-202611-026",
@@ -8520,8 +9174,8 @@
    "channel": "小象",
    "channel1": "O2O",
    "channel2": "小象",
-   "url": "https://xhslink.cn/o/3fvsIJe4yNK",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6b0421da000000001603ca7d?xsec_token=MBeOplwOcPk9C-SICPK-7VunWtTeIKqq1T6u2JfeQsa14=&xsec_source=pc_pgy",
+   "title": "第42期｜国民家常菜&干噎酸奶膏沉浸式吃吃",
    "direction": null,
    "costK": 1867.0,
    "fs": 814.6,
@@ -8545,7 +9199,12 @@
    "sourceUrl": "https://brand-market-dashboard-november.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/3fvsIJe4yNK",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "第42期｜国民家常菜&干噎酸奶膏沉浸式吃吃"
   },
   {
    "id": "YT-202611-027",
@@ -8565,8 +9224,8 @@
    "channel": "小象",
    "channel1": "小象",
    "channel2": "小象",
-   "url": "https://xhslink.cn/o/sMuBSZymNn",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6b051aef000000002a019182?xsec_token=MB26PoNSggRYuPf6l6r7M2wqBpS-FztcDYyb-Y_N29a4k=&xsec_source=pc_pgy",
+   "title": "最近很上瘾的烤苹果冷萃酸奶碗🥣",
    "direction": null,
    "costK": 0.0,
    "fs": 2195.2,
@@ -8590,7 +9249,12 @@
    "sourceUrl": "https://brand-market-dashboard-december.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://xhslink.cn/o/sMuBSZymNn",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "最近很上瘾的烤苹果冷萃酸奶碗🥣"
   },
   {
    "id": "YT-202611-028",
@@ -8790,8 +9454,8 @@
    "channel": "切果NOW",
    "channel1": "切果",
    "channel2": null,
-   "url": "https://www.xiaohongshu.com/user/profile/60a71f1d0000000001002819",
-   "title": null,
+   "url": "https://www.xiaohongshu.com/explore/6b05743b0000000023013307?xsec_token=MB26PoNSggRYuPf6l6r7M2wtSgEy5RFfPl4u3w2okszks=&xsec_source=pc_pgy",
+   "title": "果切吃法怎么又升级了…",
    "direction": null,
    "costK": 0.0,
    "fs": 2.4,
@@ -8815,7 +9479,12 @@
    "sourceUrl": "https://brand-market-dashboard-december.pages.dev",
    "enrich": null,
    "dateConflict": null,
-   "note": null
+   "note": null,
+   "oldUrl": "https://www.xiaohongshu.com/user/profile/60a71f1d0000000001002819",
+   "linkStatus": "verified",
+   "linkUpdatedAt": "2026-12-30",
+   "linkSource": "pgy",
+   "xhsTitle": "果切吃法怎么又升级了…"
   },
   {
    "id": "YT-202611-033",
