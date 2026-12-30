@@ -45,9 +45,6 @@
   var siteBase = function () {
     return location.origin + location.pathname.replace(/[^\/]*$/, '');
   };
-  var assetPerma = function (id) {
-    return siteBase() + '#asset/' + encodeURIComponent(id);
-  };
 
   var LS_KEY = 'ytal-v03-state';
   var DATA = null, ROWS = [], ROW_BY_ID = {};
@@ -312,7 +309,8 @@
       vtag = '<span class="vdur"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z"/></svg>' + esc(fmtDur(dur) || '视频') + '</span>';
     }
     var noContent = a._has ? '' : '<span class="htag2">未采正文</span>';
-    return '<div class="cover ' + (hasImg ? 'has-img' : 'no-img') + '" style="background:' + colorOf(a) + '">' + cover + ptag + hot + vtag + noContent +
+    var imgn = imgs.length > 1 ? '<span class="imgn">' + imgs.length + ' 图</span>' : '';
+    return '<div class="cover ' + (hasImg ? 'has-img' : 'no-img') + '" style="background:' + colorOf(a) + '">' + cover + ptag + hot + vtag + imgn + noContent +
       '<div class="ph"><div class="ph-top"><i></i>' + esc(a.sku || '未分类') + '</div><div class="ph-txt">' + esc(a._title || '（无标题）') + '</div></div></div>';
   }
   function renderFeed() {
@@ -531,16 +529,10 @@
     var n = a._n || {};
     var imgs = a._imgs || [];
     var src = sourceOf(a);
-    var perma = assetPerma(a.id);
     $('detail').classList.add('on');
     $('detail').setAttribute('aria-hidden', 'false');
     $('dTitle').textContent = a._title || '（无标题）';
     $('dSub').textContent = [a.platform, a._ctype, a.sku, a.month].filter(Boolean).join(' · ');
-    var copyBtn = $('dCopyBtn');
-    if (copyBtn) {
-      copyBtn.setAttribute('data-copy', perma);
-      copyBtn.setAttribute('data-copy-label', '已复制内置链接');
-    }
     var sl = $('dSourceLink');
     if (sl) {
       if (src) {
@@ -554,14 +546,21 @@
     }
     var plat = a.platform || '';
     var pcls = plat === '小红书' ? 'xhs' : plat === '抖音' ? 'douyin' : plat === '快手' ? 'kuaishou' : plat === '视频号' ? 'weixin' : '';
-    var main = imgs.length
-      ? '<img id="galleryMain" src="' + esc(imgs[0]) + '" alt="">'
-      : '<div class="ph"><div class="ph-top"><i></i>' + esc(a.sku || '未分类') + '</div><div class="ph-txt">' + esc(a._title || '（无标题）') + '</div></div>';
-    var thumbs = imgs.length > 1
-      ? '<div class="dthumbs lc-scroll" id="dThumbs">' + imgs.map(function (p, i) {
-        return '<div class="dthumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '"><img src="' + esc(p) + '" alt="" loading="lazy"></div>';
+    var vparts = (n.vp && n.vp.length) ? n.vp.slice() : [];
+    var vidDur = n.vd || (n.v ? (n.v.d || n.v.duration) : null);
+    var videoHtml = '';
+    if (vparts.length) {
+      videoHtml = '<div class="dvideo-wrap">' +
+        '<video id="dVideo" class="dvideo" controls playsinline preload="metadata"' + (imgs.length ? ' poster="' + esc(imgs[0]) + '"' : '') + ' src="' + esc(vparts[0]) + '">您的浏览器不支持视频播放。</video>' +
+        '<div class="dvmeta"><span id="dvPart"></span><span>' + esc(fmtDur(vidDur) || '视频') + '</span></div></div>';
+    } else if (a._ctype === '视频' && a._has && !imgs.length) {
+      videoHtml = '<div class="dnotice">该视频暂未能内嵌：原平台链接需登录或已失效，无法重新获取视频流；以下保留已采集的正文。</div>';
+    }
+    var imgsHtml = imgs.length
+      ? '<div class="dgal-stack" id="dGal">' + imgs.map(function (p, i) {
+        return '<img src="' + esc(p) + '" alt="图片 ' + (i + 1) + ' / ' + imgs.length + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '">';
       }).join('') + '</div>'
-      : '';
+      : (vparts.length ? '' : '<div class="dmain no-img"><div class="ph"><div class="ph-top"><i></i>' + esc(a.sku || '未分类') + '</div><div class="ph-txt">' + esc(a._title || '（无标题）') + '</div></div></div>');
     var tags = (n.tg || []).filter(Boolean);
     var contentHtml;
     if (a._has) {
@@ -570,7 +569,7 @@
         ? '<div class="dtext">' + esc(desc) + '</div>'
         : '<div class="dnotice">该笔记正文为空（原平台未填写正文）。</div>';
     } else {
-      contentHtml = '<div class="dnotice">该笔记的原平台内容暂未采集：原笔记链接已失效或笔记不可见。以下保留资产库中的投放与效果数据，可通过内置永久链接在站内查看。</div>';
+      contentHtml = '<div class="dnotice">该笔记的原平台内容暂未采集：原笔记链接已失效或笔记不可见。以下保留资产库中的基础资产信息。</div>';
     }
     var videoBadge = '';
     if (a._ctype === '视频') {
@@ -592,37 +591,19 @@
       ['内容方向', a.direction || '—'],
       ['来源范围', a.scope || '—']
     ];
-    var perfRows = [
-      ['总费用', a.cost == null ? '—' : fmtRaw(a.cost)],
-      ['K费用', a.costK == null ? '—' : fmtRaw(a.costK)],
-      ['FS费用', a.fs == null ? '—' : fmtRaw(a.fs)],
-      ['曝光量', a.pv == null ? '—' : fmtRaw(a.pv, 0)],
-      ['阅读量', a.reads == null ? '—' : fmtRaw(a.reads, 0)],
-      ['点赞', a.likes == null ? '—' : fmtRaw(a.likes, 0)],
-      ['收藏', a.saves == null ? '—' : fmtRaw(a.saves, 0)],
-      ['评论', a.comments == null ? '—' : fmtRaw(a.comments, 0)],
-      ['互动量', a.interactions == null ? '—' : fmtRaw(a.interactions, 0)],
-      ['CPM', a.cpm == null ? '—' : fmtCpm(a.cpm)],
-      ['CPE', a.cpe == null ? '—' : fmtRaw(a.cpe)],
-      ['爆文候选', a.hot || '—']
-    ];
     function metaTable(rows) {
       return '<div class="metaTable">' + rows.map(function (r) {
         return '<div class="mrow"><span class="k">' + esc(r[0]) + '</span><span class="v" title="' + esc(r[1]) + '">' + esc(r[1]) + '</span></div>';
       }).join('') + '</div>';
     }
-    var perfFilled = perfRows.filter(function (r) { return r[1] !== '—' && r[1] !== ''; });
-    var perfHtml = perfFilled.length ? metaTable(perfFilled) : '<div class="dnotice">源表中这条素材暂无投放与效果数据（待确认补录）。</div>';
     var linksHtml = '<div class="metaTable">' +
-      '<div class="mrow"><span class="k">内置永久链接</span><span class="v"><a class="plink" href="' + esc(perma) + '">' + esc(perma) + '</a><button class="cp" type="button" data-copy="' + esc(perma) + '" data-copy-label="已复制内置链接">复制</button></span></div>' +
       (src ? '<div class="mrow"><span class="k">当月看板（站内）</span><span class="v"><a href="' + esc(sourcePerma(src)) + '" target="_blank" rel="noopener">' + esc(src.name + ' · ' + src.asOf) + '</a></span></div>' : '') +
       (a.url ? '<div class="mrow"><span class="k">原平台链接</span><span class="v"><span class="plainurl" data-tip="原平台链接仅作记录，站内不跳转">' + esc(a.url) + '</span><button class="cp" type="button" data-copy="' + esc(a.url) + '" data-copy-label="已复制原链接">复制</button></span></div>' : '') +
       (n.nid ? '<div class="mrow"><span class="k">笔记 ID</span><span class="v" title="' + esc(n.nid) + '">' + esc(n.nid) + '</span></div>' : '') +
       '</div>';
     var body = '<div class="dgrid">' +
       '<div class="dgallery">' +
-      '<div class="dmain' + (imgs.length ? '' : ' no-img') + '">' + main + '</div>' +
-      thumbs +
+      videoHtml + imgsHtml +
       '<div class="dmetrics">' + metricsHtml(a) + '</div>' +
       '<div class="dinfo-row">' +
       '<span class="dinfo">图片<b>' + imgs.length + '</b></span>' +
@@ -635,20 +616,27 @@
       '<h2 class="dnote-title">' + esc(a._title || '（无标题）') + '</h2>' +
       contentHtml +
       (tags.length ? '<div class="dsection"><h4>笔记标签</h4><div class="tags">' + tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></div>' : '') +
-      '<div class="dsection"><h4>投放与效果</h4>' + perfHtml + '</div>' +
       '<div class="dsection"><h4>资产信息</h4>' + metaTable(assetRows) + '</div>' +
       '<div class="dsection"><h4>链接</h4>' + linksHtml + '</div>' +
       '</div></div>';
     $('dBody').innerHTML = body;
     $('dBody').scrollTop = 0;
-    var th = $('dThumbs'), gm = $('galleryMain');
-    if (th && gm) {
-      th.querySelectorAll('.dthumb').forEach(function (t) {
-        t.onclick = function () {
-          var i = Number(t.dataset.i) || 0;
-          gm.src = imgs[i];
-          th.querySelectorAll('.dthumb').forEach(function (x) { x.classList.toggle('on', x === t); });
-        };
+    var vid = $('dVideo');
+    if (vid && vparts.length) {
+      var partIdx = 0;
+      var partEl = $('dvPart');
+      function syncPart() {
+        if (partEl) partEl.textContent = vparts.length > 1 ? '第 ' + (partIdx + 1) + ' / ' + vparts.length + ' 段' : '视频';
+      }
+      syncPart();
+      vid.addEventListener('ended', function () {
+        if (partIdx < vparts.length - 1) {
+          partIdx += 1;
+          vid.src = vparts[partIdx];
+          syncPart();
+          var p = vid.play();
+          if (p && p.catch) p.catch(function () {});
+        }
       });
     }
     if (pushHash) {

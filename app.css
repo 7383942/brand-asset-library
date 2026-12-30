@@ -270,7 +270,7 @@ body{-webkit-font-smoothing:antialiased}
 @media (max-width:1439px){.feed{column-count:3}}
 @media (max-width:1199px){.feed{column-count:3}}
 @media (max-width:899px){.feed{column-count:2}}
-@media (max-width:599px){.feed{column-count:1}.dthumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:599px){.feed{column-count:1}}
 
 
 /* ───────── 用推资产库：内置永久链接 / 复制 / 数据源浮层 ───────── */
@@ -326,3 +326,11 @@ body{-webkit-font-smoothing:antialiased}
 
 .note .cover.no-img .ph-top{display:none}
 .note .cover.no-img .ph{justify-content:flex-end}
+
+/* 多图全量堆叠 / 内嵌视频 / 封面图数 */
+.dgal-stack{display:flex;flex-direction:column;gap:8px}
+.dgal-stack img{width:100%;height:auto;display:block;border-radius:var(--lc-radius);border:1px solid var(--lc-line);background:#f6f6f6}
+.dvideo-wrap{border:1px solid var(--lc-line);border-radius:var(--lc-radius);overflow:hidden;background:#0d0d0d;margin-bottom:8px}
+.dvideo{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block;background:#000}
+.dvmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;font-size:9px;color:var(--lc-ink-3);background:#fafafa;border-top:1px solid var(--lc-line)}
+.note .cover .imgn{position:absolute;left:8px;top:36px;z-index:2;height:18px;display:inline-flex;align-items:center;padding:0 6px;border-radius:9px;background:rgba(19,23,34,.64);color:#fff;font-size:8.5px;font-weight:600;letter-spacing:.02em}
