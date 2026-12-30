@@ -10,86 +10,96 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="wrap">
+<div class="app">
   <div class="top">
-    <span class="h1" id="h1">用推 · 种草投放资产库</span>
-    <span class="chip" id="chip" data-time-open="1" aria-expanded="false">v0.2 · 数据至 2026-12-22</span>
+    <div class="brand">
+      <span class="mark">用</span>
+      <b>用推 · 种草投放资产库</b>
+      <span id="chip">v0.2 · 数据至 2026-12-22</span>
+    </div>
     <div class="srch" id="srch">
       <svg class="mag" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-      <input id="q" type="text" placeholder="搜索达人 / 产品 / 内容方向" autocomplete="off">
-      <div class="srch-pop" id="qpop" hidden></div>
+      <input id="q" type="text" placeholder="搜索达人 / 产品 / 笔记正文 / 标签" autocomplete="off">
+      <div class="srch-pop" id="qpop"></div>
     </div>
-    <div class="dds" id="filterBar"></div>
-    <span class="spacer"></span>
-    <span class="state" id="state"></span>
-    <button class="reset" id="reset" type="button" hidden>清除筛选</button>
+    <div class="dd" id="typeDD">
+      <button class="dd-btn" id="typeBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="k">类型</span><span class="lbl" id="typeLabel">全部类型</span><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="dd-menu" id="typeMenu" role="listbox"></div>
+    </div>
+    <div class="top-right">
+      <button class="src-chip" id="srcBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><i></i>数据源与看板</button>
+    </div>
   </div>
 
   <div class="grid lc-grid">
-    <section class="lc-card card" id="m-governance">
-      <header><span class="lc-title">口径与版本</span><span class="htag" id="govTag">v0.2</span></header>
-      <div class="bodybox scroll lc-scroll" id="governanceBody"></div>
+    <section class="lc-card card-hover" id="side">
+      <header>
+        <span class="lc-title">筛选</span>
+        <span class="lc-tabs" id="sideTabs">
+          <span class="lc-tab on" data-t="sku">SKU线</span>
+          <span class="lc-tab" data-t="month">月份</span>
+          <span class="lc-tab" data-t="channel">渠道</span>
+          <span class="lc-tab" data-t="direction">方向</span>
+        </span>
+      </header>
+      <div class="side-body"><div class="slist lc-scroll" id="sideList"></div></div>
     </section>
 
-    <section class="lc-card card" id="m-kpi">
-      <header><span class="lc-title">核心总览</span><span class="htag">当前筛选</span></header>
+    <section class="lc-card" id="kpiCard">
+      <header><span class="lc-title">核心总览</span><span class="lc-sub" id="kpiScope"></span></header>
       <div class="kpis" id="kpis"></div>
     </section>
 
-    <section class="lc-card card" id="m-skudist">
-      <header><span class="lc-title">SKU线分布</span></header>
-      <div class="bodybox scroll lc-scroll" id="skudist"></div>
+    <section class="lc-card card-hover" id="board">
+      <header>
+        <span class="lc-title">素材明细</span>
+        <span class="lc-tabs board-tabs" id="boardTabs">
+          <span class="lc-tab on" data-t="all">全部</span>
+          <span class="lc-tab" data-t="brand">品牌市场</span>
+          <span class="lc-tab" data-t="cut">切果NOW</span>
+          <span class="lc-tab" data-t="video">视频</span>
+          <span class="lc-tab" data-t="normal">图文</span>
+          <span class="lc-tab" data-t="hot">爆文候选</span>
+          <span class="lc-tab" data-t="content">已采正文</span>
+          <span class="lc-tab" data-t="fav">收藏</span>
+        </span>
+        <div class="board-tools">
+          <span class="count-lbl" id="feedCount"></span>
+          <div class="sort-wrap">
+            <button class="sort-btn" id="sortBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="sortLabel">点赞最多</span><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+            <div class="sort-menu" id="sortMenu" role="listbox"></div>
+          </div>
+        </div>
+      </header>
+      <div class="feed-wrap"><div class="feed-scroll lc-scroll" id="feedScroll"><div class="feed" id="feed"></div></div></div>
     </section>
 
-    <section class="lc-card card" id="m-top">
-      <header><span class="lc-title">Top 爆文候选</span><span class="htag" id="topCount"></span></header>
-      <div class="bodybox scroll lc-scroll" id="topBody"></div>
-    </section>
-
-    <section class="lc-card card" id="m-platform">
-      <header><span class="lc-title">分布</span>
-        <span class="lc-tabs" id="dimTabs">
-          <span class="lc-tab on" data-dim="platform">平台</span>
-          <span class="lc-tab" data-dim="ctype">形式</span>
-          <span class="lc-tab" data-dim="tier">达人层级</span>
+    <section class="lc-card card-hover" id="rankCard">
+      <header>
+        <span class="lc-title">排行与分布</span>
+        <span class="lc-tabs" id="rankTabs">
+          <span class="lc-tab on" data-t="hot">点赞榜</span>
+          <span class="lc-tab" data-t="new">最新</span>
+          <span class="lc-tab" data-t="dist">分布</span>
         </span>
       </header>
-      <div class="bodybox scroll lc-scroll" id="platformBody"></div>
-    </section>
-
-    <section class="lc-card card" id="m-table">
-      <header><span class="lc-title">素材明细</span>
-        <span class="lc-tabs tbl-head-tabs" id="tableTabs">
-          <span class="lc-tab on" data-tab="all">全部</span>
-          <span class="lc-tab" data-tab="brand">品牌市场</span>
-          <span class="lc-tab" data-tab="cut">切果NOW</span>
-          <span class="lc-tab" data-tab="fav">收藏</span>
-        </span>
-        <span class="htag" id="tableCount"></span>
-      </header>
-      <div class="tbl-scroll lc-scroll" id="tableHost"></div>
-    </section>
-
-    <section class="lc-card card" id="m-skumonth">
-      <header><span class="lc-title">SKU线 × 月度覆盖</span><span class="htag" data-time-open="1" aria-expanded="false">2026-06 ~ 2026-12</span></header>
-      <div class="bodybox scroll lc-scroll" id="skumonthBody"></div>
-    </section>
-
-    <section class="lc-card card" id="m-sources">
-      <header><span class="lc-title">数据源与看板</span><span class="htag">站内看板</span></header>
-      <div class="bodybox scroll lc-scroll" id="sourcesBody"></div>
+      <div class="rank-body"><div class="rlist lc-scroll" id="rankList"></div></div>
     </section>
   </div>
 </div>
 
-<div id="detail">
+<div id="detail" aria-hidden="true">
   <div class="dhead">
-    <button class="back" type="button" data-close-detail="1">← 返回</button>
-    <span class="dtitle" id="dtitle"></span>
-    <span class="dsub" id="dsub"></span>
+    <button class="back" id="backBtn" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6 1L2 5l4 4"/></svg>返回</button>
+    <span class="dtitle" id="dTitle"></span>
+    <span class="dsub" id="dSub"></span>
+    <span class="dspacer"></span>
+    <button class="dact" id="dCopyBtn" type="button">复制内置链接</button>
+    <a class="dact" id="dSourceLink" href="#" target="_blank" rel="noopener">当月看板（站内）</a>
   </div>
-  <div class="dbody" id="dbody"></div>
+  <div class="dbody lc-scroll" id="dBody"></div>
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>
