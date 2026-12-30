@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12月品牌市场投放看板</title>
+<!-- 基于乐纯UI v1.1（tokens 原样内联，单文件交付；线上版改为 link 引用） -->
+<style>
+:root{
+  --lc-bg:#fff;--lc-gutter:#e6e6e6;--lc-line:#eeeeee;--lc-line-strong:#e0e3eb;
+  --lc-hover:#f0f3fa;--lc-active:#e8ebf2;--lc-ink:#131722;--lc-ink-2:#434651;
+  --lc-ink-3:#787b86;--lc-ink-4:#b2b5be;--lc-up:#089981;--lc-down:#f23645;
+  --lc-accent:#2962ff;--lc-warn:#f0a020;--lc-radius:6px;--lc-head-h:34px;
+  --lc-font:11px;--lc-font-sm:10px;--lc-font-xs:9px;
+  --lc-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  --lc-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html,body{height:100%;margin:0;background:var(--lc-gutter);color:var(--lc-ink);font:var(--lc-font)/1.35 var(--lc-sans)}
+*,*::before,*::after{box-sizing:border-box;font-variant-numeric:tabular-nums}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important}
+
+.wrap{height:100%;display:flex;flex-direction:column;padding:3px;gap:3px;min-height:0}
+.top{flex:0 0 34px;display:flex;align-items:center;gap:10px;padding:0 8px;background:#fff;border-radius:6px;min-width:0}
+.h1{font-size:13px;font-weight:600;white-space:nowrap}
+.chip{font-size:9px;letter-spacing:.04em;color:var(--lc-ink-4);border:1px solid var(--lc-line);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.chip.date{color:var(--lc-ink-2);border-color:var(--lc-line-strong)}
+.prog-tabs{display:flex;align-items:center;gap:2px;margin-left:6px}
+.ptab{height:24px;padding:0 10px;border-radius:4px;font-size:11px;color:var(--lc-ink-3);display:flex;align-items:center;cursor:pointer;user-select:none}
+.ptab:hover{background:var(--lc-hover);color:var(--lc-ink-2)}
+.ptab.on{background:var(--lc-active);color:var(--lc-ink);font-weight:600}
+.ptab-link{text-decoration:none}
+.ptab-link i{font-style:normal;font-size:9px;margin-left:3px;opacity:.65}
+.ptab-link:hover i{opacity:1}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top .sub{margin:0;font-size:10px;color:var(--lc-ink-3);cursor:pointer;border-radius:3px;padding:2px 5px}
+.top .sub:hover{background:var(--lc-hover);color:var(--lc-ink)}
+
+.board{flex:1;min-height:0;display:grid;gap:3px;overflow-y:auto;overflow-x:hidden;align-content:start;scrollbar-width:none;-ms-overflow-style:none}
+.board::-webkit-scrollbar{width:0!important;height:0!important}
+.board.mode-overview{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;align-content:stretch}
+.board.mode-overview #ov{height:100%}
+.board.mode-station{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content}
+.board.mode-cutfruit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content}
+.board.mode-overview #sum,.board.mode-overview #exec,.board.mode-overview #cash,.board.mode-overview #kol,.board.mode-overview #aips,.board.mode-overview #cfProcess,.board.mode-overview #cfSched{display:none}
+.board.mode-station #ov,.board.mode-station #cfProcess,.board.mode-station #cfSched{display:none}
+.board.mode-cutfruit #ov,.board.mode-cutfruit #exec,.board.mode-cutfruit #cash,.board.mode-cutfruit #aips{display:none}
+.board.mode-station #sum,.board.mode-station #kol,.board.mode-station #aips{grid-column:1 / -1}
+.board.mode-cutfruit #sum,.board.mode-cutfruit #kol{grid-column:1 / -1}
+.board.mode-cutfruit #sum{order:1}.board.mode-cutfruit #cfProcess{order:2}.board.mode-cutfruit #cfSched{order:3}.board.mode-cutfruit #kol{order:4}
+#trend{display:none}
+.board.mode-trend{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+.board.mode-trend #ov,.board.mode-trend #sum,.board.mode-trend #exec,.board.mode-trend #cash,.board.mode-trend #kol,.board.mode-trend #aips,.board.mode-trend #cfProcess,.board.mode-trend #cfSched{display:none}
+.board.mode-trend #trend{display:flex;height:100%}
+.board.mode-station #sum{min-height:200px}
+.board.mode-station #exec,.board.mode-station #cash{min-height:500px}
+.board.mode-station #kol{min-height:210px}
+.board.mode-station #aips{min-height:556px}
+.board.mode-cutfruit #kol{min-height:170px}
+.board.mode-cutfruit #sum{min-height:200px}
+.board.mode-cutfruit #cfProcess,.board.mode-cutfruit #cfSched{min-height:412px}
+
+.card{background:#fff;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+.card>header{display:flex;align-items:center;gap:6px;flex:0 0 34px;margin:-8px -10px 6px;padding:0 10px;border-bottom:1px solid var(--lc-line);min-width:0}
+.lc-title{font-size:13px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.lc-sub{margin-left:auto;flex:0 0 auto;white-space:nowrap;font-size:var(--lc-font-sm);color:var(--lc-ink-4);padding:2px 5px;margin-right:-5px;border-radius:3px;cursor:pointer}
+.lc-sub:hover{background:var(--lc-hover);color:var(--lc-ink-2)}
+.lc-tag{margin-left:auto;flex:0 0 auto;white-space:nowrap;font-size:var(--lc-font-sm);color:var(--lc-ink-4)}
+.lc-tabs{display:flex;align-items:center;gap:12px;margin-left:12px;flex:0 0 auto}
+.lc-tab{position:relative;height:34px;min-width:44px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--lc-ink-3);cursor:pointer;user-select:none;white-space:nowrap}
+.lc-tab:hover{color:var(--lc-ink-2)}
+.lc-tab.on{color:var(--lc-ink)}
+.lc-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lc-ink)}
+.lc-scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.lc-scroll::-webkit-scrollbar{width:0!important;height:0!important}
+.lc-state{flex:1;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center}
+.lc-state .t{font-size:11px;color:var(--lc-ink-3)}
+.lc-state .d{font-size:10px;color:var(--lc-ink-4);line-height:1.5;max-width:320px}
+
+/* 市场趋势词 */
+#trend{min-height:0}
+.trend-wrap{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 0 4px;scrollbar-width:thin}
+.trend-wrap::-webkit-scrollbar{width:6px}
+.trend-wrap::-webkit-scrollbar-thumb{background:#d8dbe3;border-radius:3px}
+.trend-sec{margin-bottom:12px}
+.trend-sec:last-child{margin-bottom:2px}
+.trend-sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:10px;color:var(--lc-ink-4)}
+.trend-sec-h b{font-size:11px;color:var(--lc-ink);font-weight:600}
+.trend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.trend-grid.one{grid-template-columns:minmax(0,1fr)}
+.trend-fig{margin:0;border:1px solid var(--lc-line);border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .12s,box-shadow .12s}
+.trend-fig:hover{border-color:var(--lc-line-strong);box-shadow:0 2px 10px rgba(19,23,34,.07)}
+.trend-fig figcaption{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--lc-line);background:#fafbfc;font-size:9.5px;color:var(--lc-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-fig figcaption b{font-size:10.5px;font-weight:600;color:var(--lc-ink-2);flex:0 0 auto}
+.trend-fig figcaption .m{margin-left:auto;font-size:9px;color:var(--lc-ink-4);flex:0 0 auto}
+.trend-fig img{display:block;width:100%;height:auto}
+.tz{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(19,23,34,.72);cursor:zoom-out}
+.tz.on{display:flex}
+.tz img{max-width:96vw;max-height:92vh;width:auto;height:auto;background:#fff;border-radius:4px;box-shadow:0 16px 48px rgba(0,0,0,.38)}
+.tz .x{position:absolute;top:12px;right:18px;font-size:24px;line-height:1;color:#fff;opacity:.8;background:none;border:0;cursor:pointer}
+.tz .x:hover{opacity:1}
+
+/* 摘要 KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--lc-line)}
+.kpi{background:#fff;padding:8px 12px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:2px 8px;min-width:0}
+.kpi:hover{background:var(--lc-hover)}
+.kpi .lab{grid-column:1 / 3;font-size:10px;color:var(--lc-ink-3)}
+.kpi .val{font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.kpi .val small{font-size:10px;font-weight:400;color:var(--lc-ink-4);margin-left:2px}
+.kpi .dlt{text-align:right;align-self:end;font-size:9.5px;color:var(--lc-ink-3);white-space:nowrap}
+.kpi .refs{grid-column:1 / 3;display:flex;gap:14px;font-size:9.5px;color:var(--lc-ink-4);white-space:nowrap}
+.kpi .refs b{color:var(--lc-ink-2);font-weight:600}
+.kpi .pbars{grid-column:1 / 3;display:flex;gap:10px;margin-top:3px}
+.kpi .pb{flex:1;display:flex;align-items:center;gap:5px;font-size:8.5px;color:var(--lc-ink-4)}
+.kpi .pb .bar{flex:1;height:4px;background:#eceef1}
+.kpi .pb .bar i{display:block;height:100%;background:var(--lc-ink-2)}
+.kpi .pb .bar i.warn{background:var(--lc-warn)}
+.kpi .pb .bar i.good{background:var(--lc-up)}
+.kpi .pb em{font-style:normal;color:var(--lc-ink-2)}
+
+/* 摘要 · 人群资产卡 */
+.kpis2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--lc-line);margin-top:5px;border-top:1px solid var(--lc-line)}
+.kpi2{background:#fff;padding:6px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.kpi2:hover{background:var(--lc-hover)}
+.kpi2 .lab{font-size:9.5px;color:var(--lc-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi2 .val{font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap}
+.kpi2 .val small{font-size:9px;font-weight:400;color:var(--lc-ink-4);margin-left:2px}
+.kpi2 .bmline{font-size:8.5px;color:var(--lc-ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi2 .dline{font-size:8.5px;color:var(--lc-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sum .foot{display:flex;justify-content:space-between;gap:12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--lc-line);font-size:9px;color:var(--lc-ink-4);line-height:1.4}
+#sum .foot b{color:var(--lc-ink-2);font-weight:600;white-space:nowrap}
+
+/* 核心总览 */
+.ovgrid{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1px;background:var(--lc-line)}
+.ovgrid.fee-on{grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr)}
+.ovfee{grid-column:1 / -1;background:#fafbfc;padding:12px 36px 14px;min-width:0}
+.ovfee-h{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.ovfee-h .t{font-size:11px;font-weight:600;color:var(--lc-ink-2)}
+.ovfee-h .s{font-size:9.5px;color:var(--lc-ink-4)}
+.ovfee table{width:100%;max-width:880px;border-collapse:collapse;font-size:11px}
+.ovfee th{font-size:9.5px;font-weight:400;color:var(--lc-ink-4);padding:0 0 5px;border-bottom:1px solid var(--lc-line);text-align:right;white-space:nowrap}
+.ovfee th:first-child,.ovfee td:first-child{text-align:left}
+.ovfee td{padding:6px 0;border-bottom:1px solid var(--lc-line);color:var(--lc-ink-2);white-space:nowrap}
+.ovfee tr.ttl td{border-bottom:0;padding-bottom:0;color:var(--lc-ink);font-weight:600;border-top:1px solid var(--lc-line-strong)}
+.ovfee td.num{text-align:right;font-variant-numeric:tabular-nums}
+.ovfee .tax{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:3px;background:#eef3fb;color:#225b74;font-size:9px;font-weight:600;line-height:1.4;vertical-align:1px}
+.ovrow{background:#fff;display:grid;grid-template-columns:300px 320px minmax(0,1fr);align-items:center;gap:30px;padding:20px 36px;min-width:0;cursor:pointer}
+.ovrow:hover{background:#f7f9fc}
+.ovrow .l{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ovrow .lab{font-size:11px;color:var(--lc-ink-3)}
+.ovrow .val{font-size:52px;font-weight:600;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.ovrow .val small{font-size:12px;font-weight:400;color:var(--lc-ink-4);margin-left:4px;letter-spacing:0}
+.ovrow .m{display:flex;gap:26px;font-size:11px;color:var(--lc-ink-4);white-space:nowrap;flex-wrap:wrap}
+.ovrow .m b{color:var(--lc-ink-2);font-weight:600}
+.ovrow .r{display:flex;flex-direction:column;gap:13px;max-width:560px}
+.ovrow .pb{display:flex;align-items:center;gap:12px;font-size:10px;color:var(--lc-ink-4)}
+.ovrow .pb .bar{flex:1;height:5px;background:#eceef1}
+.ovrow .pb .bar i{display:block;height:100%;background:var(--lc-ink-2)}
+.ovrow .pb .bar i.warn{background:var(--lc-warn)}
+.ovrow .pb .bar i.good{background:var(--lc-up)}
+.ovrow .pb em{font-style:normal;color:var(--lc-ink-2);min-width:38px;text-align:right}
+.ovrow .pb .k{min-width:52px}
+
+/* 执行进度 */
+#exec .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--lc-line);margin-bottom:6px}
+#exec .tile{background:#fff;padding:5px 8px}
+#exec .tile:hover{background:var(--lc-hover)}
+#exec .tile .lab{font-size:9px;color:var(--lc-ink-3)}
+#exec .tile .val{font-size:18px;font-weight:600;line-height:1.25}
+#exec .tile .val small{font-size:9px;font-weight:400;color:var(--lc-ink-4);margin-left:2px}
+#exec .tile .d{font-size:9px;color:var(--lc-ink-4)}
+#exec .body{flex:1;min-height:342px;display:flex;flex-direction:column}
+#exec .funnel{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;max-width:760px;padding-top:10px}
+#exec .fr{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:8px;align-items:center;height:26px;font-size:10px;color:var(--lc-ink-2)}
+#exec .fr:hover{background:var(--lc-hover)}
+#exec .fr .fb{height:7px;background:#eceef1}
+#exec .fr .fb i{display:block;height:100%;background:var(--lc-ink-2)}
+#exec .fr .fv{text-align:right;font-weight:600}
+
+/* 费用 */
+#cash .tot{display:flex;align-items:baseline;gap:10px;padding-bottom:6px}
+#cash .big{font-size:24px;font-weight:600;letter-spacing:-.01em}
+#cash .big small{font-size:10px;font-weight:400;color:var(--lc-ink-4);margin-left:2px}
+#cash .ref{font-size:9.5px;color:var(--lc-ink-3)}
+#cash .ref b{color:var(--lc-ink);font-weight:600}
+#cash .ksplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:7px}
+#cash .kblock{border:1px solid var(--lc-line);border-radius:6px;padding:6px 8px;min-width:0}
+#cash .kblock .kh{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#cash .kblock .kt{font-size:10px;color:var(--lc-ink-3)}
+#cash .kblock .kv{font-size:18px;font-weight:600;white-space:nowrap}
+#cash .kblock .kv small{font-size:9px;font-weight:400;color:var(--lc-ink-4);margin-left:2px}
+#cash .kblock .kr{font-size:9px;color:var(--lc-ink-3);margin:1px 0 3px}
+#cash .kblock .kr b{color:var(--lc-ink-2);font-weight:600}
+#cash .kblock .kline{display:flex;align-items:center;gap:5px;font-size:8.5px;color:var(--lc-ink-4);margin-top:2px}
+#cash .kblock .kline .bar{flex:1;height:4px;background:#eceef1;min-width:16px}
+#cash .kblock .kline .bar i{display:block;height:100%;background:var(--lc-ink-2)}
+#cash .kblock .kline .bar i.warn{background:var(--lc-warn)}
+#cash .kblock .kline .bar i.good{background:var(--lc-up)}
+#cash .kblock .kline em{font-style:normal;color:var(--lc-ink-2);min-width:30px;text-align:right}
+#cash .list{flex:1;min-height:338px;display:flex;flex-direction:column}
+#cash .cr{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));column-gap:6px;align-items:center;flex:0 0 26px;border-bottom:1px solid var(--lc-line);font-size:10px;padding:0 2px;margin:0 -2px;border-radius:3px}
+#cash .cr:hover{background:var(--lc-hover)}
+#cash .cr.h{font-size:9px;color:var(--lc-ink-4);border-bottom:1px solid var(--lc-line);flex:0 0 24px}
+#cash .cr.h:hover{background:transparent}
+#cash .cr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--lc-ink-2)}
+#cash .cr .v{text-align:right;color:var(--lc-ink)}
+#cash .cr .n{text-align:right;font-size:9px;color:var(--lc-ink-4)}
+#cash .cr .m{text-align:right;color:var(--lc-ink)}
+#cash .cr .numcell{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1px;min-width:0;line-height:1.05}
+#cash .cr .numcell .nv{display:block}
+#cash .cr .pb2{display:flex;align-items:center;justify-content:flex-end;gap:3px;width:auto;min-width:0}
+#cash .cr .pb2 .bar{flex:0 0 30px;height:3px;background:#eceef1;min-width:0;border-radius:2px;overflow:hidden}
+#cash .cr .pb2 .bar i{display:block;height:100%;background:var(--lc-ink-2)}
+#cash .cr .pb2 .bar i.warn{background:var(--lc-warn)}
+#cash .cr .pb2 .bar i.good{background:var(--lc-up)}
+#cash .cr .pb2 em{font-style:normal;font-size:8px;color:var(--lc-ink-4);min-width:20px;text-align:right}
+#cash .note{margin-top:6px;font-size:9px;color:var(--lc-ink-4);line-height:1.5}
+
+/* 达人明细 */
+#kol .kolbar{flex:0 0 22px;display:flex;align-items:center;gap:8px;font-size:9px;color:var(--lc-ink-4);min-width:0}
+#kol .kolbar .cnt{color:var(--lc-ink-2);font-weight:600}
+#kol .kolbar .hint{margin-left:auto;white-space:nowrap}
+#kol{overflow:visible;z-index:5}
+#kol .kolfilter{position:relative;flex:0 0 auto}
+#kol .kolfilter-btn{height:22px;max-width:150px;padding:0 7px;border:1px solid var(--lc-line-strong);border-radius:4px;background:#fff;color:var(--lc-ink-3);font-size:9.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kol .kolfilter-btn:hover{background:var(--lc-hover);color:var(--lc-ink-2)}
+#kol .kolfilter-btn.on{color:var(--lc-ink);border-color:var(--lc-ink-3)}
+#kol .kolfilter-btn i{font-style:normal;margin-left:3px;font-size:8px}
+#kol .kolfilter-menu{display:none;position:absolute;right:0;top:26px;z-index:60;width:220px;max-height:200px;overflow-y:auto;background:#fff;border:1px solid var(--lc-line-strong);border-radius:4px;padding:3px;scrollbar-width:none}
+#kol .kolfilter-menu::-webkit-scrollbar{display:none}
+#kol .kolfilter-menu.on{display:block}
+#kol .kolfilter-menu .fi{padding:5px 7px;border-radius:3px;font-size:10px;color:var(--lc-ink-2);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kol .kolfilter-menu .fi:hover{background:var(--lc-hover)}
+#kol .kolfilter-menu .fi.on{background:var(--lc-active);font-weight:600}
+#kol .kolfilter-menu .fi .ck{float:right;color:var(--lc-accent)}
+#kol .tw{flex:0 0 auto;overflow-x:auto;overflow-y:hidden;margin:0 -10px;padding:0 10px 2px;scrollbar-width:thin;scrollbar-color:var(--lc-ink-4) #eceef1}
+#kol .tw::-webkit-scrollbar{height:6px;width:0}
+#kol .tw::-webkit-scrollbar-track{background:#eceef1}
+#kol .tw::-webkit-scrollbar-thumb{background:#b2b5be;border-radius:3px}
+#kol table.kol{width:100%;min-width:1810px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+#kol table.kol th{position:static;background:#fff;font-size:9px;font-weight:400;color:var(--lc-ink-4);text-align:right;padding:0 7px;height:22px;border-bottom:1px solid var(--lc-line);white-space:nowrap;cursor:pointer;user-select:none}
+#kol table.kol th.l{text-align:left}
+#kol table.kol th:hover{color:var(--lc-ink-2);background:var(--lc-hover)}
+#kol table.kol th.on{color:var(--lc-accent);font-weight:600}
+#kol table.kol th .ar{font-size:8px;line-height:1;letter-spacing:-1px;opacity:.5;margin-left:2px}
+#kol table.kol th.on .ar{opacity:1}
+#kol table.kol td{font-size:10px;padding:0 7px;height:24px;border-bottom:1px solid var(--lc-line);color:var(--lc-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kol table.kol td.r{text-align:right;font-variant-numeric:tabular-nums}
+#kol table.kol td.s{color:var(--lc-ink-4)}
+#kol table.kol tr:hover td{background:var(--lc-hover)}
+#kol table.kol td.kolhl{color:#d97706}
+#kol table.kol td .lk{color:inherit;text-decoration:none;border-bottom:1px dotted var(--lc-ink-4)}
+#kol table.kol td .lk:hover{color:var(--lc-accent)}
+#kol .ttlrow td{font-weight:600;color:var(--lc-ink);background:#fafbfc;border-top:1px solid var(--lc-line-strong)}
+#kol .emptytd{text-align:center!important;color:var(--lc-ink-4);height:64px;white-space:normal;line-height:1.6}
+
+/* 笔记排期 / 图表 */
+.chartbox{min-width:0;display:flex;flex-direction:column;flex:1;min-height:0}
+.chartbox .legend{display:flex;align-items:center;flex-wrap:wrap;gap:3px 11px;font-size:9px;color:var(--lc-ink-4);margin-bottom:2px}
+.chartbox .legend span{display:inline-flex;align-items:center;gap:4px}
+.chartbox .legend i{display:inline-block;width:9px;height:3px;border-radius:1px;vertical-align:middle}
+.chartbox .cv{flex:1;min-height:180px;position:relative}
+.chartbox svg{display:block;width:100%;height:100%}
+.schednote{margin-top:6px;font-size:9px;color:var(--lc-ink-4);line-height:1.5}
+
+/* AIPS */
+.aipsgo{margin-left:8px;flex:0 0 auto;display:flex;align-items:center;gap:3px;font-size:9.5px;line-height:1;color:var(--lc-ink-3);border:1px solid var(--lc-line-strong);border-radius:3px;padding:3px 7px;text-decoration:none;white-space:nowrap}
+.aipsgo:hover{color:var(--lc-accent);border-color:var(--lc-accent);background:var(--lc-hover)}
+.aipsgo i{font-style:normal;font-size:9px}
+#aips .aipsgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-content:start}
+#aips .panel2{grid-column:span 2;border:1px solid var(--lc-line);border-radius:6px;padding:6px 8px 2px;display:flex;flex-direction:column;height:196px;min-width:0}
+#aips .panel2.half{grid-column:span 3;height:218px}
+#aips .panel2.full{grid-column:1 / -1;height:220px}
+#aips .panel2.wide{grid-column:1 / -1;height:248px}
+#aips .panel2 .ph{display:flex;align-items:baseline;gap:6px;min-width:0;flex:0 0 auto;margin-bottom:1px}
+#aips .panel2 .pt{font-size:10px;font-weight:600;color:var(--lc-ink-2);white-space:nowrap}
+#aips .panel2 .pu{font-size:8.5px;color:var(--lc-ink-4);white-space:nowrap}
+#aips .panel2 .lg{margin-left:auto;display:flex;gap:8px;font-size:8.5px;color:var(--lc-ink-4);white-space:nowrap;overflow:hidden}
+#aips .panel2 .lg i{display:inline-block;width:8px;height:2px;vertical-align:middle;margin-right:3px}
+#aips .panel2 .cv{flex:1;min-height:0;position:relative}
+#aips .panel2 svg{display:block;width:100%;height:100%}
+#aips .aipsnote{grid-column:1 / -1;font-size:9px;color:var(--lc-ink-4);line-height:1.5}
+
+/* 切果：过程指标 / 笔记排期 两张独立卡 */
+#cfProcess .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--lc-line);margin-bottom:6px}
+#cfProcess .tile{background:#fff;padding:5px 8px}
+#cfProcess .tile .lab{font-size:9px;color:var(--lc-ink-3)}
+#cfProcess .tile .val{font-size:18px;font-weight:600;line-height:1.25}
+#cfProcess .tile .val small{font-size:9px;font-weight:400;color:var(--lc-ink-4);margin-left:2px}
+#cfProcess .tile .d{font-size:9px;color:var(--lc-ink-4)}
+#cfProcess .funnel{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding-top:8px}
+#cfProcess .fr{display:grid;grid-template-columns:70px minmax(0,1fr) 44px;gap:8px;align-items:center;height:26px;font-size:10px;color:var(--lc-ink-2)}
+#cfProcess .fr .fb{height:7px;background:#eceef1}
+#cfProcess .fr .fb i{display:block;height:100%;background:var(--lc-ink-2)}
+#cfProcess .fr .fv{text-align:right;font-weight:600}
+
+#cfSched .chartbox{min-height:320px}
+#cfSched .chartbox .cv{height:300px;min-height:300px;position:relative}
+.cv .cvmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--lc-ink-4);pointer-events:none}
+
+/* 详情层 */
+#tip{position:fixed;z-index:80;background:var(--lc-ink);color:#fff;font-size:10px;line-height:1.35;padding:5px 7px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .1s;white-space:normal;max-width:340px;text-align:left}
+#tip.on{opacity:1}
+#detail{position:fixed;inset:0;background:var(--lc-gutter);z-index:20;display:none;flex-direction:column;padding:3px}
+#detail.on{display:flex}
+#detail .dhead{flex:0 0 34px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:6px;padding:0 10px}
+#detail .back{border:1px solid var(--lc-line);background:#fff;border-radius:4px;padding:3px 8px;font-size:10px;cursor:pointer;color:var(--lc-ink-2)}
+#detail .back:hover{background:var(--lc-hover)}
+#detail .dtitle{font-size:13px;font-weight:600}
+#detail .dsub{margin-left:auto;font-size:10px;color:var(--lc-ink-4)}
+#detail .dbody{background:#fff;border-radius:6px;padding:16px 18px;flex:1;min-height:0;overflow:auto;margin-top:3px}
+#detail h3{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lc-ink-4);margin:16px 0 6px}
+#detail h3:first-child{margin-top:0}
+#detail p{font-size:11.5px;color:var(--lc-ink-2);line-height:1.75;margin:0 0 8px;max-width:820px}
+#detail table{border-collapse:collapse;width:100%;max-width:820px;font-size:10.5px;margin:2px 0 12px}
+#detail th,#detail td{border-bottom:1px solid var(--lc-line);padding:6px 8px;text-align:left}
+#detail th{color:var(--lc-ink-4);font-weight:500;font-size:9px;letter-spacing:.04em}
+#detail td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+@media (max-width:1439px){
+  .ovrow{grid-template-columns:220px 280px minmax(0,1fr);gap:20px;padding:18px 24px}
+  .ovrow .val{font-size:42px}
+}
+@media (max-width:1099px){
+  .board.mode-station,.board.mode-cutfruit{grid-template-columns:minmax(0,1fr)}
+  #exec,#cash,#cfProcess,#cfSched{grid-column:1 / -1}
+  #exec,#cash,#cfProcess,#cfSched{min-height:0}
+  .board.mode-station #exec,.board.mode-station #cash,.board.mode-cutfruit #cfProcess,.board.mode-cutfruit #cfSched{min-height:0}
+  #exec .body{min-height:300px}
+  #cash .list{min-height:338px}
+  #cfSched .chartbox .cv{height:260px;min-height:260px}
+}
+@media (max-width:899px){
+  .kpis,.kpis2{grid-template-columns:1fr 1fr}
+  .ovrow{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 20px;align-items:start}
+  .ovrow .val{font-size:38px}
+  .ovfee{padding:12px 20px}
+  .ovrow .r{max-width:none}
+  #aips .aipsgrid{grid-template-columns:1fr}
+  #aips .panel2,#aips .panel2.half,#aips .panel2.wide{grid-column:auto;height:220px}
+  #aips .panel2.half{height:240px}
+  #kol table.kol{min-width:1200px}
+  .prog-tabs{margin-left:0}
+  .trend-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<script src="../internal.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="h1">品牌市场投放</span>
+    <span class="chip date">Y26M12</span>
+    <span class="chip">数据截至 12.29</span>
+    <div class="prog-tabs" id="progTabs">
+      <span class="ptab on" data-p="overview">核心总览</span>
+      <span class="ptab" data-p="station">站外投放</span>
+      <span class="ptab" data-p="cutfruit">切果NOW</span>
+      <span class="ptab" data-p="trend">市场趋势词</span>
+      <a class="ptab ptab-link" href="https://lepur-radar-live.surge.sh/?tab=creators" target="_blank" rel="noopener" title="打开乐纯内容热点雷达 · 达人雷达">内容热点雷达<i>↗</i></a>
+    </div>
+    <div class="right"><span class="sub" id="rangeBtn">12 月 MTD · 12.01–12.29</span></div>
+  </header>
+
+  <main class="board mode-overview" id="board">
+    <section class="card" id="ov" data-go="overview">
+      <header><span class="lc-title">核心总览</span><span class="lc-tag">站外投放 + 切果NOW + 线下物料 · 合计</span></header>
+      <div class="ovgrid" id="ovBig"></div>
+    </section>
+
+    <section class="card" id="sum" data-go="summary">
+      <header><span class="lc-title">摘要</span><span class="lc-tag" id="sumSub"></span></header>
+      <div class="kpis" id="sumKpis"></div>
+      <div class="kpis2" id="sumKpis2"></div>
+      <div class="foot" id="sumFoot"></div>
+    </section>
+
+    <section class="card" id="exec" data-go="exec">
+      <header><span class="lc-title">执行进度</span>
+        <span class="lc-tabs" id="execTabs">
+          <span class="lc-tab on" data-t="funnel">过程指标</span>
+          <span class="lc-tab" data-t="sched">笔记排期</span>
+        </span>
+        <span class="lc-sub" id="execSub"></span>
+      </header>
+      <div class="body" id="execBody"></div>
+    </section>
+
+    <section class="card" id="cash" data-go="cost">
+      <header><span class="lc-title">费用情况</span>
+        <span class="lc-tabs" id="cashTabs">
+          <span class="lc-tab on" data-t="product">分产品</span>
+          <span class="lc-tab" data-t="channel">分渠道</span>
+        </span>
+      </header>
+      <div class="ksplit" id="cashSplit"></div>
+      <div class="list" id="cashList"></div>
+      <div class="note">分产品顺序 / 名称取【看板数据源】A45:A56；RE = BP = 看板数据源 12 月预算；MTD 为该产品 12 月实际费用；MTD、RE 数字下方进度条分别为 MTD/BP 与 RE/BP。</div>
+    </section>
+
+    <section class="card" id="kol" data-go="kol">
+      <header><span class="lc-title">达人明细</span>
+        <span class="lc-tabs" id="kolTabs">
+          <span class="lc-tab on" data-t="cur">本月</span>
+          <span class="lc-tab" data-t="prev">上月</span>
+        </span>
+        <span class="lc-sub" id="kolSub"></span>
+        <div class="kolfilter" id="kolFilter">
+          <button class="kolfilter-btn" id="kolFilterBtn" type="button">筛选投放产品 <i>▾</i></button>
+          <div class="kolfilter-menu" id="kolFilterMenu"></div>
+        </div>
+      </header>
+      <div class="kolbar"><span class="cnt" id="kolCount"></span><span class="hint">互动量 ≥ 2,000 深橙色高亮 · 点表头切换升序 / 降序</span></div>
+      <div class="tw" id="kolBody"></div>
+    </section>
+
+    <section class="card" id="aips" data-go="aips">
+      <header><span class="lc-title">AIPS 人群资产</span>
+        <a class="aipsgo" href="https://aips-dashboard-git.pages.dev/" target="_blank" rel="noopener" title="打开 AIPS 月度变化归因看板">AIPS 月度变化归因看板<i>↗</i></a>
+        <span class="lc-sub" id="aipsSub"></span>
+      </header>
+      <div class="aipsgrid" id="aipsWrap"></div>
+    </section>
+
+    <section class="card" id="cfProcess" data-go="exec">
+      <header><span class="lc-title">过程指标</span><span class="lc-tag">切果NOW</span></header>
+      <div class="funnel" id="cfFunnel"></div>
+    </section>
+
+    <section class="card" id="cfSched" data-go="schedule">
+      <header><span class="lc-title">笔记排期</span><span class="lc-tag" id="cfSchedTag"></span></header>
+      <div class="chartbox" id="cfSchedBox"></div>
+    </section>
+
+    <section class="card" id="trend">
+      <header><span class="lc-title">市场趋势词</span><span class="lc-tag">小红书 · 2026-08-29 至 2026-12-29 · 点击图片可放大</span></header>
+      <div class="trend-wrap">
+        <div class="trend-sec">
+          <div class="trend-sec-h"><b>趋势词搜索指数</b><span>5 个关键词综合对比（平均值 / 对比同期）</span></div>
+          <div class="trend-grid one">
+            <figure class="trend-fig" data-zoom="img/trend/overview.png">
+              <figcaption><b>趋势词搜索指数 · 综合对比</b><span class="m">希腊酸奶 / 干噎酸奶 / 固体杨枝甘露 / 酸奶膏 / 干椰球</span></figcaption>
+              <img width="2426" height="1038" src="img/trend/overview.png" alt="趋势词搜索指数综合对比">
+            </figure>
+          </div>
+        </div>
+        <div class="trend-sec">
+          <div class="trend-sec-h"><b>分关键词趋势</b><span>近 4 个月搜索指数走势与波峰</span></div>
+          <div class="trend-grid">
+            <figure class="trend-fig" data-zoom="img/trend/greek.png">
+              <figcaption><b>希腊酸奶</b><span class="m">搜索总量 731.4万 · 环比 +0.26% · 同比 +99.76%</span></figcaption>
+              <img width="2410" height="1038" src="img/trend/greek.png" alt="希腊酸奶搜索指数趋势">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/dry.png">
+              <figcaption><b>干噎酸奶</b><span class="m">搜索总量 1342.0万 · 环比 +57.83% · 同比 -12.01%</span></figcaption>
+              <img width="2442" height="1038" src="img/trend/dry.png" alt="干噎酸奶搜索指数趋势">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/yangzhi.png">
+              <figcaption><b>固体杨枝甘露</b><span class="m">搜索总量 1395.5万 · 环比 +3569.70% · 同比 -28.56%</span></figcaption>
+              <img width="2436" height="1032" src="img/trend/yangzhi.png" alt="固体杨枝甘露搜索指数趋势">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/yogurt-paste.png">
+              <figcaption><b>酸奶膏</b><span class="m">搜索总量 230.5万 · 环比 +784.32% · 同比 +17936.96%</span></figcaption>
+              <img width="2416" height="1042" src="img/trend/yogurt-paste.png" alt="酸奶膏搜索指数趋势">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/choc.png">
+              <figcaption><b>巧克力干噎酸…</b><span class="m">搜索总量 2.7万 · 环比 +1014200.00% · 同比 +202760.00%</span></figcaption>
+              <img width="2420" height="1032" src="img/trend/choc.png" alt="巧克力干噎酸搜索指数趋势">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/coconut.png">
+              <figcaption><b>干椰球</b><span class="m">搜索总量 40.1万 · 环比 +8606.66% · 同比 +15166900.00%</span></figcaption>
+              <img width="2416" height="1034" src="img/trend/coconut.png" alt="干椰球搜索指数趋势">
+            </figure>
+          </div>
+        </div>
+        <div class="trend-sec">
+          <div class="trend-sec-h"><b>上下游搜索词</b><span>相关笔记高频提及 · 相关性排名 NO.1–NO.15</span></div>
+          <div class="trend-grid">
+            <figure class="trend-fig" data-zoom="img/trend/greek-up.png">
+              <figcaption><b>希腊酸奶 · 上游搜索词</b><span class="m">搜索指数 / 关联阅读量 / 关联内容量</span></figcaption>
+              <img width="1318" height="1432" src="img/trend/greek-up.png" alt="希腊酸奶上游搜索词">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/greek-down.png">
+              <figcaption><b>希腊酸奶 · 下游搜索词</b><span class="m">搜索指数 / 关联阅读量 / 关联内容量</span></figcaption>
+              <img width="1308" height="1442" src="img/trend/greek-down.png" alt="希腊酸奶下游搜索词">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/dry-up.png">
+              <figcaption><b>干噎酸奶 · 上游搜索词</b><span class="m">搜索指数 / 关联阅读量 / 关联内容量</span></figcaption>
+              <img width="1298" height="1420" src="img/trend/dry-up.png" alt="干噎酸奶上游搜索词">
+            </figure>
+            <figure class="trend-fig" data-zoom="img/trend/dry-down.png">
+              <figcaption><b>干噎酸奶 · 下游搜索词</b><span class="m">搜索指数 / 关联阅读量 / 关联内容量</span></figcaption>
+              <img width="1306" height="1430" src="img/trend/dry-down.png" alt="干噎酸奶下游搜索词">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="detail">
+  <div class="dhead">
+    <button class="back" id="backBtn">← 返回</button>
+    <span class="dtitle" id="dtitle"></span>
+    <span class="dsub" id="dsub"></span>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</div>
+
+<div class="tz" id="trendZoom" role="dialog" aria-label="图片放大">
+  <button class="x" type="button" id="trendZoomClose" aria-label="关闭">×</button>
+  <img id="trendZoomImg" src="" alt="">
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = window.DASHBOARD_DATA;
+  var $ = function(id){ return document.getElementById(id); };
+  var LS = { get:function(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+             set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(n){ return (n==null||isNaN(n))?'—':Math.round(n).toLocaleString('en-US'); }
+  function wan(n){ if(n==null||isNaN(n)) return '—'; return Math.abs(n)>=1e4 ? (n/1e4).toFixed(1)+' 万' : fmt(n); }
+  function money(n){ if(n==null||isNaN(n)) return '—'; return (n/1e4).toFixed(2)+' 万'; }
+  function costBig(n){ if(n==null||isNaN(n)) return '—'; return Math.abs(n)>=1e4 ? (n/1e4).toFixed(2) : fmt(n); }
+  function costUnit(n){ return (n!=null && Math.abs(n)>=1e4) ? '万' : '元'; }
+  function moneySmart(n){ if(n==null||isNaN(n)||!n) return '—'; return Math.abs(n)>=1e4 ? (n/1e4).toFixed(2)+' 万' : fmt(n)+' 元'; }
+  function rate(a,b){ return (a==null||!b)?null:a/b; }
+  function pctText(r){ return r==null?'—':Math.round(r*100)+'%'; }
+  function cpmText(v){ return (v==null||isNaN(v))?'—':Number(v).toFixed(1); }
+  function bar(r, good){ r=Math.max(0,Math.min(1,r||0)); return '<i class="'+(good?'good':(r<0.3?'warn':''))+'" style="width:'+Math.round(r*100)+'%"></i>'; }
+  function pbRow(lab, r, invert){
+    if(r==null) return '<span class="pb">'+lab+' <span class="bar"></span><em>—</em></span>';
+    var shown = invert ? Math.max(0, 1-r) : r;
+    var txt = invert ? ('低 '+pctText(1-r)) : pctText(r);
+    return '<span class="pb">'+lab+' <span class="bar">'+bar(shown, invert)+'</span><em>'+txt+'</em></span>';
+  }
+
+  var state = { prog: LS.get('lc12-prog','overview'), execTab:'funnel', cashTab:'product', kolTab:'cur', kolProduct:'' };
+  if(['overview','station','cutfruit','trend'].indexOf(state.prog)<0) state.prog='overview';
+
+  /* ───────── 合计 = 站外 + 切果 ───────── */
+  var OV = D.overview;
+
+  /* ───────── 核心总览 ───────── */
+  var OVM = [
+    {k:'cost', lab:'费用', unit:'万', big:function(v){ return (v.mtd/1e4).toFixed(2); },
+     re:function(v){ return money(v.re); }, bp:function(v){ return money(v.bp); }},
+    {k:'notes', lab:'笔记数量', unit:'篇', big:function(v){ return fmt(v.mtd); },
+     re:function(v){ return fmt(v.re)+' 篇'; }, bp:function(v){ return fmt(v.bp)+' 篇'; }},
+    {k:'pv', lab:'曝光', unit:'万 PV', big:function(v){ return (v.mtd/1e4).toFixed(1); },
+     re:function(v){ return wan(v.re); }, bp:function(v){ return wan(v.bp); }}
+  ];
+  function feeBreakdownHtml(){
+    var fb = OV.feeBreakdown;
+    if(!fb || !fb.items || !fb.items.length) return '';
+    function amt(n){
+      if(n==null||isNaN(n)) return '—';
+      return Math.round(Number(n)).toLocaleString('en-US');
+    }
+    var rows = fb.items.map(function(x){
+      return '<tr><td>'+esc(x.name)+(x.tax?'<span class="tax">'+esc(x.tax)+'税</span>':'')+'</td>' +
+        '<td class="num">'+amt(x.gross)+'</td><td class="num">'+amt(x.net)+'</td></tr>';
+    }).join('');
+    rows += '<tr class="ttl"><td>TTL</td><td class="num">'+amt(fb.ttl&&fb.ttl.gross)+'</td><td class="num">'+amt(fb.ttl&&fb.ttl.net)+'</td></tr>';
+    return '<div class="ovfee">' +
+      '<div class="ovfee-h"><span class="t">RE费用拆分</span><span class="s">'+esc(fb.title||'')+' · 含税 / 未税 · 数据源：看板数据源 F1–H6</span></div>' +
+      '<table><thead><tr><th>费项（税点）</th><th>含税（元）</th><th>未税（元）</th></tr></thead><tbody>'+rows+'</tbody></table>' +
+      '</div>';
+  }
+  function renderOv(){
+    var parts = [];
+    OVM.forEach(function(m){
+      var v = OV[m.k], mb = rate(v.mtd, v.bp), rb = rate(v.re, v.bp);
+      parts.push('<div class="ovrow" data-tip="合计 · '+esc(m.lab)+' · MTD '+esc(m.big(v))+esc(m.unit)+' · RE '+esc(m.re(v))+' · BP '+esc(m.bp(v))+'">' +
+        '<div class="l"><span class="lab">'+esc(m.lab)+'</span>' +
+        '<span class="val">'+m.big(v)+'<small>'+m.unit+'</small></span></div>' +
+        '<div class="m"><span>RE <b>'+m.re(v)+'</b></span><span>BP <b>'+m.bp(v)+'</b></span></div>' +
+        '<div class="r">' +
+          '<div class="pb"><span class="k">MTD / BP</span><span class="bar">'+bar(mb)+'</span><em>'+pctText(mb)+'</em></div>' +
+          '<div class="pb"><span class="k">RE / BP</span><span class="bar">'+bar(rb)+'</span><em>'+pctText(rb)+'</em></div>' +
+        '</div></div>');
+      if(m.k==='cost') parts.push(feeBreakdownHtml());
+    });
+    $('ovBig').innerHTML = parts.join('');
+    $('ovBig').classList.toggle('fee-on', !!(OV.feeBreakdown && OV.feeBreakdown.items && OV.feeBreakdown.items.length));
+  }
+
+  /* ───────── 摘要 ───────── */
+  function kpiStrip(elId, s, tag){
+    var cells = [
+      {lab:'笔记数量', big:fmt(s.notes.mtd), unit:'篇', reTxt:fmt(s.notes.re), bpTxt:fmt(s.notes.bp),
+       mv:s.notes.mtd, rv:s.notes.re, bv:s.notes.bp},
+      {lab:'费用', big:costBig(s.cost.mtd), unit:costUnit(s.cost.mtd), reTxt:money(s.cost.re), bpTxt:money(s.cost.bp),
+       mv:s.cost.mtd, rv:s.cost.re, bv:s.cost.bp},
+      {lab:'曝光', big:(s.pv.mtd/1e4).toFixed(1), unit:'万 PV', reTxt:wan(s.pv.re), bpTxt:wan(s.pv.bp),
+       mv:s.pv.mtd, rv:s.pv.re, bv:s.pv.bp},
+      {lab:'TTL-CPM', big:cpmText(s.cpm.mtd), unit:'元', reTxt:cpmText(s.cpm.re), bpTxt:cpmText(s.cpm.bp),
+       mv:s.cpm.mtd, rv:s.cpm.re, bv:s.cpm.bp, invert:true}
+    ];
+    $(elId).innerHTML = cells.map(function(c){
+      var mb = rate(c.mv, c.bv), rb = rate(c.rv, c.bv);
+      return '<div class="kpi" data-tip="'+esc(tag+' · '+c.lab)+' · MTD '+esc(c.big)+esc(c.unit)+' · RE '+esc(c.reTxt)+' · BP '+esc(c.bpTxt)+'">' +
+        '<span class="lab">'+esc(c.lab)+'</span>' +
+        '<span class="val">'+c.big+'<small>'+c.unit+'</small></span>' +
+        '<span class="refs"><span>RE <b>'+c.reTxt+'</b></span><span>BP <b>'+c.bpTxt+'</b></span></span>' +
+        '<span class="pbars">' +
+          pbRow(c.invert?'MTD/BP ↓':'MTD/BP', mb, !!c.invert) +
+          pbRow(c.invert?'RE/BP ↓':'RE/BP', rb, !!c.invert) +
+        '</span></div>';
+    }).join('');
+  }
+  function auDelta(cur, prev, kind){
+    if(cur==null||prev==null||isNaN(cur)||isNaN(prev)) return '—';
+    var d=cur-prev, sign=d>0?'+':(d<0?'-':'');
+    if(kind==='pct') return sign+Math.abs(d*100).toFixed(1)+'pp';
+    if(kind==='cost') return sign+Math.abs(d).toFixed(2)+' 元';
+    return sign+fmt(Math.abs(d))+' 人';
+  }
+  function auCard(lab, v, bv, unit, tip, delta){
+    return '<div class="kpi2" data-tip="'+esc(tip)+'">' +
+      '<span class="lab">'+esc(lab)+'</span>' +
+      '<span class="val">'+v+(unit?'<small>'+unit+'</small>':'')+'</span>' +
+      '<span class="bmline">11月基准 '+bv+'</span>' +
+      '<span class="dline">较上月 '+delta+'</span></div>';
+  }
+  function auStrip(elId, aud, tag){
+    var a=(aud&&aud.mtd)||{}, b=(aud&&aud.bench)||{};
+    var d2=function(v){ return (v==null||isNaN(v))?'—':Number(v).toFixed(2); };
+    var pc=function(v){ return (v==null||isNaN(v))?'—':(v*100).toFixed(1)+'%'; };
+    var cells=[
+      {lab:'新增种草人群', v:fmt(a.new), bv:fmt(b.new)+' 人', unit:'人', cur:a.new, prev:b.new, kind:'count'},
+      {lab:'深度种草人群', v:fmt(a.deep), bv:fmt(b.deep)+' 人', unit:'人', cur:a.deep, prev:b.deep, kind:'count'},
+      {lab:'I+TI成本', v:d2(a.iti), bv:d2(b.iti)+' 元', unit:'元', cur:a.iti, prev:b.iti, kind:'cost'},
+      {lab:'TI成本', v:d2(a.ti), bv:d2(b.ti)+' 元', unit:'元', cur:a.ti, prev:b.ti, kind:'cost'},
+      {lab:'TI占比', v:pc(a.share), bv:pc(b.share), unit:'', cur:a.share, prev:b.share, kind:'pct'}
+    ];
+    $(elId).innerHTML = cells.map(function(c){
+      var dl = auDelta(c.cur, c.prev, c.kind);
+      return auCard(c.lab, c.v, c.bv, c.unit, tag+' · '+c.lab+' · MTD '+c.v+' · 11月 '+c.bv+' · 较上月 '+dl, dl);
+    }).join('');
+  }
+  function renderSum(){
+    var ch = state.prog==='overview' ? 'station' : state.prog;
+    var s = D[ch].summary;
+    var tag = ch==='station' ? '站外投放' : '切果NOW';
+    kpiStrip('sumKpis', s, tag);
+    auStrip('sumKpis2', s.aud, tag);
+    $('sumSub').textContent = tag;
+    var remain = Math.max(0, s.notes.re - s.notes.mtd), days = 2;
+    var src = ch==='station'
+      ? 'MTD 取【看板数据源】第 11 行（全量在投笔记）；达人明细只列 12 月新发（屁股按上月归属）。人群资产取 F11:J11，benchmark 取 F13:J13。'
+      : 'MTD 取【看板数据源】B80（笔记 8 篇）与 85 行：费用 25,354 元（K 14,896 + FS 10,458）、曝光 90.09 万 PV、CPM 28.1。人群资产取 D76:H76，benchmark 取 D78:H78。';
+    $('sumFoot').innerHTML = '<span>'+src+'</span>' +
+      '<b>剩余 '+days+' 天 · 计划剩余 '+remain+' 篇 · 日均 '+(remain/days).toFixed(1)+' 篇</b>';
+  }
+
+  /* ───────── 执行进度 ───────── */
+  function renderExec(){
+    if(state.prog!=='station') return;
+    var e = D.station.exec;
+    $('execSub').textContent = '站外投放';
+    Array.prototype.forEach.call(document.querySelectorAll('#execTabs .lc-tab'), function(t){
+      t.classList.toggle('on', t.dataset.t===state.execTab);
+    });
+    if(state.execTab==='funnel') renderFunnel(e.funnel); else renderStationSched(e);
+  }
+  function renderFunnel(f){
+    var max = f.length?f[0].value:1;
+    $('execBody').innerHTML = '<div class="funnel">' + f.map(function(x){
+      return '<div class="fr" data-tip="'+esc(x.label)+' '+fmt(x.value)+'"><span>'+esc(x.label)+'</span>' +
+        '<span class="fb"><i style="width:'+Math.max(2,x.value/max*100)+'%"></i></span><span class="fv">'+fmt(x.value)+'</span></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ───────── 站外笔记排期：按日柱状图，图例 = 产品 ───────── */
+  var PRODUCT_COLORS = {
+    '小象0蔗糖/限糖原味冷萃希腊90g':'#225b74',
+    '小象PB干噎':'#6ea88d',
+    '小象吸嘴袋希腊250g':'#d8a94a',
+    '小象5.0超纯低糖400':'#8b6fdf',
+    '朴朴0蔗糖/限糖原味冷萃希腊70g':'#e18b39',
+    '朴朴干噎100g（PB原味or树莓）':'#b46f4a',
+    '全线0蔗糖冷萃希腊90g':'#3b82c4',
+    '全线0蔗糖冷萃希腊70g':'#4f9d8e',
+    '全线限糖冷萃希腊720g':'#c96b6b',
+    '全线0蔗糖冷萃希腊720g':'#7a8fa6',
+    '全线干噎矩阵':'#a58a4a',
+    '全线干噎酸奶1kg':'#5f9e6e'
+  };
+  var PRODUCT_PALETTE = ['#225b74','#6ea88d','#d8a94a','#8b6fdf','#e18b39','#3b82c4','#c96b6b','#7a8fa6'];
+  function productShort(n){
+    var m = {
+      '小象0蔗糖/限糖原味冷萃希腊90g':'小象90g',
+      '小象PB干噎':'小象PB干噎',
+      '小象吸嘴袋希腊250g':'吸嘴袋250g',
+      '小象5.0超纯低糖400':'超纯低糖400',
+      '朴朴0蔗糖/限糖原味冷萃希腊70g':'朴朴70g',
+      '朴朴干噎100g（PB原味or树莓）':'朴朴干噎100g',
+      '全线0蔗糖冷萃希腊90g':'全线90g',
+      '全线0蔗糖冷萃希腊70g':'全线70g',
+      '全线限糖冷萃希腊720g':'全线限糖720g',
+      '全线0蔗糖冷萃希腊720g':'全线720g',
+      '全线干噎矩阵':'干噎矩阵',
+      '全线干噎酸奶1kg':'干噎1kg'
+    };
+    return m[n] || (n.length>9 ? n.slice(0,8)+'…' : n);
+  }
+  function monthDates(){
+    var out=[];
+    for(var d=1; d<=31; d++) out.push('12.'+(d<10?'0':'')+d);
+    return out;
+  }
+  function renderStationSched(e){
+    var dates = monthDates();
+    var data = {}, order = [];
+    (e.schedule||[]).forEach(function(x){
+      var i = dates.indexOf(x.date);
+      if(i<0) return;
+      var p = x.product || '未分产品';
+      if(!data[p]){ data[p]=dates.map(function(){ return 0; }); order.push(p); }
+      data[p][i] += (x.qty||1);
+    });
+    var series = order.filter(function(p){ return data[p].some(function(v){ return v>0; }); }).map(function(p, idx){
+      return {name:p, label:productShort(p), color:PRODUCT_COLORS[p]||PRODUCT_PALETTE[idx%PRODUCT_PALETTE.length], vals:data[p]};
+    });
+    var total = (e.schedule||[]).reduce(function(a,x){ return a+(x.qty||1); },0);
+    var planned = 30;
+    $('execBody').innerHTML = '<div class="chartbox">' +
+      '<div class="legend">'+series.map(function(s){ return '<span><i style="background:'+s.color+'"></i>'+esc(s.label)+'</span>'; }).join('')+'</div>' +
+      '<div class="cv" id="stSchedCv"></div></div>' +
+      '<div class="schednote">柱 = 当天计划上线篇数，按产品堆叠；12 月已排 '+total+' 篇 / 计划 '+planned+' 篇，其余产品尚未排期。</div>';
+    drawBarChart($('stSchedCv'), {labels:dates, series:series, stacked:true, rotate:0, yMax:null, labelEvery:3, barMax:16});
+  }
+
+  /* ───────── 切果：过程指标 / 笔记排期 ───────── */
+  function renderCfProcess(){
+    var e = D.cutfruit.exec;
+    renderFunnelInto('cfFunnel', e.funnel);
+  }
+  function renderFunnelInto(id, f){
+    var max = f.length?f[0].value:1;
+    $(id).innerHTML = f.map(function(x){
+      return '<div class="fr" data-tip="'+esc(x.label)+' '+fmt(x.value)+'"><span>'+esc(x.label)+'</span>' +
+        '<span class="fb"><i style="width:'+Math.max(2,x.value/max*100)+'%"></i></span><span class="fv">'+fmt(x.value)+'</span></div>';
+    }).join('');
+  }
+  function renderCfSched(){
+    var creators = D.cutfruit.exec.creators || [];
+    var dated = creators.filter(function(x){ return x.date; });
+    var dates = monthDates();
+    var prods = [], data = {};
+    creators.forEach(function(x){
+      var p = x.product || '切果NOW';
+      if(!data[p]){ data[p]=dates.map(function(){ return 0; }); prods.push(p); }
+    });
+    if(!prods.length){ prods.push('切果NOW'); data['切果NOW']=dates.map(function(){ return 0; }); }
+    dated.forEach(function(x){
+      var i = dates.indexOf(x.date);
+      if(i>=0) data[x.product||'切果NOW'][i]++;
+    });
+    var cfcol = ['#434651','#225b74','#d8a94a','#6ea88d','#8b6fdf'];
+    var series = prods.map(function(p, idx){
+      return {name:p, label:p, color:PRODUCT_COLORS[p]||cfcol[idx%cfcol.length], vals:data[p]};
+    });
+    $('cfSchedTag').textContent = dated.length ? ('8 篇计划 · 已排 '+dated.length+' 位') : '8 篇计划 · 档期待定';
+    $('cfSchedBox').innerHTML = '<div class="legend">'+series.map(function(s){ return '<span><i style="background:'+s.color+'"></i>'+esc(s.label)+'</span>'; }).join('')+'</div>' +
+      '<div class="cv" id="cfSchedCv"></div>' +
+      '<div class="schednote">'+(dated.length ? '柱 = 当天计划上线篇数，按产品堆叠。' : '横轴为 12 月日期；8 篇计划待排期，【切果-达人list】W 列补录档期后出现柱子。')+'</div>';
+    drawBarChart($('cfSchedCv'), {labels:dates, series:series, stacked:true, rotate:0, yMax:dated.length?null:1, labelEvery:3, barMax:16, emptyNoTicks:!dated.length});
+    if(!dated.length){
+      var cv=$('cfSchedCv'), m=document.createElement('div');
+      m.className='cvmsg'; m.textContent='8 篇计划已定 · 档期待定'; cv.appendChild(m);
+    }
+  }
+
+  /* ───────── 费用 ───────── */
+  function renderCash(){
+    if(state.prog!=='station') return;
+    var c = D.station.cost;
+    function kblock(name, vals){
+      var mb = rate(vals.mtd, vals.bp), rb = rate(vals.re, vals.bp);
+      return '<div class="kblock">' +
+        '<div class="kh"><span class="kt">'+name+'</span><span class="kv">'+costBig(vals.mtd)+'<small>'+costUnit(vals.mtd)+' MTD</small></span></div>' +
+        '<div class="kr">RE <b>'+money(vals.re)+'</b> · BP <b>'+money(vals.bp)+'</b></div>' +
+        '<div class="kline"><span>MTD/BP</span><span class="bar">'+bar(mb)+'</span><em>'+pctText(mb)+'</em></div>' +
+        '<div class="kline"><span>RE/BP</span><span class="bar">'+bar(rb)+'</span><em>'+pctText(rb)+'</em></div>' +
+        '</div>';
+    }
+    $('cashSplit').innerHTML = kblock('K费用', c.k) + kblock('FS费用', c.fs);
+    var head = '<div class="cr h"><span class="nm">'+(state.cashTab==='product'?'产品':'渠道')+'</span><span class="m">MTD</span><span class="v">RE</span><span class="v">BP</span><span class="n">计划</span></div>';
+    var rows = state.cashTab==='product' ? c.byProduct : c.byChannel;
+    $('cashList').innerHTML = head + rows.map(function(r){
+      var mb = rate(r.mtd, r.bp), rb = rate(r.re, r.bp);
+      return '<div class="cr" data-tip="'+esc(r.name)+' · MTD '+money(r.mtd)+' · RE '+money(r.re)+' · BP '+money(r.bp)+' · MTD/BP '+pctText(mb)+' · RE/BP '+pctText(rb)+' · '+r.notes+' 篇">' +
+        '<span class="nm">'+esc(r.name)+'</span>' +
+        '<span class="m numcell"><span class="nv">'+moneySmart(r.mtd)+'</span><span class="pb2"><span class="bar">'+bar(mb)+'</span><em>'+pctText(mb)+'</em></span></span>' +
+        '<span class="v numcell"><span class="nv">'+moneySmart(r.re)+'</span><span class="pb2"><span class="bar">'+bar(rb)+'</span><em>'+pctText(rb)+'</em></span></span>' +
+        '<span class="v">'+moneySmart(r.bp)+'</span><span class="n">'+(r.notes?fmt(r.notes)+' 篇':'—')+'</span></div>';
+    }).join('');
+  }
+
+  /* ───────── 达人明细 ───────── */
+  var KSORT = LS.get('lc12-kol-sort', {key:'date', dir:-1});
+  var KCOLS = [
+    {k:'creator',lab:'达人',w:130,l:1},
+    {k:'product',lab:'投放产品',w:180,l:1},
+    {k:'platform',lab:'平台',w:48,l:1},
+    {k:'type',lab:'形式',w:44,l:1},
+    {k:'channel',lab:'渠道',w:50,l:1},
+    {k:'attr',lab:'达人属性',w:60,l:1},
+    {k:'date',lab:'发布',w:48,l:1},
+    {k:'k',lab:'费用-K',w:64,n:1},
+    {k:'fs',lab:'费用-FS',w:64,n:1},
+    {k:'cost',lab:'总费用',w:68,n:1},
+    {k:'pv',lab:'曝光',w:68,n:1},
+    {k:'reads',lab:'阅读',w:60,n:1},
+    {k:'likes',lab:'赞',w:48,n:1},
+    {k:'saves',lab:'收藏',w:48,n:1},
+    {k:'comments',lab:'评论',w:48,n:1},
+    {k:'inter',lab:'互动量',w:56,n:1},
+    {k:'rateExposure',lab:'曝光互动率',w:66,n:1,p:1},
+    {k:'rateRead',lab:'阅读互动率',w:66,n:1,p:1},
+    {k:'cpm',lab:'整体CPM',w:58,n:1,d:1},
+    {k:'cpe',lab:'整体CPE',w:58,n:1,d:1},
+    {k:'itiAud',lab:'I+TI人群',w:68,n:1},
+    {k:'tiAud',lab:'TI人群',w:60,n:1},
+    {k:'tiShare',lab:'TI占比',w:56,n:1,p:1},
+    {k:'totalPv',lab:'总曝光',w:70,n:1},
+    {k:'totalReads',lab:'总阅读',w:62,n:1},
+    {k:'totalLikes',lab:'总点赞',w:54,n:1},
+    {k:'totalSaves',lab:'总收藏',w:54,n:1},
+    {k:'totalComments',lab:'总评论',w:54,n:1}
+  ];
+  function n0(v){ return (v==null||isNaN(v))?'—':Math.round(v).toLocaleString('en-US'); }
+  function n1(v){ return (v==null||isNaN(v))?'—':Number(v).toFixed(1); }
+  function kolRows(){
+    if(state.prog==='overview'){
+      return state.kolTab==='cur'
+        ? D.station.notes.concat(D.cutfruit.notes)
+        : D.station.notesPrev.concat(D.cutfruit.notesPrev);
+    }
+    var P = D[state.prog];
+    return state.kolTab==='cur' ? P.notes : P.notesPrev;
+  }
+  function kolCell(c, n){
+    var v = n[c.k];
+    if(c.k==='creator') return '<td class="l">'+(n.link?'<a class="lk" href="'+esc(n.link)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v))+'</td>';
+    if(c.k==='product') return '<td class="l" title="'+esc(v)+'">'+esc(v||'—')+'</td>';
+    if(c.k==='link') return '<td>'+(n.link?'<a class="lk" href="'+esc(n.link)+'" target="_blank" rel="noopener">查看</a>':'—')+'</td>';
+    if(c.k==='platform'||c.k==='type'||c.k==='channel'||c.k==='attr'||c.k==='date') return '<td class="s">'+esc(v||'—')+'</td>';
+    if(c.p) return '<td class="r s">'+pctText(v)+'</td>';
+    if(c.k==='cpm'||c.k==='cpe') return '<td class="r s">'+n1(v)+'</td>';
+    if(c.k==='pv'||c.k==='reads'||c.k==='totalPv'||c.k==='totalReads') return '<td class="r">'+wan(v)+'</td>';
+    if(c.k==='inter' && Number(v)>=2000 && n.creator!=='TTL') return '<td class="r s kolhl">'+n0(v)+'</td>';
+    if(c.k==='k'||c.k==='fs'||c.k==='cost'||c.k==='totalLikes'||c.k==='totalSaves'||c.k==='totalComments') return '<td class="r">'+(v?n0(v):'—')+'</td>';
+    return '<td class="r s">'+n0(v)+'</td>';
+  }
+  function renderKol(){
+    if(state.prog==='overview') return;
+    var allRows = kolRows().slice();
+    var prods = [];
+    allRows.forEach(function(n){ var p=n.product||'—'; if(prods.indexOf(p)<0) prods.push(p); });
+    $('kolFilterBtn').classList.toggle('on', !!state.kolProduct);
+    $('kolFilterBtn').innerHTML = (state.kolProduct ? esc(state.kolProduct.length>12?state.kolProduct.slice(0,11)+'…':state.kolProduct) : '筛选投放产品') + ' <i>▾</i>';
+    $('kolFilterMenu').innerHTML = '<div class="fi '+(state.kolProduct?'':'on')+'" data-p="">全部产品</div>' +
+      prods.map(function(p){
+        return '<div class="fi '+(state.kolProduct===p?'on':'')+'" data-p="'+esc(p)+'">'+esc(p)+(state.kolProduct===p?'<span class="ck">✓</span>':'')+'</div>';
+      }).join('');
+    var rows = state.kolProduct ? allRows.filter(function(n){ return (n.product||'—')===state.kolProduct; }) : allRows;
+    var col = KCOLS.filter(function(c){ return c.k===KSORT.key; })[0] || KCOLS[5];
+    rows.sort(function(a,b){
+      var x=a[col.k], y=b[col.k];
+      if(x==null||x==='') return 1;
+      if(y==null||y==='') return -1;
+      if(col.n||col.d) return KSORT.dir*((Number(x)||0)-(Number(y)||0));
+      return KSORT.dir*String(x).localeCompare(String(y),'zh-Hans-CN');
+    });
+    $('kolSub').textContent = rows.length + ' 篇';
+    $('kolCount').textContent = rows.length + ' 篇';
+    var html = '<table class="kol"><colgroup>' +
+      KCOLS.map(function(c){ return '<col style="width:'+c.w+'px">'; }).join('') + '</colgroup><thead><tr>' +
+      KCOLS.map(function(c){
+        var on = KSORT.key===c.k;
+        return '<th class="'+(c.l?'l ':'')+(on?'on':'')+'" data-k="'+c.k+'" title="按'+c.lab+'排序">' +
+          esc(c.lab)+'<span class="ar">'+(on?(KSORT.dir>0?'▲':'▼'):'▲▼')+'</span></th>';
+      }).join('') + '</tr></thead><tbody>';
+    if(!rows.length){
+      var tip = state.kolProduct
+        ? '当前月份没有「'+state.kolProduct+'」的明细，可切换产品筛选或月份。'
+        : (state.prog==='cutfruit'
+          ? '12 月切果NOW 0 篇发布；上月 3 篇可切到「上月」查看。'
+          : (state.kolTab==='cur' ? '本月还没有笔记上线，底表补录后自动填充。' : '上月没有记录。'));
+      html += '<tr><td class="emptytd" colspan="'+KCOLS.length+'">'+tip+'</td></tr>';
+    } else {
+      var t = {k:0,fs:0,cost:0,pv:0,reads:0,likes:0,saves:0,comments:0,inter:0,itiAud:0,tiAud:0,totalPv:0,totalReads:0,totalLikes:0,totalSaves:0,totalComments:0};
+      rows.forEach(function(n){
+        ['k','fs','cost','pv','reads','likes','saves','comments','inter','itiAud','tiAud','totalPv','totalReads','totalLikes','totalSaves','totalComments'].forEach(function(k){ t[k]+=(Number(n[k])||0); });
+      });
+      t.cost = t.k + t.fs;
+      t.tiShare = t.itiAud ? t.tiAud / t.itiAud : null;
+      t.rateExposure = t.pv ? t.inter/t.pv : null;
+      t.rateRead = t.reads ? t.inter/t.reads : null;
+      t.cpm = t.pv ? t.cost/t.pv*1000 : null;
+      t.cpe = t.inter ? t.cost/t.inter : null;
+      t.creator = 'TTL'; t.product = '合计 ' + rows.length + ' 篇'; t.platform = '—'; t.type = '—'; t.channel = '—'; t.attr = '—'; t.date = '—'; t.link = '';
+      html += '<tr class="ttlrow">' + KCOLS.map(function(c){ return kolCell(c,t); }).join('') + '</tr>';
+      html += rows.map(function(n){
+        return '<tr data-tip="'+esc(n.creator+' · '+n.product+' · '+(n.date||'')+' 发布')+'">' +
+          KCOLS.map(function(c){ return kolCell(c,n); }).join('') + '</tr>';
+      }).join('');
+    }
+    html += '</tbody></table>';
+    $('kolBody').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('#kolBody th'), function(h){
+      h.onclick = function(ev){
+        ev.stopPropagation();
+        var k2 = h.dataset.k;
+        if(KSORT.key===k2) KSORT.dir*=-1; else { KSORT.key=k2; KSORT.dir=-1; }
+        LS.set('lc12-kol-sort', KSORT); renderKol();
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#kolFilterMenu .fi'), function(el){
+      el.onclick = function(ev){
+        ev.stopPropagation();
+        state.kolProduct = el.dataset.p || '';
+        $('kolFilterMenu').classList.remove('on');
+        renderKol();
+      };
+    });
+  }
+
+  /* ───────── 图表引擎 ───────── */
+  function niceTicks(min, max, n){
+    if(max===min){ max=min+1; }
+    var span=max-min;
+    var step=Math.pow(10,Math.floor(Math.log(span/n)/Math.LN10));
+    var err=span/n/step;
+    if(err>=7.5) step*=10; else if(err>=3.5) step*=5; else if(err>=1.5) step*=2;
+    var lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step;
+    var ticks=[];
+    for(var v=lo; v<=hi+step*0.5; v+=step) ticks.push(v);
+    return {lo:lo, hi:hi, ticks:ticks};
+  }
+  function bindChartTips(host){
+    Array.prototype.forEach.call(host.querySelectorAll('.hvband,.hvb'), function(b){
+      function show(e){
+        var t=document.getElementById('tip'); if(!t) return;
+        t.textContent=b.getAttribute('data-tip')||'';
+        t.style.transition='none';
+        t.style.opacity='1';
+        t.style.left=Math.round(Math.max(8,Math.min(e.clientX+12, innerWidth-350)))+'px';
+        t.style.top=Math.round(Math.max(8,Math.min(e.clientY+12, innerHeight-120)))+'px';
+      }
+      b.addEventListener('mouseenter', show);
+      b.addEventListener('mousemove', show);
+      b.addEventListener('mouseleave', function(){
+        var t=document.getElementById('tip'); if(t) t.style.opacity='0';
+      });
+    });
+  }
+  function drawChart(host, cfg){
+    if(!host) return;
+    var w=host.clientWidth, h=host.clientHeight;
+    if(!w||!h) return;
+    var dates=cfg.dates||[], n=dates.length;
+    if(!n) return;
+    var hasRight = (cfg.bars||[]).length>0;
+    var pl=34, pr=hasRight?46:10, pt=8, pb=22, iw=w-pl-pr, ih=h-pt-pb;
+    if(iw<=10||ih<=10) return;
+    var leftSeries=cfg.lines||[];
+    var lv=[];
+    leftSeries.forEach(function(s){ (s.vals||[]).forEach(function(v){ if(v!=null&&!isNaN(v)) lv.push(v); }); });
+    if(!lv.length) lv=[0,1];
+    var lmin=Math.min.apply(null,lv), lmax=Math.max.apply(null,lv);
+    if(cfg.leftZero) lmin=Math.min(0,lmin);
+    var pad=(lmax-lmin||Math.abs(lmax)||1)*0.12;
+    var lt=niceTicks(lmin-pad, lmax+pad, 3);
+    var rv=[];
+    (cfg.bars||[]).forEach(function(s){ (s.vals||[]).forEach(function(v){ if(v!=null&&!isNaN(v)) rv.push(v); }); });
+    if(!rv.length) rv=[0,1];
+    var rmax=Math.max.apply(null,rv);
+    if(rmax<=0) rmax=1;
+    var rt=niceTicks(0, rmax*1.12, 3);
+    function X(i){ return pl + iw*(i+0.5)/n; }
+    function YL(v){ return pt + ih - (v-lt.lo)/(lt.hi-lt.lo)*ih; }
+    function YR(v){ return pt + ih - (v-rt.lo)/(rt.hi-rt.lo)*ih; }
+    function fmtL(v){ return cfg.leftFmt?cfg.leftFmt(v):fmt(v); }
+    function fmtR(v){ return cfg.rightFmt?cfg.rightFmt(v):fmt(v); }
+    var out=[];
+    lt.ticks.forEach(function(t){
+      var y=YL(t);
+      if(y<pt-1||y>pt+ih+1) return;
+      out.push('<line x1="'+pl+'" x2="'+(pl+iw)+'" y1="'+y+'" y2="'+y+'" stroke="#f2f3f5" stroke-width="1"/>');
+      out.push('<text x="'+(pl-4)+'" y="'+(y+3)+'" text-anchor="end" font-size="8" fill="#b2b5be">'+esc(fmtL(t))+'</text>');
+    });
+    if(hasRight){
+      rt.ticks.forEach(function(t){
+        var y=YR(t);
+        if(y<pt-1||y>pt+ih+1) return;
+        out.push('<text x="'+(pl+iw+5)+'" y="'+(y+3)+'" font-size="8" fill="#b2b5be">'+esc(fmtR(t))+'</text>');
+      });
+    }
+    var zeroY=cfg.leftZero?YL(0):null;
+    if(zeroY!=null && zeroY>pt && zeroY<pt+ih){
+      out.push('<line x1="'+pl+'" x2="'+(pl+iw)+'" y1="'+zeroY+'" y2="'+zeroY+'" stroke="#d6d9de" stroke-width="1"/>');
+    }
+    var bars=cfg.bars||[];
+    if(bars.length){
+      var slot=iw/n, bw=Math.min(cfg.barMax||7, slot*0.72/bars.length);
+      dates.forEach(function(d,i){
+        bars.forEach(function(s,si){
+          var v=(s.vals||[])[i];
+          if(v==null||isNaN(v)||v<=0) return;
+          var x=X(i)-(bars.length*bw)/2+si*bw;
+          var y=YR(v);
+          out.push('<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+Math.max(0.8,bw-0.4).toFixed(2)+'" height="'+Math.max(0.4,(pt+ih-y)).toFixed(2)+'" fill="'+s.color+'" opacity="'+(s.opacity||'.38')+'"><title>'+esc(d+' · '+s.name+' '+fmtR(v))+'</title></rect>');
+        });
+      });
+    }
+    leftSeries.forEach(function(s){
+      var seg=[];
+      function flush(){
+        if(seg.length>1) out.push('<polyline points="'+seg.join(' ')+'" fill="none" stroke="'+s.color+'" stroke-width="1.4" '+(s.dash?'stroke-dasharray="3 2"':'')+' stroke-linejoin="round" stroke-linecap="round"/>');
+        else if(seg.length===1){
+          var p=seg[0].split(','); out.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8" fill="'+s.color+'"/>');
+        }
+        seg=[];
+      }
+      (s.vals||[]).forEach(function(v,i){
+        if(v==null||isNaN(v)){ flush(); return; }
+        seg.push(X(i).toFixed(2)+','+YL(v).toFixed(2));
+      });
+      flush();
+      // 点：每 7 天 + 最后一个，避免 130 天全画点
+      (s.vals||[]).forEach(function(v,i){
+        if(v==null||isNaN(v)) return;
+        if(n>40 && i%7!==0 && i!==n-1) return;
+        out.push('<circle cx="'+X(i).toFixed(2)+'" cy="'+YL(v).toFixed(2)+'" r="1.7" fill="#fff" stroke="'+s.color+'" stroke-width="1.2"><title>'+esc(dates[i]+' · '+s.name+' '+fmtL(v))+'</title></circle>');
+      });
+    });
+    // 悬停带：每个 x 点一条透明竖带，显示该日所有系列值
+    dates.forEach(function(d,i){
+      var parts=[d];
+      leftSeries.forEach(function(s){
+        var v=(s.vals||[])[i];
+        if(v!=null && !isNaN(v)) parts.push(s.name+' '+fmtL(v));
+      });
+      (cfg.bars||[]).forEach(function(s){
+        var v=(s.vals||[])[i];
+        if(v!=null && !isNaN(v)) parts.push(s.name+' '+fmtR(v));
+      });
+      var x=pl+iw*i/n;
+      out.push('<rect class="hvband" x="'+x.toFixed(2)+'" y="'+pt+'" width="'+(iw/n).toFixed(2)+'" height="'+ih+'" fill="transparent" pointer-events="all" data-tip="'+esc(parts.join(' · '))+'"></rect>');
+    });
+    // x 轴：每月 1 号 + 首尾
+    var starts=[];
+    dates.forEach(function(d,i){ if(i>0 && i<n-1 && d.slice(-2)==='01') starts.push(i); });
+    var labelIdx=[];
+    if(cfg.xLabelAll){
+      for(var k=0;k<n;k++) labelIdx.push(k);
+    } else {
+      labelIdx=[0];
+      if(w>=700){ labelIdx=labelIdx.concat(starts); }
+      else if(starts.length){ labelIdx.push(starts[Math.floor(starts.length/2)]); }
+      labelIdx.push(n-1);
+    }
+    labelIdx.sort(function(a,b){ return a-b; });
+    labelIdx.forEach(function(i){
+      var anchor=i===0?'start':(i===n-1?'end':'middle');
+      var x=i===0?pl+1:(i===n-1?pl+iw-1:X(i));
+      out.push('<text x="'+x.toFixed(1)+'" y="'+(h-5)+'" text-anchor="'+anchor+'" font-size="8" fill="#b2b5be">'+esc(dates[i])+'</text>');
+    });
+    host.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+out.join('')+'</svg>';
+    bindChartTips(host);
+  }
+  function drawBarChart(host, cfg){
+    if(!host) return;
+    var w=host.clientWidth,h=host.clientHeight;
+    if(!w||!h) return;
+    var labels=cfg.labels||[], n=labels.length;
+    if(!n) return;
+    var stack = cfg.stacked!==false;
+    var series=cfg.series||[];
+    var totals=labels.map(function(_,i){
+      return series.reduce(function(a,s){ return a+((s.vals||[])[i]||0); },0);
+    });
+    var max=cfg.yMax!=null?cfg.yMax:Math.max.apply(null,totals.concat([1]));
+    if(cfg.yMax==null) max=Math.ceil(max*1.15);
+    var pl=cfg.rotate?42:24,pr=cfg.rotate?30:8,pt=12,pb=cfg.rotate?58:20, iw=w-pl-pr, ih=h-pt-pb;
+    if(iw<=10||ih<=10) return;
+    function Y(v){ return pt+ih-(v/(max||1))*ih; }
+    var out=[];
+    var tickFrac = (cfg.yInt && max<=2) ? [0,1] : [0,.5,1];
+    if(!cfg.emptyNoTicks) tickFrac.forEach(function(t){
+      var y=pt+ih*(1-t);
+      out.push('<line x1="'+pl+'" x2="'+(pl+iw)+'" y1="'+y+'" y2="'+y+'" stroke="#f2f3f5" stroke-width="1"/>');
+      var v=max*t;
+      out.push('<text x="'+(pl-4)+'" y="'+(y+3)+'" text-anchor="end" font-size="8" fill="#b2b5be">'+(cfg.yInt?Math.round(v):Math.round(v))+'</text>');
+    });
+    var slot=iw/n, bw=Math.min(cfg.barMax||18, slot*0.62);
+    var acc=labels.map(function(){ return 0; });
+    series.forEach(function(s){
+      labels.forEach(function(d,i){
+        var v=(s.vals||[])[i]||0;
+        if(v<=0) return;
+        var y=Y(acc[i]+v), hh=Math.max(0.5,Y(acc[i])-y);
+        var x=pl+slot*(i+0.5)-bw/2;
+        out.push('<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+bw.toFixed(2)+'" height="'+hh.toFixed(2)+'" fill="'+s.color+'"><title>'+esc(d+' · '+(s.name||'')+' '+v)+'</title></rect>');
+        acc[i]+=v;
+      });
+    });
+    labels.forEach(function(d,i){
+      var show = cfg.labelEvery? (i%cfg.labelEvery===0 || i===n-1) : true;
+      if(!show) return;
+      var x=pl+slot*(i+0.5);
+      if(cfg.rotate){
+        out.push('<text x="'+x.toFixed(2)+'" y="'+(pt+ih+4)+'" font-size="8" fill="#b2b5be" text-anchor="middle" transform="rotate('+cfg.rotate+' '+x.toFixed(2)+' '+(pt+ih+4)+')">'+esc(d.length>7?d.slice(0,7):d)+'</text>');
+      } else {
+        var txt = cfg.labelText ? (d.length>5?d.slice(0,5)+'…':d) : d.slice(3);
+        out.push('<text x="'+x.toFixed(2)+'" y="'+(h-4)+'" text-anchor="middle" font-size="8" fill="#b2b5be">'+esc(txt)+'</text>');
+      }
+      if(totals[i]>0 && n<=31){
+        var ty=Math.max(pt+9, Y(totals[i])-4);
+        out.push('<text x="'+x.toFixed(2)+'" y="'+ty.toFixed(2)+'" text-anchor="middle" font-size="9" font-weight="600" fill="#434651" stroke="#fff" stroke-width="3" paint-order="stroke">'+totals[i]+'</text>');
+      }
+    });
+    labels.forEach(function(d,i){
+      if(!totals[i]) return;
+      var parts=[d+' · 合计 '+totals[i]+' 篇'];
+      series.forEach(function(s){
+        var v=(s.vals||[])[i]||0;
+        if(v>0) parts.push((s.label||s.name)+' '+v+' 篇');
+      });
+      out.push('<rect class="hvb" x="'+(pl+slot*i).toFixed(2)+'" y="'+pt+'" width="'+slot.toFixed(2)+'" height="'+ih+'" fill="transparent" pointer-events="all" data-tip="'+esc(parts.join(' · '))+'"></rect>');
+    });
+    host.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+out.join('')+'</svg>';
+    bindChartTips(host);
+  }
+
+  /* ───────── AIPS：希腊 + 干噎合并 ───────── */
+  function aipsPanelData(){
+    var A=D.aips;
+    return {dates:A.dates, greek:A.greek, dry:A.dry, start:A.start, end:A.end};
+  }
+  function renderAips(){
+    if(state.prog!=='station') return;
+    var host=$('aipsWrap'); if(!host) return;
+    var A=aipsPanelData();
+    if(!A.dates.length){ host.innerHTML='<div class="lc-state"><div class="t">AIPS 底表暂无数据</div></div>'; return; }
+    $('aipsSub').textContent = A.start+'–'+A.end+' · 希腊 + 干噎 · 月末 / 当月日度';
+    var panels=[
+      {t:'A 每日趋势',u:'累计 · 万',kind:'cum',key:'a',full:true},
+      {t:'I 每日趋势',u:'累计 · 万',kind:'cum',key:'i',full:true},
+      {t:'TI 每日趋势',u:'累计 · 万',kind:'cum',key:'ti',full:true},
+      {t:'I / TI 增量趋势 · 希腊',u:'近30天 · 人 / 元',kind:'inc',cat:'greek',half:true},
+      {t:'I / TI 增量趋势 · 干噎',u:'近30天 · 人 / 元',kind:'inc',cat:'dry',half:true}
+    ];
+    var lastByMonth = {};
+    A.dates.forEach(function(d,i){ lastByMonth[d.slice(0,2)] = i; });
+    var curMonth = A.end.slice(0,2);
+    var cumIdx = [];
+    A.dates.forEach(function(d,i){
+      if(d.slice(0,2) === curMonth || lastByMonth[d.slice(0,2)] === i) cumIdx.push(i);
+    });
+    var cumDates = cumIdx.map(function(i){ return A.dates[i]; });
+    host.innerHTML=panels.map(function(p,i){
+      var lg;
+      if(p.kind==='cum'){
+        lg = '<span><i style="background:#2962ff"></i>希腊</span><span><i style="background:#f0a020"></i>干噎</span>' +
+          '<span><i style="background:#2962ff;opacity:.45;height:6px"></i>希腊FS</span><span><i style="background:#f0a020;opacity:.45;height:6px"></i>干噎FS</span>';
+      } else {
+        var c = p.cat==='greek' ? '#2962ff' : '#f0a020';
+        lg = '<span><i style="background:'+c+';width:14px"></i>单日 I+TI 增量（实线）</span>' +
+          '<span><i style="background:repeating-linear-gradient(90deg,'+c+' 0 3px,transparent 3px 5px);width:14px"></i>FS I+TI 增量（虚线）</span>' +
+          '<span><i style="background:'+c+';opacity:.45;height:6px;width:8px"></i>FS 消耗（柱）</span>';
+      }
+      return '<div class="panel2 '+(p.full?'full':(p.half?'half':(p.wide?'wide':'')))+'"><div class="ph"><span class="pt">'+p.t+'</span><span class="pu">'+p.u+'</span><span class="lg">'+lg+'</span></div><div class="cv" id="aipsCv'+i+'"></div></div>';
+    }).join('') + '<div class="aipsnote">实线 = 希腊 / 干噎；柱 = 各自 FS 单日消耗（右轴，元）。增量趋势拆成希腊、干噎两张：实线 = 单日 I+TI 增量，虚线 = FS 带来的 I+TI 增量，时间轴取近 30 天；A / I / TI 累计图历史月份取月末、当月取每日，范围为 2026-07-31 到 '+A.end+'。</div>';
+    panels.forEach(function(p,i){
+      var g=A.greek,d=A.dry;
+      if(p.kind==='cum'){
+        drawChart($('aipsCv'+i), {
+          dates:cumDates, leftZero:false, xLabelAll:true,
+          lines:[
+            {name:'希腊',color:'#2962ff',vals:cumIdx.map(function(i){ var v=g[p.key][i]; return v==null?null:v/1e4; })},
+            {name:'干噎',color:'#f0a020',vals:cumIdx.map(function(i){ var v=d[p.key][i]; return v==null?null:v/1e4; })}
+          ],
+          bars:[
+            {name:'希腊 FS 消耗',color:'#2962ff',vals:cumIdx.map(function(i){ return g.fsSpend[i]; })},
+            {name:'干噎 FS 消耗',color:'#f0a020',vals:cumIdx.map(function(i){ return d.fsSpend[i]; })}
+          ],
+          leftFmt:function(v){ return (Math.round(v*10)/10)+' 万'; },
+          rightFmt:function(v){ return Math.abs(v)>=10000?(v/1e4).toFixed(1)+'万':Math.round(v).toLocaleString('en-US'); },
+          barMax:8
+        });
+      } else {
+        var src = p.cat==='greek' ? g : d;
+        var nm = p.cat==='greek' ? '希腊' : '干噎';
+        var col = p.cat==='greek' ? '#2962ff' : '#f0a020';
+        var cut = 30;
+        drawChart($('aipsCv'+i), {
+          dates:A.dates.slice(-cut), leftZero:true,
+          lines:[
+            {name:nm+' 单日 I+TI 增量',color:col,vals:src.inc.slice(-cut)},
+            {name:nm+' FS I+TI 增量',color:col,dash:true,vals:src.fsInc.slice(-cut)}
+          ],
+          bars:[
+            {name:nm+' FS 消耗',color:col,vals:src.fsSpend.slice(-cut)}
+          ],
+          leftFmt:function(v){ return Math.abs(v)>=10000?(v/1e4).toFixed(1)+'万':Math.round(v).toLocaleString('en-US'); },
+          rightFmt:function(v){ return Math.abs(v)>=10000?(v/1e4).toFixed(1)+'万':Math.round(v).toLocaleString('en-US'); },
+          barMax:5
+        });
+      }
+    });
+  }
+
+  /* ───────── 板块切换 ───────── */
+  function setProg(p){
+    if(['overview','station','cutfruit','trend'].indexOf(p)<0) p='overview';
+    state.prog = p; state.kolProduct=''; LS.set('lc12-prog', p);
+    Array.prototype.forEach.call(document.querySelectorAll('#progTabs .ptab[data-p]'), function(t){
+      t.classList.toggle('on', t.dataset.p===p);
+    });
+    $('board').className = 'board mode-' + p;
+    state.execTab='funnel';
+    Array.prototype.forEach.call(document.querySelectorAll('#execTabs .lc-tab'), function(t){
+      t.classList.toggle('on', t.dataset.t===state.execTab);
+    });
+    if(p!=='trend'){ renderOv(); renderSum(); }
+    if(p==='station'){
+      renderExec(); renderCash(); renderKol(); renderAips();
+    } else if(p==='cutfruit'){
+      renderCfProcess(); renderCfSched(); renderKol();
+    }
+    $('board').scrollTop = 0;
+  }
+  function setExecTab(t){
+    state.execTab=t;
+    Array.prototype.forEach.call(document.querySelectorAll('#execTabs .lc-tab'), function(x){ x.classList.toggle('on',x.dataset.t===t); });
+    renderExec();
+  }
+
+  $('kolFilterBtn').onclick = function(ev){
+    ev.stopPropagation();
+    $('kolFilterMenu').classList.toggle('on');
+  };
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('#kolFilter')) $('kolFilterMenu').classList.remove('on');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#progTabs .ptab[data-p]'), function(t){
+    t.onclick = function(){ setProg(t.dataset.p); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#execTabs .lc-tab'), function(t){
+    t.onclick = function(ev){ ev.stopPropagation(); setExecTab(t.dataset.t); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#cashTabs .lc-tab'), function(t){
+    t.onclick = function(ev){ ev.stopPropagation(); state.cashTab=t.dataset.t;
+      Array.prototype.forEach.call(document.querySelectorAll('#cashTabs .lc-tab'), function(x){ x.classList.toggle('on',x===t); });
+      renderCash(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#kolTabs .lc-tab'), function(t){
+    t.onclick = function(ev){ ev.stopPropagation(); state.kolTab=t.dataset.t; state.kolProduct='';
+      Array.prototype.forEach.call(document.querySelectorAll('#kolTabs .lc-tab'), function(x){ x.classList.toggle('on',x===t); });
+      renderKol(); };
+  });
+  var rt=null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){
+      if(state.prog==='station'){
+        if(state.execTab==='sched') renderExec();
+        renderAips();
+      } else if(state.prog==='cutfruit'){
+        renderCfSched();
+      }
+    },120);
+  });
+
+  /* ───────── 气泡 ───────── */
+  var tip=document.createElement('div'); tip.id='tip'; document.body.appendChild(tip);
+  var tipTimer=null;
+  document.addEventListener('mouseover', function(e){
+    var t=e.target.closest('[data-tip]'); if(!t) return;
+    clearTimeout(tipTimer);
+    tipTimer=setTimeout(function(){
+      tip.textContent=t.dataset.tip;
+      tip.style.transition='none';
+      tip.style.opacity='1';
+      var r=t.getBoundingClientRect();
+      tip.style.left=Math.round(Math.min(r.left, innerWidth-350))+'px';
+      tip.style.top=Math.round(r.bottom+6)+'px';
+    },120);
+  });
+  document.addEventListener('mouseout', function(e){
+    if(e.target.closest('[data-tip]')){ clearTimeout(tipTimer); tip.style.opacity='0'; }
+  });
+
+  /* ───────── 详情页 ───────── */
+  var PAGE = {
+    overview:['核心总览','站外投放 + 切果NOW','<h3>这一页是什么</h3><p>12 月大盘，只放三个指标：费用、笔记数量、曝光；费用栏下方补充 RE费用拆分（最新 RE 含税 / 未税与各项税点）。站外投放和切果NOW逐项相加，每个数给 MTD（12.01–12.29）、RE / BP（12 月计划），下面两条是 MTD÷BP 和 RE÷BP。</p><h3>取数位置</h3><table><thead><tr><th>数</th><th>单元格</th><th>口径</th></tr></thead><tbody><tr><td>站外 MTD 笔记 / 费用 / 曝光</td><td>看板数据源第 11 行</td><td>24 篇、68,082 元、4,431,458 PV；达人明细只列 12 月新发</td></tr><tr><td>切果 MTD</td><td>看板数据源 B80 + 84–85 行</td><td>8 篇、25,354 元、900,927 PV、CPM 28.1</td></tr><tr><td>RE / BP 笔记</td><td>看板数据源 B12:B13 + B85:C85</td><td>站外 30 篇 + 切果 8 篇</td></tr><tr><td>RE / BP 费用</td><td>看板数据源 C12:C13 + G85:H85 + B98:C98</td><td>RE 14.49 万 = 站外 10.13 万 + 切果 3.00 万 + 线下物料 1.36 万；BP 14.33 万（站外 10.13 万 + 切果 3.00 万 + 物料 1.20 万）</td></tr><tr><td>RE费用拆分</td><td>看板数据源 F1:H6</td><td>最新 RE：品牌投放 6%、切果NOW投放 6%、物料 13%，含税 / 未税，TTL 含税 144,881 / 未税 135,442</td></tr><tr><td>RE / BP 曝光</td><td>看板数据源 D12:D13 + N85:P85</td><td>站外 364.1 万 + 切果 120.0 万</td></tr></tbody></table><h3>RE 和 BP 的差异</h3><p>底表 RE 含线下物料实际 13,560 元，BP 物料预算为 12,000 元，因此 RE 为 14.49 万、BP 为 14.33 万；RE÷BP 略高于 100% 属于正常差异。</p>'],
+    summary:['摘要','站外投放 / 切果NOW','<h3>主卡</h3><p>笔记数量、费用、曝光、TTL-CPM。每个数给 MTD、RE、BP 和 MTD÷BP、RE÷BP 两条进度。</p><h3>人群资产</h3><p>第二排五张卡：新增种草人群、深度种草人群、I+TI成本、TI成本、TI占比；每张下方是 11 月基准，并标出较上月的 + / - 差值。</p><p>站外 MTD 取看板数据源 F11:J11、benchmark 取 F13:J13；切果 MTD 取 D76:H76、benchmark 取 D78:H78。</p><h3>切果 MTD</h3><p>笔记按【看板数据源】B80 取 8 篇；费用 / 曝光按 84–85 行取：费用 25,354 元（K 14,896 + FS 10,458）、曝光 90.09 万 PV、CPM 28.1。表头在 84 行、数值在 85 行。</p><h3>TTL-CPM</h3><p>费用 ÷ 曝光 × 1000。站外和切果各算各的，两边 CPM 目标不同（站外 30.0、切果 25.0）。</p>'],
+    exec:['执行进度','MTD / RE / BP 上线','<h3>三个数</h3><p>MTD 上线 = 看板数据源 B11；RE / BP 取 B12:B13；过程指标取 B20:B25（站外）和 B76:B81（切果）。达人明细只列 12 月新发。</p><h3>笔记排期</h3><p>按日柱状图：柱 = 当天计划上线篇数，按产品堆叠、每个产品固定一种颜色。数据来自看板数据源发布排期网格 + DO-达人list V 列档期，同一天同渠道的重复格已去重。</p>'],
+    cost:['费用情况','站外投放','<h3>口径</h3><p>总费用 = K 费用（达人合作费）+ FS 费用（投流）。12 月预算取【看板数据源】D45:E56 和 D36:E39。</p><h3>K费用 / FS费用</h3><p>顶部两张卡：K费用、FS费用，各自给 MTD、RE、BP 和 MTD÷BP、RE÷BP 两条进度条。下方分产品 / 分渠道表已在 MTD、RE 数字下方新增 MTD/BP、RE/BP 进度条。</p><h3>分产品顺序</h3><p>产品顺序和名称取【看板数据源】A45:A56（A57 起是合计和下一段），不按预算金额排序。</p><h3>K / FS 拆分</h3><p>K / FS 取【看板数据源】G / K 列（45–56 行），分产品 MTD 为 C 列。</p>'],
+    kol:['达人明细','本月 / 上月','<h3>字段与公式（对齐 11 月看板）</h3><p>达人、投放产品、平台、形式、渠道、达人属性、发布、费用-K、费用-FS、总费用、曝光、阅读、赞、收藏、评论、互动量、曝光互动率、阅读互动率、整体CPM、整体CPE、I+TI人群、TI人群、TI占比、总曝光、总阅读、总点赞、总收藏、总评论；达人名字仍可点进原笔记，原「原文」列已删除。右上角「筛选投放产品」可按产品过滤当前表。点表头任意一列切换升序 / 降序，箭头朝上为升序、朝下为降序；互动量 ≥ 2,000 的单元格以深橙色文字高亮（TTL 合计行不参与高亮）；TTL 合计行紧贴表头下方，全部明细直接铺开，不在卡片内滚动。</p><table><thead><tr><th>指标</th><th>公式</th></tr></thead><tbody><tr><td>互动量</td><td>赞 + 收藏 + 评论</td></tr><tr><td>曝光互动率</td><td>互动量 ÷ 曝光</td></tr><tr><td>阅读互动率</td><td>互动量 ÷ 阅读</td></tr><tr><td>总费用</td><td>费用-K + 费用-FS</td></tr><tr><td>整体CPM</td><td>总费用 ÷ 曝光 × 1,000</td></tr><tr><td>整体CPE</td><td>总费用 ÷ 互动量</td></tr></tbody></table><h3>屁股的归属</h3><p>底表 Ckeck-执行追踪 C35 仍写着 12.01，但运营确认她归属上月；这里按 2026-11 处理，12 月本月共 24 篇（消消乐、萝卜丝丝、菠萝香菜、小林阿姨、小白七Qi、小丁七分饱、FUN饭张力老杨、金金水、烩面大王 2 篇、小羊小羊几点钟、能吃是福星、十木石（减脂版）、多力也、coco不爱喝coco、想想努力冲（目标100斤）、卷毛小狗、馒头喵、小果爱吃、依然在自律（超自律版）、粉红猪小姐、一麻袋开心、肥老鼠、小徐要好好吃饭-2612），上月可看到她。平台列取【Ckeck-执行追踪】B 列「内容平台」，其他平台（抖音 / 快手 / 视频号）同步展示为独立行。</p>'],
+    aips:['AIPS 人群资产','希腊 + 干噎 · 7.31 起','<h3>这一块是什么</h3><p>站外投放的类目人群资产，希腊和干噎合并看。A / I / TI 各一张每日趋势：两条折线是希腊 / 干噎的累计人数（左轴，万），两根柱是各自 FS 单日消耗金额（右轴，元）。</p><p>I / TI 增量趋势拆成希腊、干噎两张：实线是单日 I+TI 增加量，虚线是 FS 带来的 I+TI 增加量，柱是 FS 单日消耗金额。</p><p>A / I / TI 的时间轴：历史月份取每月最后一天，当月取每日；增量为近 30 天。当前数据到 12.28。鼠标悬停折线/柱子会显示当天各系列数值。</p><h3>取数位置</h3><table><thead><tr><th>指标</th><th>单元格</th><th>说明</th></tr></thead><tbody><tr><td>A / I / TI</td><td>两个 sheet 的 D / E / F 列</td><td>累计值，图上换算成万</td></tr><tr><td>单日 I+TI 增量</td><td>相邻两天的 (I+TI) 差</td><td>间隔超过 1 天的不算单日增量，留空</td></tr><tr><td>FS 单日消耗金额</td><td>P 列</td><td>单位元，右轴</td></tr><tr><td>FS 单日 I+TI 增加量</td><td>S 列</td><td>虚线</td></tr></tbody></table>'],
+    schedule:['笔记排期','切果NOW','<h3>横轴与图例</h3><p>横轴是 12 月日期（12.01–12.31），图例是产品；当前 17 位达人计划都是切果NOW，只有一条「切果NOW」。</p><p>【切果-达人list】里 8 位已填档期（万万小小酥 12.16、一颗西兰花 12.18、奶茶奶茶 12.22、宅家猪崽 12.24、喝一口失重 12.22、酒渍吞拿鱼 12.23、我有吉士先吃 12.23、来杯小奶茶 12.26），其余待排期；补录档期后柱子会自动按日期出现。</p><p>原「12 月计划拆分」表已删除，不再重复展示素人 / 初级 / 腰部计划金额。</p>']
+  };
+  function openD(k){
+    var p=PAGE[k]; if(!p) return;
+    $('dtitle').textContent=p[0]; $('dsub').textContent=p[1]; $('dbody').innerHTML=p[2];
+    $('detail').classList.add('on'); history.replaceState(null,'','#'+k);
+  }
+  function closeD(){ $('detail').classList.remove('on'); history.replaceState(null,'',location.pathname); }
+  $('backBtn').onclick=closeD;
+  Array.prototype.forEach.call(document.querySelectorAll('.card'), function(c){
+    c.addEventListener('click', function(e){
+      if(e.target.closest('.lc-tab,.lc-sub,.sbtn,a,.ptab,.sub,th,.kolfilter-btn,.kolfilter-menu')) return;
+      if(c.dataset.go) openD(c.dataset.go);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if($('trendZoom').classList.contains('on')){ $('trendZoom').classList.remove('on'); return; }
+      closeD();
+    }
+  });
+
+  /* 市场趋势词图片放大 */
+  var tz = $('trendZoom'), tzImg = $('trendZoomImg');
+  Array.prototype.forEach.call(document.querySelectorAll('.trend-fig'), function(fig){
+    fig.addEventListener('click', function(){
+      tzImg.src = fig.dataset.zoom || fig.querySelector('img').src;
+      tzImg.alt = fig.querySelector('img').alt || '';
+      tz.classList.add('on');
+    });
+  });
+  tz.addEventListener('click', function(){ tz.classList.remove('on'); });
+  $('trendZoomClose').addEventListener('click', function(e){ e.stopPropagation(); tz.classList.remove('on'); });
+
+  /* 初始化 */
+  setProg(state.prog);
+})();
+</script>
+</body>
+</html>

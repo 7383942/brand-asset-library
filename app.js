@@ -41,6 +41,24 @@ var TIP_TIMER=null;
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function attr(v){return esc(v);}
 function norm(v){return (v==null||v==='')?'未标注':String(v);}
+function siteBase(){return location.origin+location.pathname.replace(/[^\/]*$/,'');}
+function assetPerma(id){return siteBase()+'#asset/'+encodeURIComponent(id);}
+function sourceOf(r){
+  if(!r||!DATA)return null;
+  var list=DATA.sources||[];
+  for(var i=0;i<list.length;i++){
+    var s=list[i];
+    if(r.sourceUrl&&(s.original===r.sourceUrl||s.url===r.sourceUrl))return s;
+  }
+  if(r.sourceMonth){
+    var mm=String(r.sourceMonth).slice(5,7);
+    for(var j=0;j<list.length;j++){
+      if(list[j].id==='M'+parseInt(mm,10))return list[j];
+    }
+  }
+  return null;
+}
+function sourcePerma(s){return s&&s.url?siteBase()+s.url:'';}
 function labelOf(v){return v==='ALL'?'全部':norm(v);}
 function fmtW(v,dec){if(v==null||v===''||isNaN(Number(v)))return '';var n=Number(v);if(Math.abs(n)>=10000){return (n/10000).toFixed(dec==null?1:dec).replace(/\.0$/,'')+'w';}return n.toLocaleString('en-US',{maximumFractionDigits:dec==null?0:dec});}
 function fmtCpm(v){if(v==null||v===''||isNaN(Number(v)))return '';var n=Number(v);return (Math.round(n*10)/10).toLocaleString('en-US',{maximumFractionDigits:1});}
@@ -422,7 +440,7 @@ function renderTable(){
       '<span class="num">'+fmtCpm(r.cpm)+'</span>'+
       '<span class="ell" data-tip="'+esc(r.direction||'')+'">'+esc(r.direction||'')+'</span>'+
       '<span class="hot'+(r.hot==='是'?' on':'')+'"><i></i>'+(r.hot==='是'?'候选':'否')+'</span>'+
-      '<a class="lnk" href="'+attr(r.url||'#')+'" target="_blank" rel="noopener" data-tip="打开原内容"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M5.5 6.5L10 2"/></svg></a>'+
+      '<a class="lnk" href="#asset/'+attr(encodeURIComponent(r.id))+'" data-tip="内置永久链接" aria-label="内置永久链接"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.6 7.4a2.2 2.2 0 0 0 3.1 0l1.7-1.7a2.2 2.2 0 0 0-3.1-3.1l-.8.8"/><path d="M7.4 4.6a2.2 2.2 0 0 0-3.1 0L2.6 6.3a2.2 2.2 0 0 0 3.1 3.1l.8-.8"/></svg></a>'+
     '</div>';
   });
   host.innerHTML=head+body;
@@ -445,7 +463,7 @@ function renderSources(){
   var html='<div class="vlist">';
   if(DATA.xlsx)html+='<a class="vrow" href="'+attr(DATA.xlsx)+'" download data-tip="下载主表 xlsx v0.2"><span class="smon">xlsx</span><span class="sname">下载主表 v0.2</span><span class="so up">下载</span></a>';
   (DATA.sources||[]).forEach(function(s){
-    html+='<a class="vrow" href="'+attr(s.url)+'" target="_blank" rel="noopener" data-tip="'+esc(s.name+' · '+s.asOf)+'"><span class="smon">'+esc(s.label)+'</span><span class="sname">'+esc(s.name)+'</span><span class="so">看板</span></a>';
+    html+='<a class="vrow" href="'+attr(sourcePerma(s))+'" target="_blank" rel="noopener" data-tip="'+esc(s.name+' · '+s.asOf+' · 站内镜像')+'"><span class="smon">'+esc(s.label)+'</span><span class="sname">'+esc(s.name)+'</span><span class="so">站内看板</span></a>';
   });
   html+='</div>';
   host.innerHTML=html;
@@ -460,7 +478,8 @@ function renderGovernance(){
     ['切果NOW','独立口径，不混入SKU合计'],
     ['爆文候选','点赞≥2000 或 阅读≥50000'],
     ['内容方向','有源 '+(m.directionCovered||0)+' / '+m.total],
-    ['数据缺口',(m.gaps||0)+' 项 · 见右侧缺口卡'],
+    ['数据缺口',(m.gaps||0)+' 项 · 见主表 09'],
+    ['链接','全部内置永久链接，站内直达'],
     ['维护','蒋兴月 · 生成 '+(m.generated||'')]
   ];
   var html='<div class="gov">';
@@ -639,7 +658,19 @@ function updateSb(){
 /* ---------------- detail / gap ---------------- */
 function fieldRow(k,v,isLink){
   if(v==null||v==='')return '';
-  return '<tr><th>'+esc(k)+'</th><td'+(isLink?' class="linkcell"':'')+'>'+(isLink?'<a href="'+attr(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v))+'</td></tr>';
+  return '<tr><th>'+esc(k)+'</th><td'+(isLink?' class="linkcell"':'')+'>'+esc(v)+'</td></tr>';
+}
+function permaRow(k,href,text,tip){
+  if(!href)return '';
+  return '<tr><th>'+esc(k)+'</th><td class="linkcell"><span class="perma"><a class="plink" href="'+attr(href)+'" data-tip="'+esc(tip||'')+'">'+esc(text||href)+'</a><button class="cp" type="button" data-copy="'+attr(href)+'" data-copy-label="已复制内置链接">复制</button></span></td></tr>';
+}
+function plainRow(k,v,tip,copyLabel){
+  if(v==null||v==='')return '';
+  return '<tr><th>'+esc(k)+'</th><td class="linkcell"><span class="plainurl" data-tip="'+esc(tip||'')+'">'+esc(v)+'</span><button class="cp" type="button" data-copy="'+attr(v)+'" data-copy-label="'+esc(copyLabel||'已复制')+'">复制</button></td></tr>';
+}
+function internalLinkRow(k,href,text,tip){
+  if(!href)return '';
+  return '<tr><th>'+esc(k)+'</th><td class="linkcell"><a href="'+attr(href)+'" target="_blank" rel="noopener" data-tip="'+esc(tip||'')+'">'+esc(text||href)+'</a></td></tr>';
 }
 function openAsset(id){
   if(!DATA)return;
@@ -654,7 +685,8 @@ function openAsset(id){
   body+=fieldRow('内容标题',r.title);
   body+=fieldRow('达人',r.creator)+fieldRow('达人ID',r.creatorId)+fieldRow('达人层级',r.tier)+fieldRow('粉丝数',r.fans==null?'':fmtRaw(r.fans,0));
   body+=fieldRow('报备 / 水下',r.reported)+fieldRow('渠道（标准化）',r.channel)+fieldRow('渠道1',r.channel1)+fieldRow('渠道2',r.channel2);
-  body+=fieldRow('内容链接',r.url,true);
+  body+=permaRow('内置永久链接',assetPerma(r.id),assetPerma(r.id),'站内永久链接，复制可分享给同事');
+  body+=plainRow('内容链接（原平台）',r.url,'原平台链接仅作记录，站内不跳转，避免外链失效','已复制原链接');
   body+='</table>';
   body+='<h3>投放与效果</h3><table>';
   body+=fieldRow('K费用',r.costK==null?'':fmtRaw(r.costK)) + fieldRow('FS费用',r.fs==null?'':fmtRaw(r.fs)) + fieldRow('总费用',r.cost==null?'':fmtRaw(r.cost));
@@ -666,12 +698,15 @@ function openAsset(id){
   body+='</table>';
   body+='<h3>溯源</h3><table>';
   body+=fieldRow('指标最新快照月',r.sourceMonth)+fieldRow('源文件/看板',r.sourceFile)+fieldRow('源sheet/模块',r.sourceSheet)+fieldRow('源行号',r.sourceRow==null?'':String(r.sourceRow));
-  body+=fieldRow('看板链接',r.sourceUrl,true);
+  var src=sourceOf(r);
+  if(src)body+=internalLinkRow('看板链接（站内）',sourcePerma(src),src.name+' · '+src.asOf,'站内镜像看板，不跳转外部平台');
   body+=fieldRow('补数字段来源',r.enrich);
   body+=fieldRow('日期冲突快照',r.dateConflict);
   body+=fieldRow('备注',r.note);
   body+='</table>';
-  if(r.url)body+='<div class="dfoot"><a class="dact" href="'+attr(r.url)+'" target="_blank" rel="noopener">打开原内容 ↗</a></div>';
+  var acts='<button class="dact" type="button" data-copy="'+attr(assetPerma(r.id))+'" data-copy-label="已复制内置链接">复制内置链接</button>';
+  if(src)acts+='<a class="dact" href="'+attr(sourcePerma(src))+'" target="_blank" rel="noopener">查看当月看板（站内）↗</a>';
+  body+='<div class="dfoot">'+acts+'</div>';
   showDetail('素材详情 · '+id, r.date?'发布 '+r.date:'', body);
   try{history.replaceState(null,'','#asset/'+encodeURIComponent(id));}catch(e){location.hash='asset/'+encodeURIComponent(id);}
 }
@@ -705,8 +740,39 @@ function applyHash(){
   else if(h.indexOf('#gap/')===0){openGap(decodeURIComponent(h.slice(5)));}
 }
 
+/* ---------------- copy / toast ---------------- */
+function fallbackCopy(t){
+  return new Promise(function(resolve,reject){
+    try{
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);
+      ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);
+      ok?resolve():reject(new Error('copy failed'));
+    }catch(err){reject(err);}
+  });
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).catch(function(){return fallbackCopy(t);});
+  }
+  return fallbackCopy(t);
+}
+var TOAST_TIMER=null;
+function toast(msg){
+  var el=document.getElementById('toast');
+  if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el);}
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(TOAST_TIMER);TOAST_TIMER=setTimeout(function(){el.classList.remove('on');},1800);
+}
+
 /* ---------------- global events ---------------- */
 document.addEventListener('click',function(e){
+  var cpEl=e.target.closest('[data-copy]');
+  if(cpEl){
+    e.preventDefault();e.stopPropagation();
+    copyText(cpEl.getAttribute('data-copy')).then(function(){toast(cpEl.getAttribute('data-copy-label')||'已复制');},function(){toast('复制失败，请手动选择复制');});
+    return;
+  }
   // links in detail/source should behave natively
   var a=e.target.closest('a[href]');
   if(a && !a.closest('#tableHost') && !a.closest('.dd') && !a.closest('.srch-pop')) return;

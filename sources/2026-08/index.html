@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Y26M8品牌市场投放看板</title>
+  <style>
+    :root {
+      --page: #e9edf1;
+      --hero: #f8fbff;
+      --panel: rgba(248, 245, 239, 0.78);
+      --card: rgba(255, 255, 255, 0.62);
+      --table: rgba(255, 255, 255, 0.82);
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: rgba(148, 163, 184, 0.24);
+      --line-strong: rgba(148, 163, 184, 0.36);
+      --accent: #1f2937;
+      --accent-soft: #eef2f6;
+      --blue: #dbeafe;
+      --shadow: 0 14px 38px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(245, 249, 252, 0.9), transparent 34%),
+        linear-gradient(180deg, #dde5ea 0%, #e8edf1 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: none;
+    }
+
+    .shell {
+      width: min(1500px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 24px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero,
+    .panel {
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      border-radius: 32px;
+      padding: 28px 28px 22px;
+      background: linear-gradient(180deg, rgba(251, 253, 255, 0.96) 0%, rgba(244, 248, 252, 0.88) 100%);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: none;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: inherit;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.4vw, 52px);
+      line-height: 1.08;
+      max-width: 780px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      max-width: 760px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(226, 232, 240, 0.92);
+      border-radius: 24px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .meta-card {
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(226, 232, 240, 0.92);
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .overview-grid,
+    .triple-grid,
+    .double-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .overview-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .double-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .triple-grid {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+
+    .panel {
+      border-radius: 32px;
+      padding: 20px;
+      margin-top: 24px;
+      background: linear-gradient(180deg, rgba(249, 246, 240, 0.82) 0%, rgba(244, 240, 233, 0.72) 100%);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .panel-kicker {
+      display: none;
+    }
+
+    .panel-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 640px;
+      margin-top: 8px;
+    }
+
+    .mini-card {
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid var(--line);
+      min-height: 188px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mini-card strong {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+      display: block;
+    }
+
+    .mini-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .mini-card .detail {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--muted);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+    }
+
+    .tag.warn {
+      background: #f9fafb;
+      color: var(--muted);
+    }
+
+    .tag.rose {
+      background: #f9fafb;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--table);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      background: rgba(244, 247, 251, 0.92);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .number {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8edf3;
+      overflow: hidden;
+      min-width: 84px;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #334155, #475569);
+    }
+
+    .spark-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chart-block {
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid var(--line);
+    }
+
+    .chart-block h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .chart-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .bars,
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 90px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8edf3;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #334155, #475569);
+    }
+
+    .bar-fill.olive {
+      background: linear-gradient(90deg, #475569, #64748b);
+    }
+
+    .bar-fill.rose {
+      background: linear-gradient(90deg, #64748b, #94a3b8);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-head,
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 180px repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .timeline-head {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .timeline-cell {
+      border-radius: 14px;
+      min-height: 42px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.92);
+      font-size: 13px;
+    }
+
+    .timeline-cell.live {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      font-weight: 700;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .compact-table td,
+    .compact-table th {
+      padding: 9px 8px;
+      font-size: 12px;
+    }
+
+    .entry-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .entry-link:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--muted);
+      border: 1px solid #e5e7eb;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-chip i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+    }
+
+    .footnote {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-meta-lines {
+      display: grid;
+      gap: 4px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .admin-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .admin-input {
+      border-radius: 999px;
+      border: 1px solid rgba(203, 213, 225, 0.82);
+      background: #ffffff;
+      min-height: 38px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .admin-input-field {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .admin-input-field::placeholder {
+      color: #9ca3af;
+    }
+
+    .admin-button {
+      min-height: 38px;
+      border-radius: 999px;
+      padding: 0 18px;
+      border: none;
+      background: #243447;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .admin-button[disabled] {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    .login-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .admin-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .admin-status.error {
+      color: #b91c1c;
+    }
+
+    .admin-status.success {
+      color: #166534;
+    }
+
+    .admin-auth-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(34, 94, 74, 0.18);
+      color: #166534;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .module-admin {
+      margin-top: 18px;
+      border-radius: 24px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px dashed rgba(148, 163, 184, 0.38);
+    }
+
+    .module-admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-admin-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .module-admin-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .module-admin-textarea {
+      width: 100%;
+      min-height: 104px;
+      resize: vertical;
+      border-radius: 18px;
+      border: 1px solid rgba(203, 213, 225, 0.88);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 14px 16px;
+      font: inherit;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .module-admin-textarea:focus {
+      outline: none;
+      border-color: rgba(34, 94, 74, 0.48);
+      box-shadow: 0 0 0 3px rgba(34, 94, 74, 0.08);
+    }
+
+    .module-admin-textarea:disabled {
+      opacity: 1;
+      cursor: default;
+      -webkit-text-fill-color: var(--ink);
+    }
+
+    .module-admin-locked {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 95px;
+      min-width: 95px;
+      max-width: 95px;
+      min-height: 34px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(203, 213, 225, 0.86);
+      background: rgba(245, 247, 250, 0.92);
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-pill-input {
+      width: 95px;
+      min-width: 95px;
+      max-width: 95px;
+      min-height: 34px;
+      border-radius: 14px;
+      border: 1px solid rgba(203, 213, 225, 0.92);
+      background: rgba(255, 255, 255, 0.94);
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 14px;
+      outline: none;
+    }
+
+    .section-pill-input:focus {
+      border-color: rgba(34, 94, 74, 0.48);
+      box-shadow: 0 0 0 3px rgba(34, 94, 74, 0.08);
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .summary-table-wrap {
+      margin-top: 18px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .summary-card {
+      justify-content: flex-start;
+    }
+
+    .summary-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .summary-card-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 136px);
+      gap: 16px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .summary-card-values {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .summary-kicker {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-card-primary strong {
+      font-size: clamp(24px, 2.1vw, 34px);
+      line-height: 0.96;
+      font-weight: 800;
+      display: block;
+      word-break: break-word;
+    }
+
+    .summary-card-secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .summary-card-stat strong {
+      font-size: 16px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #273449;
+      display: block;
+      word-break: break-word;
+    }
+
+    .summary-card-progress-col {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-width: 120px;
+      justify-items: end;
+    }
+
+    #internal-overview .summary-card-primary strong,
+    #external-overview .summary-card-primary strong,
+    #external-module2 .summary-card-primary strong {
+      font-size: clamp(21px, 1.8vw, 29px);
+    }
+
+    #internal-overview .summary-card-stat strong,
+    #external-overview .summary-card-stat strong,
+    #external-module2 .summary-card-stat strong {
+      font-size: 15px;
+    }
+
+    #external-overview .summary-card.exposure-card .summary-card-stat strong {
+      font-size: 13px;
+    }
+
+    #internal-overview .summary-progress-block strong,
+    #external-overview .summary-progress-block strong,
+    #external-module2 .summary-progress-block strong {
+      font-size: 18px;
+    }
+
+    .summary-progress-block {
+      padding: 2px 0;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      text-align: right;
+    }
+
+    .summary-progress-block span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .summary-progress-block strong {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .compact-summary-card {
+      min-height: 116px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .compact-summary-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compact-summary-right {
+      min-width: 112px;
+      padding-left: 16px;
+      border-left: 1px solid rgba(148, 163, 184, 0.24);
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .compact-summary-title,
+    .compact-summary-benchmark-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .compact-summary-value,
+    .compact-summary-benchmark-value {
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .compact-summary-value-row {
+      position: relative;
+      display: inline-block;
+      min-width: 170px;
+      padding-right: 48px;
+    }
+
+    .compact-summary-foot,
+    .compact-summary-benchmark-foot {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .compact-summary-delta {
+      position: absolute;
+      left: 82px;
+      top: -2px;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      color: #0f766e;
+      white-space: nowrap;
+    }
+
+    .compact-summary-delta.is-down {
+      color: #b91c1c;
+    }
+
+    .table-stack,
+    .single-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .summary-grid-2,
+    .summary-grid-3,
+    .summary-grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .summary-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .summary-grid-2 > .mini-card:only-child,
+    .summary-grid-3 > .mini-card:only-child,
+    .summary-grid-4 > .mini-card:only-child {
+      grid-column: 1 / -1;
+    }
+
+    .summary-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .summary-block-gap {
+      margin-bottom: 18px;
+    }
+
+    .execution-layout {
+      display: grid;
+      grid-template-columns: minmax(236px, 0.56fr) minmax(0, 2.44fr);
+      gap: 18px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .wide-table {
+      width: max-content;
+      min-width: 100%;
+    }
+
+    #tracking .chart-block {
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    #tracking .table-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 4px;
+    }
+
+    #tracking .wide-table {
+      width: max-content;
+      min-width: 100%;
+      table-layout: auto;
+    }
+
+    #tracking .filter-row {
+      margin-bottom: 0;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    #tracking th,
+    #tracking td {
+      padding: 8px 6px;
+      font-size: 11px;
+      line-height: 1.35;
+      word-break: normal;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    #tracking th {
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    #tracking th .sort-button {
+      font-size: 10px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    #tracking .number {
+      white-space: nowrap;
+    }
+
+    #tracking .ttl-row {
+      background: rgba(132, 204, 22, 0.12);
+      font-weight: 700;
+    }
+
+    #tracking .ttl-subrow {
+      background: rgba(132, 204, 22, 0.08);
+      font-weight: 700;
+    }
+
+    #cutfruit-now .chart-block {
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    #cutfruit-now .table-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 4px;
+    }
+
+    #cutfruit-now .wide-table {
+      width: max-content;
+      min-width: 100%;
+      table-layout: auto;
+    }
+
+    #cutfruit-now .filter-row {
+      margin-bottom: 0;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    #cutfruit-now th,
+    #cutfruit-now td {
+      padding: 8px 6px;
+      font-size: 11px;
+      line-height: 1.35;
+      word-break: normal;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    #cutfruit-now th {
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    #cutfruit-now th .sort-button {
+      font-size: 10px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    #cutfruit-now .number {
+      white-space: nowrap;
+    }
+
+    #cutfruit-now .ttl-row {
+      background: rgba(132, 204, 22, 0.12);
+      font-weight: 700;
+    }
+
+    .execution-layout > .chart-block {
+      height: auto;
+    }
+
+    .metrics-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .metric-pill {
+      border-radius: 22px;
+      min-height: 74px;
+      padding: 14px 18px;
+      background: rgba(243, 246, 249, 0.88);
+      border: 1px solid rgba(226, 232, 240, 0.88);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .metric-pill .label {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .metric-pill strong {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .schedule-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+      gap: 12px;
+    }
+
+    .schedule-date {
+      min-height: 72px;
+      border-radius: 22px;
+      padding: 14px 12px;
+      border: 1px solid rgba(226, 232, 240, 0.86);
+      background: rgba(248, 250, 252, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .fake-select {
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(203, 213, 225, 0.86);
+      background: rgba(255, 255, 255, 0.74);
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .real-select {
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(203, 213, 225, 0.92);
+      background: rgba(255, 255, 255, 0.86);
+      padding: 0 14px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .sort-button {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sort-button span:last-child {
+      color: #94a3b8;
+      flex: 0 0 auto;
+    }
+
+    .sort-button.is-active span:last-child {
+      color: #2d6f53;
+    }
+
+    .bar-chart-shell {
+      display: grid;
+      gap: 10px;
+      position: relative;
+    }
+
+    .bar-chart-svg {
+      width: 100%;
+      height: 280px;
+      display: block;
+    }
+
+    .grouped-bar-chart-svg {
+      height: 220px;
+    }
+
+    .schedule-chart-block {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .schedule-chart-block .bar-chart-shell {
+      height: 500px;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-content: stretch;
+    }
+
+    .schedule-chart-block .grouped-bar-chart-svg {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .bar-chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bar-chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-chart-legend i {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      z-index: 4;
+      min-width: 140px;
+      max-width: 220px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.12s ease;
+      white-space: pre-line;
+    }
+
+    .chart-tooltip.is-visible {
+      opacity: 1;
+    }
+
+    .chart-tooltip .tooltip-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .chart-tooltip .tooltip-line {
+      opacity: 0.9;
+    }
+
+    .chart-pair {
+      margin-top: 18px;
+    }
+
+    .chart-followup {
+      margin-top: 26px;
+    }
+
+    #cutfruit .execution-layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 0;
+      align-items: start;
+    }
+
+    #cutfruit .execution-layout > .chart-block {
+      height: auto;
+      min-height: 0;
+    }
+
+    #cutfruit .execution-layout > .chart-block:first-child .metrics-grid {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      align-content: start;
+      gap: 8px;
+    }
+
+    #cutfruit .execution-layout > .chart-block:first-child .metric-pill {
+      min-height: 58px;
+      padding: 10px 14px;
+      gap: 4px;
+    }
+
+    #cutfruit .execution-layout > .chart-block:first-child .metric-pill strong {
+      font-size: 16px;
+    }
+
+    #cutfruit .schedule-chart-block .bar-chart-shell {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-content: stretch;
+    }
+
+    #cutfruit .schedule-chart-block .grouped-bar-chart-svg {
+      height: 100%;
+      min-height: 0;
+    }
+
+    #cutfruit .schedule-chart-block {
+      min-height: 0;
+      align-self: stretch;
+    }
+
+    .chart-empty-state {
+      min-height: 280px;
+      border-radius: 18px;
+      border: 1px dashed rgba(203, 213, 225, 0.9);
+      background: rgba(248, 250, 252, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1180px) {
+      .overview-grid,
+      .summary-grid-2,
+      .summary-grid-3,
+      .summary-grid-4,
+      .execution-layout,
+      .triple-grid,
+      .double-grid,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-top {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-head,
+      .timeline-row {
+        grid-template-columns: 140px repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100vw - 24px, 100%);
+        padding-top: 16px;
+      }
+
+      .hero,
+      .panel {
+        border-radius: 22px;
+        padding: 18px;
+      }
+
+      .timeline-head,
+      .timeline-row {
+        grid-template-columns: 110px repeat(4, minmax(54px, 1fr));
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .summary-card-body,
+      .schedule-list {
+        grid-template-columns: 1fr;
+      }
+
+      th, td {
+        padding: 9px 6px;
+      }
+    }
+  </style>
+
+<script src="../internal.js"></script>
+</head>
+<body>
+  <main class="shell" id="app"></main>
+  <script>
+    let data = null;
+    const app = document.getElementById("app");
+      const showFatalError = (error) => {
+        if (!app) return;
+        const message = error && error.message ? error.message : String(error || "未知错误");
+        app.innerHTML = `<section class="panel"><div class="empty">页面加载失败：${escapeHtml(message)}</div></section>`;
+      };
+      window.addEventListener("error", (event) => showFatalError(event.error || event.message));
+      window.addEventListener("unhandledrejection", (event) => showFatalError(event.reason));
+
+    function formatNumber(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 0 }).format(value);
+    }
+
+    function formatPercent(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return `${Math.round(value * 100)}%`;
+    }
+
+    function formatCurrency(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return `¥${new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 0 }).format(value)}`;
+    }
+
+    function formatCurrencyPlain(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 0 }).format(value);
+    }
+
+    function formatCurrencyPlainOneDecimal(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return new Intl.NumberFormat("zh-CN", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      }).format(value);
+    }
+
+    function formatDecimal(value, digits = 2) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return new Intl.NumberFormat("zh-CN", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      }).format(value);
+    }
+
+    function formatWan(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return "—";
+      return `${(value / 10000).toFixed(value >= 100000 ? 0 : 1)}万`;
+    }
+
+    function ratio(current, total) {
+      if (
+        current === null || current === undefined || Number.isNaN(current) ||
+        total === null || total === undefined || Number.isNaN(total) || total === 0
+      ) return null;
+      return current / total;
+    }
+
+    function clampRate(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return 0;
+      return Math.max(0, Math.min(value, 1));
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeText(value) {
+      return String(value ?? "")
+        .trim()
+        .replace(/\s+/g, "")
+        .replace(/[：:]/g, "")
+        .toLowerCase();
+    }
+
+    function formatDateLabel(value) {
+      if (!value) return "—";
+      if (typeof value === "number" && Number.isFinite(value)) {
+        const text = String(value);
+        if (/^\d{1,2}\.\d{1,2}$/.test(text)) {
+          const [month, day] = text.split(".");
+          return `${month.padStart(2, "0")}.${day.padStart(2, "0")}`;
+        }
+      }
+      if (typeof value === "string") {
+        if (/^\d{1,2}\.\d{1,2}$/.test(value)) {
+          const [month, day] = value.split(".");
+          return `${month.padStart(2, "0")}.${day.padStart(2, "0")}`;
+        }
+        const match = value.match(/(\d{4})[-/](\d{2})[-/](\d{2})/);
+        if (match) {
+          return `${match[2]}.${match[3]}`;
+        }
+      }
+      return String(value);
+    }
+
+    function sortArrow(field) {
+      if (state.tracking.sort.field !== field) return "↕";
+      return state.tracking.sort.direction === "asc" ? "↑" : "↓";
+    }
+
+    function renderSortButton(field, label) {
+      const isActive = state.tracking.sort.field === field;
+      return `
+        <button class="sort-button ${isActive ? "is-active" : ""}" type="button" data-sort-field="${escapeHtml(field)}">
+          <span>${escapeHtml(label)}</span>
+          <span>${sortArrow(field)}</span>
+        </button>
+      `;
+    }
+
+    function normalizeSortValue(value, type) {
+      if (value === null || value === undefined || value === "") {
+        return null;
+      }
+      if (type === "number") {
+        return Number(value) || 0;
+      }
+      if (type === "date") {
+        const timestamp = Date.parse(value);
+        return Number.isNaN(timestamp) ? -Infinity : timestamp;
+      }
+      return String(value).toLocaleLowerCase("zh-CN");
+    }
+
+    function getSortState(section) {
+      return state[section]?.sort || state.tracking.sort;
+    }
+
+    function sortArrow(section, field) {
+      const { field: activeField, direction } = getSortState(section);
+      if (activeField !== field) return "↕";
+      return direction === "asc" ? "↑" : "↓";
+    }
+
+    function renderSortButton(field, label, section = "tracking") {
+      const { field: activeField } = getSortState(section);
+      const isActive = activeField === field;
+      return `
+        <button class="sort-button ${isActive ? "is-active" : ""}" type="button" data-sort-field="${escapeHtml(field)}" data-sort-target="${escapeHtml(section)}">
+          <span>${escapeHtml(label)}</span>
+          <span>${sortArrow(section, field)}</span>
+        </button>
+      `;
+    }
+
+    function compareSectionRows(section, a, b) {
+      const { field, direction, type } = getSortState(section);
+      const left = normalizeSortValue(a[field], type);
+      const right = normalizeSortValue(b[field], type);
+      if (left === right) return 0;
+      if (left === null) return 1;
+      if (right === null) return -1;
+      const base = left > right ? 1 : -1;
+      return direction === "asc" ? base : -base;
+    }
+
+    function toggleSectionSort(section, field) {
+      const sortState = getSortState(section);
+      const nextDirection = sortState.field === field && sortState.direction === "desc" ? "asc" : "desc";
+      state[section].sort = {
+        field,
+        direction: nextDirection,
+        type: SECTION_SORT_TYPES[section]?.[field] || "text",
+      };
+      renderApp();
+    }
+
+    function lineChartSvg(seriesList, dates, colors) {
+      const width = 760;
+      const height = 220;
+      const left = 28;
+      const right = 18;
+      const top = 18;
+      const bottom = 34;
+      const innerWidth = width - left - right;
+      const innerHeight = height - top - bottom;
+      const flatValues = seriesList.flatMap(item => item.values).filter(value => value !== null && value !== undefined);
+      const max = Math.max(...flatValues, 1);
+      const min = 0;
+
+      const x = index => left + (innerWidth * index) / Math.max(dates.length - 1, 1);
+      const y = value => top + innerHeight - ((value - min) / (max - min || 1)) * innerHeight;
+
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(ratio => {
+        const yy = top + innerHeight * ratio;
+        const labelValue = Math.round(max * (1 - ratio));
+        return `
+          <line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="rgba(31,29,26,0.08)" stroke-width="1" />
+          <text x="${left - 8}" y="${yy + 4}" font-size="11" text-anchor="end" fill="#8c8377">${labelValue}</text>
+        `;
+      }).join("");
+
+      const ticks = dates.map((date, index) => `
+        <text x="${x(index)}" y="${height - 10}" font-size="11" text-anchor="middle" fill="#8c8377">${escapeHtml(date)}</text>
+      `).join("");
+
+      const paths = seriesList.map((series, index) => {
+        const points = series.values
+          .map((value, pointIndex) => value === null ? null : `${x(pointIndex)},${y(value)}`)
+          .filter(Boolean);
+        const d = points.length ? `M ${points.join(" L ")}` : "";
+        const color = colors[index % colors.length];
+        const circles = series.values.map((value, pointIndex) => {
+          if (value === null) return "";
+          return `<circle cx="${x(pointIndex)}" cy="${y(value)}" r="3.5" fill="${color}" />`;
+        }).join("");
+        return `
+          <path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${circles}
+        `;
+      }).join("");
+
+      return `
+        <svg class="svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          ${grid}
+          ${paths}
+          ${ticks}
+        </svg>
+      `;
+    }
+
+    function stackedLegend(items, colors) {
+      return items.map((item, index) => `
+        <span class="legend-chip"><i style="background:${colors[index % colors.length]}"></i>${escapeHtml(item)}</span>
+      `).join("");
+    }
+
+    function compactSummaryCard({ title, value, footnote, delta, benchmarkTitle, benchmarkValue, benchmarkFootnote, showBenchmark = true }) {
+      return `
+        <article class="mini-card compact-summary-card">
+          <div class="compact-summary-left">
+            <div class="compact-summary-title">${escapeHtml(title)}</div>
+            <div class="compact-summary-value-row">
+              <div class="compact-summary-value">${escapeHtml(value)}</div>
+              ${delta ? `<div class="compact-summary-delta ${delta.className || ""}">${escapeHtml(delta.text)}</div>` : ""}
+            </div>
+            <div class="compact-summary-foot">${escapeHtml(footnote || "")}</div>
+          </div>
+          ${showBenchmark ? `
+            <div class="compact-summary-right">
+              <div class="compact-summary-benchmark-title">${escapeHtml(benchmarkTitle || "7月 benchmark")}</div>
+              <div class="compact-summary-benchmark-value">${escapeHtml(benchmarkValue || "—")}</div>
+              <div class="compact-summary-benchmark-foot">${escapeHtml(benchmarkFootnote || "")}</div>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    const ADMIN_NOTE_STORAGE_KEY = "august-dashboard-admin-notes";
+    const ADMIN_AUTH_COOKIE = "august-dashboard-admin-auth";
+    const ADMIN_LOCAL_PASSWORD = "pdca0804";
+    const ADMIN_SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+    function loadAdminNotes() {
+      try {
+        const stored = window.localStorage.getItem(ADMIN_NOTE_STORAGE_KEY);
+        return stored ? JSON.parse(stored) : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveAdminNotes(notes) {
+      try {
+        window.localStorage.setItem(ADMIN_NOTE_STORAGE_KEY, JSON.stringify(notes));
+      } catch (error) {
+      }
+    }
+
+    function readCookie(name) {
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const match = document.cookie.match(new RegExp(`(?:^|; )${escaped}=([^;]*)`));
+      return match ? decodeURIComponent(match[1]) : "";
+    }
+
+    function loadAdminAuth() {
+      try {
+        const stored = readCookie(ADMIN_AUTH_COOKIE);
+        if (!stored) return { authenticated: false };
+        const parsed = JSON.parse(stored);
+        if (!parsed || !parsed.authenticated) return { authenticated: false };
+        if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
+          document.cookie = `${ADMIN_AUTH_COOKIE}=; path=/; max-age=0; samesite=lax`;
+          return { authenticated: false };
+        }
+        return { authenticated: true };
+      } catch (error) {
+        return { authenticated: false };
+      }
+    }
+
+    function saveAdminAuth(authenticated) {
+      if (!authenticated) {
+        document.cookie = `${ADMIN_AUTH_COOKIE}=; path=/; max-age=0; samesite=lax`;
+        return;
+      }
+      document.cookie = `${ADMIN_AUTH_COOKIE}=${encodeURIComponent(JSON.stringify({
+        authenticated: true,
+        expiresAt: Date.now() + ADMIN_SESSION_TTL_MS,
+      }))}; path=/; max-age=${Math.floor(ADMIN_SESSION_TTL_MS / 1000)}; samesite=lax`;
+    }
+
+    function resolveSectionText(key, fallbackText) {
+      return state.adminNotes[key] || fallbackText;
+    }
+
+    function renderAdminEditor(key, placeholder) {
+      const displayText = resolveSectionText(key, placeholder);
+      if (!state.auth.authenticated) {
+        return `
+          <div class="module-admin">
+            <div class="module-admin-head">
+              <div class="module-admin-label">管理员备注</div>
+              <div class="module-admin-hint">登录后可编辑</div>
+            </div>
+            <textarea class="module-admin-textarea" readonly disabled>${escapeHtml(displayText)}</textarea>
+            <div class="module-admin-locked">当前为只读模式。请使用顶部管理员入口登录后再编辑备注。</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="module-admin">
+          <div class="module-admin-head">
+            <div class="module-admin-label">管理员备注</div>
+            <div class="module-admin-hint">仅当前浏览器自动保存</div>
+          </div>
+          <textarea
+            class="module-admin-textarea"
+            data-admin-note="${escapeHtml(key)}"
+            placeholder="${escapeHtml(placeholder)}"
+          >${escapeHtml(state.adminNotes[key] || "")}</textarea>
+        </div>
+      `;
+    }
+
+    function renderSectionPill(key, fallbackText) {
+      const value = resolveSectionText(key, fallbackText);
+      if (state.auth.authenticated) {
+        return `<input class="section-pill-input" data-admin-pill="${escapeHtml(key)}" value="${escapeHtml(value)}" />`;
+      }
+      return `<span class="section-pill">${escapeHtml(value)}</span>`;
+    }
+
+    function stackedBarChartSvg(options) {
+      const {
+        categories,
+        series,
+        yLabelFormatter = value => `${Math.round(value / 1000)}k`,
+        valueFormatter = formatCurrency,
+        axisMax = null,
+        chartHeight = 220,
+        chartBottom = 40,
+      } = options;
+      const tickCount = Number.isFinite(options?.tickCount) ? options.tickCount : 4;
+      const hasAnyValue = series.some(item => item.values.some(value => value > 0));
+      if (!categories.length || !hasAnyValue) {
+        return `<div class="empty">当前筛选条件下暂无可视化数据。</div>`;
+      }
+
+      const width = 760;
+      const height = chartHeight;
+      const left = 48;
+      const right = 20;
+      const top = 14;
+      const bottom = chartBottom;
+      const innerWidth = width - left - right;
+      const innerHeight = height - top - bottom;
+      const maxValue = Math.max(...series.flatMap(item => item.values), 1);
+      const roughStep = maxValue / 4;
+      let step;
+      if (maxValue <= 8) {
+        step = 1;
+      } else if (maxValue <= 40) {
+        step = 5;
+      } else if (maxValue <= 200) {
+        step = 20;
+      } else if (maxValue <= 1000) {
+        step = 100;
+      } else {
+        const stepBase = Math.pow(10, Math.max(0, Math.floor(Math.log10(roughStep || 1))));
+        step = Math.ceil(roughStep / stepBase) * stepBase;
+      }
+      const computedAxisMax = Math.ceil(maxValue / step) * step;
+      const maxAxis = axisMax === null
+        ? computedAxisMax
+        : Math.max(axisMax, computedAxisMax);
+      const bandWidth = innerWidth / Math.max(categories.length, 1);
+      const barWidth = Math.min(34, bandWidth * 0.34);
+
+      const y = value => top + innerHeight - (value / (maxAxis || 1)) * innerHeight;
+      const xCenter = index => left + bandWidth * index + bandWidth / 2;
+      const tickValues = Array.from(
+        { length: tickCount + 1 },
+        (_, index) => (maxAxis / Math.max(tickCount, 1)) * index
+      );
+      const ticks = [];
+      for (const value of tickValues) {
+        const yy = y(value);
+        ticks.push(`
+          <line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="rgba(148,163,184,0.34)" stroke-width="1" />
+          <text x="${left - 10}" y="${yy + 4}" font-size="11" text-anchor="end" fill="#64748b">${escapeHtml(yLabelFormatter(value))}</text>
+        `);
+      }
+
+      const bars = categories.map((category, categoryIndex) => {
+        const barX = xCenter(categoryIndex) - barWidth / 2;
+        let runningTotal = 0;
+        const stackedSegments = series.map(item => {
+          const value = item.values[categoryIndex] || 0;
+          if (value <= 0) {
+            return "";
+          }
+          const segmentTopValue = runningTotal + value;
+          const barY = y(segmentTopValue);
+          const segmentHeight = innerHeight - (y(value) - top);
+          runningTotal = segmentTopValue;
+          const radius = Math.min(8, barWidth / 2);
+          return `
+            <rect
+              x="${barX}"
+              y="${barY}"
+              width="${barWidth}"
+              height="${Math.max(segmentHeight, 0)}"
+              rx="${radius}"
+              ry="${radius}"
+              fill="${item.color}"
+              data-tooltip="true"
+              data-tooltip-product="${escapeHtml(item.name)}"
+              data-tooltip-date="${escapeHtml(category)}"
+              data-tooltip-value="${escapeHtml(valueFormatter(value))}"
+            />
+          `;
+        }).join("");
+
+        const labelX = left + bandWidth * categoryIndex + bandWidth / 2;
+        return `
+          ${stackedSegments}
+          <text x="${labelX}" y="${height - 18}" font-size="11" text-anchor="middle" fill="#475569">${escapeHtml(category)}</text>
+        `;
+      }).join("");
+
+      const legend = `
+        <div class="bar-chart-legend">
+          ${series.map(item => `<span><i style="background:${item.color}"></i>${escapeHtml(item.name)}</span>`).join("")}
+        </div>
+      `;
+
+      return `
+        <div class="bar-chart-shell">
+          <svg class="bar-chart-svg grouped-bar-chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+            ${ticks.join("")}
+            ${bars}
+          </svg>
+          <div class="chart-tooltip" aria-hidden="true"></div>
+          ${legend}
+        </div>
+      `;
+    }
+
+    function categoryBarChartSvg({
+      items,
+      yLabelFormatter = value => `${Math.round(value / 1000)}k`,
+      valueFormatter = formatCurrency,
+      showXAxisLabels = true
+    }) {
+      if (!items.length) {
+        return `<div class="empty">当前筛选条件下暂无可视化数据。</div>`;
+      }
+
+      const width = 760;
+      const height = 280;
+      const left = 56;
+      const right = 20;
+      const top = 18;
+      const bottom = 52;
+      const innerWidth = width - left - right;
+      const innerHeight = height - top - bottom;
+      const maxValue = Math.max(...items.map(item => item.value || 0), 1);
+      const roughStep = maxValue / 4;
+      let step;
+      if (maxValue <= 8) {
+        step = 1;
+      } else if (maxValue <= 40) {
+        step = 5;
+      } else if (maxValue <= 200) {
+        step = 20;
+      } else if (maxValue <= 1000) {
+        step = 100;
+      } else {
+        const stepBase = Math.pow(10, Math.max(0, Math.floor(Math.log10(roughStep || 1))));
+        step = Math.ceil(roughStep / stepBase) * stepBase;
+      }
+      const maxAxis = Math.ceil(maxValue / step) * step;
+      const bandWidth = innerWidth / Math.max(items.length, 1);
+      const barWidth = Math.min(56, bandWidth * 0.5);
+
+      const y = value => top + innerHeight - (value / (maxAxis || 1)) * innerHeight;
+      const tickSteps = 4;
+      const ticks = [];
+      for (let i = 0; i <= tickSteps; i += 1) {
+        const value = (maxAxis / tickSteps) * i;
+        const yy = y(value);
+        ticks.push(`
+          <line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="rgba(148,163,184,0.34)" stroke-width="1" />
+          <text x="${left - 10}" y="${yy + 4}" font-size="11" text-anchor="end" fill="#64748b">${escapeHtml(yLabelFormatter(value))}</text>
+        `);
+      }
+
+      const bars = items.map((item, index) => {
+        const value = item.value || 0;
+        const barHeight = innerHeight - (y(value) - top);
+        const barX = left + bandWidth * index + (bandWidth - barWidth) / 2;
+        const labelX = left + bandWidth * index + bandWidth / 2;
+        return `
+          <rect
+            x="${barX}"
+            y="${y(value)}"
+            width="${barWidth}"
+            height="${Math.max(barHeight, 0)}"
+            rx="8"
+            ry="8"
+            fill="${item.color}"
+            data-tooltip="true"
+            data-tooltip-product="${escapeHtml(item.name)}"
+            data-tooltip-series="K费用"
+            data-tooltip-value="${escapeHtml(valueFormatter(value))}"
+          />
+          <title>${escapeHtml(item.name)} ${escapeHtml(valueFormatter(value))}</title>
+          ${showXAxisLabels ? `<text x="${labelX}" y="${height - 18}" font-size="11" text-anchor="middle" fill="#475569">${escapeHtml(item.name)}</text>` : ""}
+        `;
+      }).join("");
+
+      return `
+        <div class="bar-chart-shell">
+          <svg class="bar-chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+            ${ticks.join("")}
+            <line x1="${left}" y1="${top}" x2="${left}" y2="${height - bottom}" stroke="rgba(148,163,184,0.46)" />
+            <line x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}" stroke="rgba(148,163,184,0.46)" />
+            ${bars}
+          </svg>
+          <div class="bar-chart-legend">
+            ${items.map(item => `<span><i style="background:${item.color}"></i>${escapeHtml(item.name)}</span>`).join("")}
+          </div>
+          <div class="chart-tooltip" aria-hidden="true"></div>
+        </div>
+      `;
+    }
+
+    function groupedBarChartSvg(options) {
+      const {
+        categories,
+        series,
+        yLabelFormatter = value => `${Math.round(value / 1000)}k`,
+        valueFormatter = formatCurrency,
+        tooltipKind = "grouped",
+        chartHeight = 280,
+        leftPadding = 56,
+        rightPadding = 20,
+        topPadding = 18,
+        bottomPadding = 58,
+      } = options;
+      const tickCount = Number.isFinite(options?.tickCount) ? options.tickCount : 4;
+      const hasAnyValue = series.some(item => item.values.some(value => (value || 0) > 0));
+      if (!categories.length || !series.length || !hasAnyValue) {
+        return `<div class="empty">当前筛选条件下暂无可视化数据。</div>`;
+      }
+
+      const width = 760;
+      const height = chartHeight;
+      const left = leftPadding;
+      const right = rightPadding;
+      const top = topPadding;
+      const bottom = bottomPadding;
+      const innerWidth = width - left - right;
+      const innerHeight = height - top - bottom;
+      const maxValue = Math.max(...series.flatMap(item => item.values.map(value => value || 0)), 1);
+      const roughStep = maxValue / 4;
+      let step;
+      if (maxValue <= 8) {
+        step = 1;
+      } else if (maxValue <= 40) {
+        step = 5;
+      } else if (maxValue <= 200) {
+        step = 20;
+      } else if (maxValue <= 1000) {
+        step = 100;
+      } else {
+        const stepBase = Math.pow(10, Math.max(0, Math.floor(Math.log10(roughStep || 1))));
+        step = Math.ceil(roughStep / stepBase) * stepBase;
+      }
+      const maxAxis = Math.ceil(maxValue / step) * step;
+      const bandWidth = innerWidth / Math.max(categories.length, 1);
+      const groupWidth = Math.min(118, bandWidth * 0.72);
+      const barGap = 8;
+      const barWidth = Math.min(24, Math.max(12, (groupWidth - barGap * (series.length - 1)) / Math.max(series.length, 1)));
+
+      const y = value => top + innerHeight - ((value || 0) / (maxAxis || 1)) * innerHeight;
+      const ticks = [];
+      for (let i = 0; i <= 4; i += 1) {
+        const value = (maxAxis / 4) * i;
+        const yy = y(value);
+        ticks.push(`
+          <line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="rgba(148,163,184,0.34)" stroke-width="1" />
+          <text x="${left - 10}" y="${yy + 4}" font-size="11" text-anchor="end" fill="#64748b">${escapeHtml(yLabelFormatter(value))}</text>
+        `);
+      }
+
+      const bars = categories.map((category, categoryIndex) => {
+        const groupLeft = left + bandWidth * categoryIndex + (bandWidth - groupWidth) / 2;
+        const labelX = left + bandWidth * categoryIndex + bandWidth / 2;
+        const seriesBars = series.map((item, seriesIndex) => {
+          const value = item.values[categoryIndex] || 0;
+          const barX = groupLeft + seriesIndex * (barWidth + barGap);
+          const barHeight = innerHeight - (y(value) - top);
+          return `
+            <rect
+              x="${barX}"
+              y="${y(value)}"
+              width="${barWidth}"
+              height="${Math.max(barHeight, 0)}"
+              rx="8"
+              ry="8"
+              fill="${item.color}"
+              data-tooltip
+              data-tooltip-product="${escapeHtml(category)}"
+              data-tooltip-series="${escapeHtml(item.name)}"
+              data-tooltip-value="${escapeHtml(valueFormatter(value))}"
+              data-tooltip-kind="${escapeHtml(tooltipKind)}"
+            />
+            <title>${escapeHtml(category)} ${escapeHtml(item.name)} ${escapeHtml(valueFormatter(value))}</title>
+          `;
+        }).join("");
+        return `
+          ${seriesBars}
+          <text x="${labelX}" y="${height - 18}" font-size="11" text-anchor="middle" fill="#475569">${escapeHtml(category)}</text>
+        `;
+      }).join("");
+
+      return `
+        <div class="bar-chart-shell">
+          <svg class="bar-chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-label="grouped bar chart">
+            ${ticks.join("")}
+            <line x1="${left}" y1="${top}" x2="${left}" y2="${height - bottom}" stroke="rgba(148,163,184,0.46)" />
+            <line x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}" stroke="rgba(148,163,184,0.46)" />
+            ${bars}
+          </svg>
+          <div class="bar-chart-legend">
+            ${series.map(item => `<span><i style="background:${item.color}"></i>${escapeHtml(item.name)}</span>`).join("")}
+          </div>
+          <div class="chart-tooltip" aria-hidden="true"></div>
+        </div>
+      `;
+    }
+
+    function emptyBarChartState(message, legendItems = []) {
+      return `
+        <div class="bar-chart-shell">
+          <div class="chart-empty-state">${escapeHtml(message)}</div>
+          ${legendItems.length ? `
+            <div class="bar-chart-legend">
+              ${legendItems.map(item => `<span><i style="background:${item.color}"></i>${escapeHtml(item.name)}</span>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderSummaryCard({ title, progressLines, mtdLabel, mtdValue, reLabel, reValue, bpLabel, bpValue, cardClass = "" }) {
+      return `
+        <article class="mini-card summary-card ${escapeHtml(cardClass)}">
+          <div class="summary-card-title">${escapeHtml(title)}</div>
+          <div class="summary-card-body">
+            <div class="summary-card-values">
+              <div class="summary-card-primary">
+                <span class="summary-kicker">${escapeHtml(mtdLabel)}</span>
+                <strong>${escapeHtml(mtdValue)}</strong>
+              </div>
+              <div class="summary-card-secondary">
+                <div class="summary-card-stat">
+                  <span class="summary-kicker">${escapeHtml(reLabel)}</span>
+                  <strong>${escapeHtml(reValue)}</strong>
+                </div>
+                <div class="summary-card-stat">
+                  <span class="summary-kicker">${escapeHtml(bpLabel)}</span>
+                  <strong>${escapeHtml(bpValue)}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="summary-card-progress-col">
+              ${(progressLines || []).map(line => `
+                <div class="summary-progress-block">
+                  <span>${escapeHtml(line.label)}</span>
+                  <strong>${line.value === null ? "—" : formatPercent(line.value)}</strong>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    const state = {
+      externalModule2: {
+        product: "all",
+        channel: "all",
+      },
+      tracking: {
+        product: "all",
+        creatorAttribute: "all",
+        channel: "all",
+        sort: {
+          field: "pv",
+          direction: "desc",
+          type: "number",
+        },
+      },
+      cutfruitNow: {
+        product: "all",
+        creatorAttribute: "all",
+        platform: "all",
+        sort: {
+          field: "pv",
+          direction: "desc",
+          type: "number",
+        },
+      },
+      adminNotes: loadAdminNotes(),
+      auth: {
+        checked: false,
+        authenticated: false,
+        configured: true,
+        message: "",
+        error: "",
+        submitting: false,
+      },
+    };
+
+    const TRACKING_SORT_TYPES = {
+      spu: "text",
+      publishTime: "date",
+      creator: "text",
+      creatorAttribute: "text",
+      channel2: "text",
+      newAudience: "number",
+      deepAudience: "number",
+      pv: "number",
+      reads: "number",
+      likes: "number",
+      saves: "number",
+      comments: "number",
+      interactions: "number",
+      exposureRate: "number",
+      readRate: "number",
+      costK: "number",
+      fsCost: "number",
+      totalCost: "number",
+      integratedCost: "number",
+      tiCost: "number",
+      tiShare: "number",
+      fsCpm: "number",
+      fsCpe: "number",
+      totalCpm: "number",
+      totalCpe: "number",
+    };
+
+    const CUTFRUIT_NOW_SORT_TYPES = {
+      spu: "text",
+      platform: "text",
+      publishTime: "text",
+      creator: "text",
+      creatorId: "text",
+      creatorAttribute: "text",
+      contentType: "text",
+      costK: "number",
+      pv: "number",
+      reads: "number",
+      likes: "number",
+      saves: "number",
+      comments: "number",
+      interactions: "number",
+      exposureRate: "number",
+      readRate: "number",
+      fsCost: "number",
+      fsPv: "number",
+      fsInteractions: "number",
+      totalCost: "number",
+      newAudience: "number",
+      deepAudience: "number",
+      integratedCost: "number",
+      tiCost: "number",
+      tiShare: "number",
+      fsCpm: "number",
+      fsCpe: "number",
+      totalCpm: "number",
+      totalCpe: "number",
+    };
+
+    const SECTION_SORT_TYPES = {
+      tracking: TRACKING_SORT_TYPES,
+      cutfruitNow: CUTFRUIT_NOW_SORT_TYPES,
+    };
+
+    function toggleTrackingSort(field) {
+      toggleSectionSort("tracking", field);
+    }
+
+    function adminStatusClass() {
+      if (state.auth.error) return "admin-status error";
+      if (state.auth.authenticated) return "admin-status success";
+      return "admin-status";
+    }
+
+    function renderAdminAccess() {
+      if (!state.auth.configured) {
+        return `
+          <div class="admin-title">管理员入口</div>
+          <div class="admin-status error">管理员密码尚未配置，当前无法登录。</div>
+          <div class="section-note">阅读模式</div>
+        `;
+      }
+
+      if (state.auth.authenticated) {
+        return `
+          <div class="admin-title">管理员入口</div>
+          <div class="login-row">
+            <div class="admin-auth-badge">已登录</div>
+            <button id="admin-logout-button" class="admin-button" type="button">退出登录</button>
+          </div>
+          <div class="${adminStatusClass()}">${escapeHtml(state.auth.message || "管理员模式已开启")}</div>
+          <div class="section-note">管理员模式</div>
+        `;
+      }
+
+      return `
+        <div class="admin-title">管理员入口</div>
+        <form id="admin-login-form">
+          <div class="login-row">
+            <label class="admin-input" for="admin-password-input">
+              <input
+                id="admin-password-input"
+                class="admin-input-field"
+                type="password"
+                autocomplete="current-password"
+                placeholder="请输入管理员密码"
+                ${state.auth.submitting ? "disabled" : ""}
+              />
+            </label>
+            <button id="admin-login-button" class="admin-button" type="submit" ${state.auth.submitting ? "disabled" : ""}>
+              ${state.auth.submitting ? "登录中..." : "管理员登录"}
+            </button>
+          </div>
+        </form>
+        <div class="${adminStatusClass()}">${escapeHtml(state.auth.error || state.auth.message || (state.auth.checked ? "登录后可编辑各模块管理员备注" : "正在校验管理员状态..."))}</div>
+        <div class="section-note">阅读模式</div>
+      `;
+    }
+
+    async function syncAdminSession() {
+      state.auth.error = "";
+      const localAuth = loadAdminAuth();
+      state.auth.checked = true;
+      state.auth.configured = true;
+      state.auth.authenticated = Boolean(localAuth.authenticated);
+      state.auth.message = state.auth.authenticated ? "管理员模式已开启" : "";
+    }
+
+    async function loginAdmin(password) {
+      if (!password) {
+        state.auth.error = "请输入管理员密码";
+        renderApp();
+        return;
+      }
+      state.auth.submitting = true;
+      state.auth.error = "";
+      state.auth.message = "";
+      renderApp();
+      try {
+        if (password !== ADMIN_LOCAL_PASSWORD) {
+          state.auth.authenticated = false;
+          state.auth.configured = true;
+          state.auth.error = "管理员密码错误";
+        } else {
+          saveAdminAuth(true);
+          state.auth.authenticated = true;
+          state.auth.configured = true;
+          state.auth.message = "管理员模式已开启";
+        }
+      } catch (error) {
+        state.auth.error = "登录失败，请稍后重试";
+      } finally {
+        state.auth.checked = true;
+        state.auth.submitting = false;
+        renderApp();
+      }
+    }
+
+    async function logoutAdmin() {
+      state.auth.submitting = true;
+      renderApp();
+      try {
+        saveAdminAuth(false);
+      } catch (error) {
+      } finally {
+        state.auth.checked = true;
+        state.auth.authenticated = false;
+        state.auth.submitting = false;
+        state.auth.message = "";
+        state.auth.error = "";
+        renderApp();
+      }
+    }
+
+    function uniqueValues(rows, key) {
+      return Array.from(new Set(rows.map(row => row[key]).filter(Boolean)));
+    }
+
+    function buildCombinedSummary() {
+      if (data.combinedSummary) {
+        return data.combinedSummary;
+      }
+      const overviewRows = data.external.overview.filter(item => !String(item.stage || "").includes("进度"));
+      const mtd = overviewRows.find(item => item.stageKey === "MTD" || String(item.stage || "").startsWith("MTD")) || {};
+      const re = overviewRows.find(item => item.stageKey === "RE" || String(item.stage || "").startsWith("RE")) || {};
+      const bp = overviewRows.find(item => item.stageKey === "BP" || String(item.stage || "").startsWith("BP")) || {};
+      const cutfruitExecutionRows = data.cutfruit.execution || [];
+      const cutfruitBudget = data.cutfruit.budget || {};
+      const cutfruitDetailRows = data.cutfruitNow.entries || [];
+      const cutfruitMtdNotes = cutfruitDetailRows.length ? 1 : 0;
+      const cutfruitNoteCount = cutfruitDetailRows.length || 0;
+
+      const sumDetailRows = rows => ({
+        newAudience: rows.reduce((sum, row) => sum + (row.newAudience || 0), 0),
+        deepAudience: rows.reduce((sum, row) => sum + (row.deepAudience || 0), 0),
+      });
+
+      const cutfruitDetailTotals = sumDetailRows(cutfruitDetailRows);
+
+      return {
+        mtd: {
+          notes: (mtd.notes || 0) + cutfruitMtdNotes,
+          cost: (mtd.cost || 0) + (cutfruitBudget.mtd || 0),
+          pv: (mtd.pv || 0) + (cutfruitBudget.pvMtd || 0),
+          newAudience: cutfruitDetailTotals.newAudience,
+          deepAudience: cutfruitDetailTotals.deepAudience,
+        },
+        re: {
+          notes: (re.notes || 0) + cutfruitNoteCount,
+          cost: (re.cost || 0) + (cutfruitBudget.re || 0),
+          pv: (re.pv || 0) + (cutfruitBudget.pvRe || 0),
+        },
+        bp: {
+          notes: (bp.notes || 0) + cutfruitNoteCount,
+          cost: (bp.cost || 0) + (cutfruitBudget.bp || 0),
+          pv: (bp.pv || 0) + (cutfruitBudget.pvBp || 0),
+        },
+      };
+    }
+
+    function renderLoadingState() {
+      return `
+        <section class="panel">
+          <div class="empty">看板加载中，请稍候...</div>
+        </section>
+      `;
+    }
+
+    function renderCombinedSummary() {
+      const summary = buildCombinedSummary();
+      const mtdSummary = summary.mtd || {};
+      const reSummary = summary.re || {};
+      const bpSummary = summary.bp || {};
+      const audienceBenchmark = summary.benchmark || {};
+      const newAudienceDelta = mtdSummary.newAudience !== null && audienceBenchmark.newAudience
+        ? {
+            text: `较上月 ${mtdSummary.newAudience >= audienceBenchmark.newAudience ? "+" : "-"}${formatNumber(Math.abs(mtdSummary.newAudience - audienceBenchmark.newAudience))}`,
+            className: mtdSummary.newAudience >= audienceBenchmark.newAudience ? "" : "is-down",
+          }
+        : null;
+      const deepAudienceDelta = mtdSummary.deepAudience !== null && audienceBenchmark.deepAudience
+        ? {
+            text: `较上月 ${mtdSummary.deepAudience >= audienceBenchmark.deepAudience ? "+" : "-"}${formatNumber(Math.abs(mtdSummary.deepAudience - audienceBenchmark.deepAudience))}`,
+            className: mtdSummary.deepAudience >= audienceBenchmark.deepAudience ? "" : "is-down",
+          }
+        : null;
+      return `
+        <section class="panel" id="combined-summary">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>站外投放 + 切果NOW 汇总</h2>
+                ${renderSectionPill("pill-combined-summary", "综合汇总")}
+              </div>
+              <div class="panel-subtitle">笔记数量、费用和曝光按两边汇总块合并；切果NOW 的新增种草和深度种草只按明细统计。</div>
+            </div>
+          </div>
+          <div class="summary-grid-3 summary-block-gap">
+            ${renderSummaryCard({
+              title: "笔记数量",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtdSummary.notes, bpSummary.notes) },
+                { label: "RE / BP", value: ratio(reSummary.notes, bpSummary.notes) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatNumber(mtdSummary.notes),
+              reLabel: "RE",
+              reValue: formatNumber(reSummary.notes),
+              bpLabel: "BP",
+              bpValue: formatNumber(bpSummary.notes)
+            })}
+            ${renderSummaryCard({
+              title: "费用",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtdSummary.cost, bpSummary.cost) },
+                { label: "RE / BP", value: ratio(reSummary.cost, bpSummary.cost) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatCurrency(mtdSummary.cost),
+              reLabel: "RE",
+              reValue: formatCurrency(reSummary.cost),
+              bpLabel: "BP",
+              bpValue: formatCurrency(bpSummary.cost)
+            })}
+            ${renderSummaryCard({
+              title: "曝光",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtdSummary.pv, bpSummary.pv) },
+                { label: "RE / BP", value: ratio(reSummary.pv, bpSummary.pv) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatNumber(mtdSummary.pv),
+              reLabel: "RE",
+              reValue: formatNumber(reSummary.pv),
+              bpLabel: "BP",
+              bpValue: formatNumber(bpSummary.pv)
+            })}
+          </div>
+          <div class="summary-grid-2">
+            ${compactSummaryCard({
+              title: "新增种草人群",
+              value: formatNumber(mtdSummary.newAudience),
+              footnote: `I+TI综合成本 ${formatDecimal(mtdSummary.integratedCost)}`,
+              delta: newAudienceDelta,
+              benchmarkTitle: "7月新增种草人群",
+              benchmarkValue: formatNumber(audienceBenchmark.newAudience),
+              benchmarkFootnote: `I+TI综合成本 ${formatDecimal(audienceBenchmark.integratedCost)}`
+            })}
+            ${compactSummaryCard({
+              title: "深度种草人群",
+              value: formatNumber(mtdSummary.deepAudience),
+              footnote: `TI成本 ${formatDecimal(mtdSummary.tiCost)} · TI占比 ${formatPercent(mtdSummary.tiShare)}`,
+              delta: deepAudienceDelta,
+              benchmarkTitle: "7月深度种草人群",
+              benchmarkValue: formatNumber(audienceBenchmark.deepAudience),
+              benchmarkFootnote: `TI成本 ${formatDecimal(audienceBenchmark.tiCost)} · TI占比 ${formatPercent(audienceBenchmark.tiShare)}`
+            })}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderOverview() {
+      return `
+        <section class="hero">
+          <div class="hero-top">
+            <div class="hero-info">
+              <h1>Y26M8品牌市场投放看板</h1>
+              <div class="hero-meta-lines">
+                <div>更新时间：${escapeHtml(data.meta.asOf)} 00:00:00</div>
+                <div>数据来源：${escapeHtml(data.meta.sourceFile)}</div>
+              </div>
+            </div>
+            <div class="hero-meta">
+              ${renderAdminAccess()}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInternalOverview() {
+      const internalTotal = data.internal.totals || {};
+      const ttlGmv = data.internal.gmv.find(row => row.channel === "TTL") || {};
+      const roiMtd = (ttlGmv.mtd !== null && internalTotal.mtd) ? ttlGmv.mtd / internalTotal.mtd : null;
+      const roiTarget = ttlGmv.roiTarget ?? null;
+
+      return `
+        <section class="panel" id="internal-overview">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>即时零售站内投放-核心总览</h2>
+                <span class="section-pill">MTD-0810</span>
+              </div>
+              <div class="panel-subtitle">核心总览先只保留费用、达成情况和 ROI 三块，信息更轻，和 7 月版保持一致。</div>
+            </div>
+            <div class="status-row">
+              <span class="tag">达成筛选：全部</span>
+              <span class="tag warn">RE 口径同步底表</span>
+            </div>
+          </div>
+          <div class="summary-grid-3">
+            ${renderSummaryCard({
+              title: "闪购费用情况",
+              progressLines: [
+                { label: "MTD / BP", value: internalTotal.mtdRate },
+                { label: "RE / BP", value: internalTotal.reRate },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatCurrency(internalTotal.mtd),
+              reLabel: "RE",
+              reValue: formatCurrency(internalTotal.re),
+              bpLabel: "BP",
+              bpValue: formatCurrency(internalTotal.bp)
+            })}
+            ${renderSummaryCard({
+              title: "达成情况",
+              progressLines: [
+                { label: "MTD / 目标", value: ttlGmv.mtdRate },
+                { label: "RE / 目标", value: ttlGmv.reRate },
+              ],
+              mtdLabel: "MTD-GMV增量",
+              mtdValue: formatCurrency(ttlGmv.mtd),
+              reLabel: "RE-GMV增量",
+              reValue: formatCurrency(ttlGmv.re),
+              bpLabel: "GMV增量目标",
+              bpValue: formatCurrency(ttlGmv.bp)
+            })}
+            ${renderSummaryCard({
+              title: "ROI",
+              progressLines: [
+                { label: "MTD / 目标", value: ratio(roiMtd, roiTarget) },
+                { label: "RE / 目标", value: ratio(ttlGmv.roiRe, roiTarget) },
+              ],
+              mtdLabel: "ROI-MTD",
+              mtdValue: formatNumber(roiMtd),
+              reLabel: "ROI-RE",
+              reValue: formatNumber(ttlGmv.roiRe),
+              bpLabel: "ROI目标",
+              bpValue: formatNumber(roiTarget)
+            })}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInternalModule1() {
+      return `
+        <section class="panel" id="internal-module1">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>模块1:站内投放-达成情况</h2>
+                <span class="section-pill">GMV增量</span>
+              </div>
+            </div>
+          </div>
+          <div class="single-stack">
+            <div class="chart-block">
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th>渠道</th>
+                    <th>BP目标-GMV增量</th>
+                    <th>MTD-GMV增量</th>
+                    <th>MTD达成</th>
+                    <th>RE-GMV增量</th>
+                    <th>RE达成</th>
+                    <th>ROI目标</th>
+                    <th>ROI-RE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.internal.gmv.map(row => `
+                    <tr>
+                      <td>${escapeHtml(row.channel)}</td>
+                      <td class="number">${formatCurrency(row.bp)}</td>
+                      <td class="number">${formatCurrency(row.mtd)}</td>
+                      <td class="number">${formatPercent(row.mtdRate)}</td>
+                      <td class="number">${formatCurrency(row.re)}</td>
+                      <td class="number">${formatPercent(row.reRate)}</td>
+                      <td class="number">${formatNumber(row.roiTarget)}</td>
+                      <td class="number">${formatNumber(row.roiRe)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          ${renderAdminEditor("internal-module1", "补充达成偏差原因、渠道动作和后续追投计划")}
+        </section>
+      `;
+    }
+
+    function renderInternalModule2() {
+      return `
+        <section class="panel" id="internal-module2">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>模块2:站内投放-闪购费用情况</h2>
+                <span class="section-pill">费用+排期</span>
+              </div>
+            </div>
+          </div>
+          <div class="single-stack">
+            <div class="chart-block">
+              <table>
+                <thead>
+                  <tr>
+                    <th>产品</th>
+                    <th>MTD</th>
+                    <th>RE</th>
+                    <th>BP</th>
+                    <th>MTD进度</th>
+                    <th>RE进度</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.internal.budget.map(row => `
+                    <tr>
+                      <td>${escapeHtml(row.name)}</td>
+                      <td class="number">${formatCurrency(row.mtd)}</td>
+                      <td class="number">${formatCurrency(row.re)}</td>
+                      <td class="number">${formatCurrency(row.bp)}</td>
+                      <td>
+                        <div class="progress"><span style="width:${clampRate(row.mtdRate) * 100}%"></span></div>
+                        <div class="number" style="margin-top:6px;">${formatPercent(row.mtdRate)}</div>
+                      </td>
+                      <td>
+                        <div class="progress"><span style="width:${clampRate(row.reRate) * 100}%"></span></div>
+                        <div class="number" style="margin-top:6px;">${formatPercent(row.reRate)}</div>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          ${renderAdminEditor("internal-module2", "补充费用节奏、异常项和后续排期说明")}
+        </section>
+      `;
+    }
+
+    function renderExternalOverview() {
+      const overviewRows = data.external.overview.filter(item => !String(item.stage || "").includes("进度"));
+      const mtd = overviewRows.find(item => item.stageKey === "MTD" || String(item.stage || "").startsWith("MTD")) || {};
+      const re = overviewRows.find(item => item.stageKey === "RE" || String(item.stage || "").startsWith("RE")) || {};
+      const bp = overviewRows.find(item => item.stageKey === "BP" || String(item.stage || "").startsWith("BP")) || {};
+      const stagePill = mtd.stage || "MTD";
+      const mtdCpm = mtd.cpm ? Number(String(mtd.cpm).replace(/[^\d.-]/g, "")) : null;
+      const bpCpm = bp.cpm ? Number(String(bp.cpm).replace(/[^\d.-]/g, "")) : null;
+
+      return `
+        <section class="panel" id="external-overview">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>站外投放-核心总览</h2>
+                ${renderSectionPill("pill-external-overview", stagePill)}
+              </div>
+              <div class="panel-subtitle">摘要卡片只保留笔记数量、费用、曝光和 TTL-CPM，主数字统一看 MTD。</div>
+            </div>
+          </div>
+          <div class="summary-grid-4">
+            ${renderSummaryCard({
+              title: "笔记数量",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtd.notes, bp.notes) },
+                { label: "RE / BP", value: ratio(re.notes, bp.notes) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatNumber(mtd.notes),
+              reLabel: "RE",
+              reValue: formatNumber(re.notes),
+              bpLabel: "BP",
+              bpValue: formatNumber(bp.notes)
+            })}
+            ${renderSummaryCard({
+              title: "费用",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtd.cost, bp.cost) },
+                { label: "RE / BP", value: ratio(re.cost, bp.cost) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatCurrency(mtd.cost),
+              reLabel: "RE",
+              reValue: formatCurrency(re.cost),
+              bpLabel: "BP",
+              bpValue: formatCurrency(bp.cost)
+            })}
+            ${renderSummaryCard({
+              title: "曝光",
+              cardClass: "exposure-card",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtd.pv, bp.pv) },
+                { label: "RE / BP", value: ratio(re.pv, bp.pv) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatNumber(mtd.pv),
+              reLabel: "RE",
+              reValue: formatNumber(re.pv),
+              bpLabel: "BP",
+              bpValue: formatNumber(bp.pv)
+            })}
+            ${renderSummaryCard({
+              title: "TTL-CPM",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(mtdCpm, bpCpm) },
+                { label: "RE / BP", value: ratio(re.cpm ? Number(String(re.cpm).replace(/[^\d.-]/g, "")) : null, bpCpm) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: escapeHtml(mtd.cpm || "—"),
+              reLabel: "RE",
+              reValue: escapeHtml(re.cpm || "—"),
+              bpLabel: "BP",
+              bpValue: escapeHtml(bp.cpm || "—")
+            })}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderExternalModule1() {
+      const ttlProgress = data.external.productProgress.find(row => row.product === "TTL") || {};
+      const executionMap = new Map(data.external.execution.filter(row => row.metric).map(row => [row.metric, row]));
+      const executionRows = ["达人初筛", "通过筛选", "完成建联", "确认合作", "达人发布", "投放"].map(metric => executionMap.get(metric) || { metric, ttl: "" });
+      const schedulePalette = ["#2d6f53", "#e18b39", "#5b8def", "#d05f7c", "#8b6fdf", "#46a89a"];
+      const scheduleSeries = (data.external.scheduleSeries || []).map((item, index) => ({
+        name: item.product,
+        values: item.values || [],
+        color: schedulePalette[index % schedulePalette.length],
+      }));
+      const scheduleMax = Math.max(4, ...scheduleSeries.flatMap(item => item.values || [0]), 0);
+      const scheduleChart = scheduleSeries.length
+        ? stackedBarChartSvg({
+            categories: data.external.releaseDates || [],
+            series: scheduleSeries,
+            yLabelFormatter: value => `${Math.round(value)}`,
+            valueFormatter: value => `${Math.round(value)}`,
+            axisMax: scheduleMax,
+            tickCount: 4,
+            chartHeight: 360,
+            chartBottom: 64,
+          })
+        : emptyBarChartState("当前暂无笔记排期");
+      return `
+        <section class="panel" id="external-module1">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>模块1：站外投放-执行进度</h2>
+                ${renderSectionPill("pill-external-module1", "上线进度")}
+              </div>
+              <div class="panel-subtitle">把执行进度独立拆出来，单独看产品 / 渠道上线和发布排期。</div>
+            </div>
+          </div>
+          <div class="summary-grid-3 summary-block-gap">
+            ${compactSummaryCard({
+              title: "MTD上线数量",
+              value: formatNumber(ttlProgress.mtdNotes),
+              footnote: `MTD/规划 ${formatPercent(ratio(ttlProgress.mtdNotes, ttlProgress.bpNotes))}`,
+              showBenchmark: false
+            })}
+            ${compactSummaryCard({
+              title: "预计上线数量",
+              value: formatNumber(ttlProgress.reNotes),
+              footnote: `RE/规划 ${formatPercent(ratio(ttlProgress.reNotes, ttlProgress.bpNotes))}`,
+              showBenchmark: false
+            })}
+            ${compactSummaryCard({
+              title: "规划笔记数量",
+              value: formatNumber(ttlProgress.bpNotes),
+              footnote: "",
+              showBenchmark: false
+            })}
+          </div>
+          <div class="single-stack">
+            <div class="chart-block">
+              <h3>分产品 / 渠道上线进度</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>产品</th>
+                    <th>渠道</th>
+                    <th>MTD</th>
+                    <th>RE</th>
+                    <th>BP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.external.productProgress.map(row => `
+                    <tr>
+                      <td>${escapeHtml(row.product)}</td>
+                      <td>${escapeHtml(row.channel)}</td>
+                      <td class="number">${formatNumber(row.mtdNotes)}</td>
+                      <td class="number">${formatNumber(row.reNotes)}</td>
+                      <td class="number">${formatNumber(row.bpNotes)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="execution-layout">
+            <div class="chart-block">
+              <h3>过程指标</h3>
+              <div class="metrics-grid">
+                ${executionRows.map(row => `
+                  <div class="metric-pill">
+                    <div class="label">${escapeHtml(row.metric)}</div>
+                    <strong>${escapeHtml(row.ttl || "—")}</strong>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="chart-block schedule-chart-block">
+              <h3>笔记排期</h3>
+              ${scheduleChart}
+            </div>
+          </div>
+          ${renderAdminEditor("external-module1", "补充达人推进情况、排期变更和执行风险备注")}
+        </section>
+      `;
+    }
+
+    function renderExternalModule2() {
+      const targetProducts = [
+        {
+          name: "搅拌型希腊-限糖原味500g",
+          color: "#225b74",
+          aliases: ["搅拌型希腊-限糖原味500g"],
+        },
+        {
+          name: "冷萃希腊-0糖全脂+限糖原味",
+          color: "#f26b47",
+          aliases: [
+            "限糖原味-冷萃希腊90g",
+            "0蔗糖-冷萃希腊90g",
+            "0蔗糖-冷萃希腊70g",
+          ],
+        },
+        {
+          name: "山楂干噎",
+          color: "#f6a15c",
+          aliases: ["山楂干噎"],
+        },
+      ];
+      const productOptions = targetProducts.map(product => product.name);
+      const channelOptions = uniqueValues(data.external.channelCost, "channel");
+      const selectedProductGroup = targetProducts.find(product => product.name === state.externalModule2.product);
+      const matchesExternalModule2Product = (row) => {
+        if (state.externalModule2.product === "all") return true;
+        if (selectedProductGroup) return selectedProductGroup.aliases.includes(row.product);
+        return row.product === state.externalModule2.product;
+      };
+      const filteredChannelRows = data.external.channelCost.filter(row => {
+        if (!matchesExternalModule2Product(row)) return false;
+        if (state.externalModule2.channel !== "all" && row.channel !== state.externalModule2.channel) return false;
+        return true;
+      });
+      const filteredKolRows = data.external.kolTiers.filter(row => {
+        if (!matchesExternalModule2Product(row)) return false;
+        if (state.externalModule2.channel !== "all" && row.channel !== state.externalModule2.channel) return false;
+        return true;
+      });
+      const summaryBaseRows = filteredChannelRows.length ? filteredChannelRows : data.external.channelCost;
+      const sumField = (rows, field) => rows.reduce((acc, row) => acc + (row[field] || 0), 0);
+      const summaryMtd = sumField(summaryBaseRows, "mtdCost");
+      const summaryRe = sumField(summaryBaseRows, "reCost");
+      const summaryBp = sumField(summaryBaseRows, "bpCost");
+      const summaryFsMtd = sumField(summaryBaseRows, "fsMtd");
+      const summaryFsRe = sumField(summaryBaseRows, "fsRe");
+      const summaryFsBp = sumField(summaryBaseRows, "fsBp");
+      const summaryKMtd = summaryMtd - summaryFsMtd;
+      const summaryKRe = summaryRe - summaryFsRe;
+      const summaryKBp = summaryBp - summaryFsBp;
+      const productTotals = filteredChannelRows.reduce((acc, row) => {
+        if (!acc[row.product]) {
+          acc[row.product] = { mtdCost: 0, reCost: 0, bpCost: 0 };
+        }
+        acc[row.product].mtdCost += row.mtdCost || 0;
+        acc[row.product].reCost += row.reCost || 0;
+        acc[row.product].bpCost += row.bpCost || 0;
+        return acc;
+      }, {});
+      const productChart = groupedBarChartSvg({
+        categories: targetProducts.map(product => product.name),
+        series: [
+          {
+            name: "MTD",
+            color: "#225b74",
+            values: targetProducts.map(product => product.aliases.reduce((sum, alias) => sum + (productTotals[alias]?.mtdCost || 0), 0)),
+          },
+          {
+            name: "RE",
+            color: "#6ea88d",
+            values: targetProducts.map(product => product.aliases.reduce((sum, alias) => sum + (productTotals[alias]?.reCost || 0), 0)),
+          },
+          {
+            name: "BP",
+            color: "#d8a94a",
+            values: targetProducts.map(product => product.aliases.reduce((sum, alias) => sum + (productTotals[alias]?.bpCost || 0), 0)),
+          },
+        ],
+        yLabelFormatter: value => `${Math.round(value / 1000)}k`,
+      });
+      const hasCurrentKCost = filteredKolRows.some(row => (
+        (row.totalKMtd || 0) > 0 ||
+        (row.juniorKMtd || 0) > 0 ||
+        (row.amateurKMtd || 0) > 0
+      ));
+      const totalJuniorK = filteredKolRows.reduce((acc, row) => acc + (row.juniorKMtd || 0), 0);
+      const totalAmateurK = filteredKolRows.reduce((acc, row) => acc + (row.amateurKMtd || 0), 0);
+      const kolChart = hasCurrentKCost
+        ? categoryBarChartSvg({
+            items: [
+              { name: "初级达人", value: totalJuniorK, color: "#225b74" },
+              { name: "素人", value: totalAmateurK, color: "#f6a15c" },
+            ],
+            yLabelFormatter: value => `${Math.round(value / 1000)}k`,
+          })
+        : emptyBarChartState("当前暂无 K 费用", [
+            { name: "初级达人", color: "#225b74" },
+            { name: "素人", color: "#f6a15c" },
+          ]);
+      return `
+        <section class="panel" id="external-module2">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>模块2：站外投放-费用情况</h2>
+                ${renderSectionPill("pill-external-module2", "费用结构")}
+              </div>
+              <div class="panel-subtitle">费用部分独立成一块，集中看分产品、分渠道和达人等级的结构。</div>
+            </div>
+            <div class="filter-row">
+              <select id="filter-product" class="real-select">
+                <option value="all">全部产品</option>
+                ${productOptions.map(product => `<option value="${escapeHtml(product)}" ${state.externalModule2.product === product ? "selected" : ""}>${escapeHtml(product)}</option>`).join("")}
+              </select>
+              <select id="filter-channel" class="real-select">
+                <option value="all">全部渠道</option>
+                ${channelOptions.map(channel => `<option value="${escapeHtml(channel)}" ${state.externalModule2.channel === channel ? "selected" : ""}>${escapeHtml(channel)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="summary-grid-3">
+            ${renderSummaryCard({
+              title: "总费用",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(summaryMtd, summaryBp) },
+                { label: "RE / BP", value: ratio(summaryRe, summaryBp) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatCurrency(summaryMtd),
+              reLabel: "RE",
+              reValue: formatCurrency(summaryRe),
+              bpLabel: "BP",
+              bpValue: formatCurrency(summaryBp)
+            })}
+            ${renderSummaryCard({
+              title: "K费用",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(summaryKMtd, summaryKBp) },
+                { label: "RE / BP", value: ratio(summaryKRe, summaryKBp) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatCurrency(summaryKMtd),
+              reLabel: "RE",
+              reValue: formatCurrency(summaryKRe),
+              bpLabel: "BP",
+              bpValue: formatCurrency(summaryKBp)
+            })}
+            ${renderSummaryCard({
+              title: "FS费用",
+              progressLines: [
+                { label: "MTD / BP", value: ratio(summaryFsMtd, summaryFsBp) },
+                { label: "RE / BP", value: ratio(summaryFsRe, summaryFsBp) },
+              ],
+              mtdLabel: "MTD",
+              mtdValue: formatCurrency(summaryFsMtd),
+              reLabel: "RE",
+              reValue: formatCurrency(summaryFsRe),
+              bpLabel: "BP",
+              bpValue: formatCurrency(summaryFsBp)
+            })}
+          </div>
+          <div class="double-grid chart-pair">
+            <div class="chart-block">
+              <h3>分产品费用情况</h3>
+              ${productChart}
+            </div>
+            <div class="chart-block">
+              <h3>分达人等级K费用情况</h3>
+              ${kolChart}
+            </div>
+          </div>
+          <div class="single-stack chart-followup">
+            <div class="chart-block">
+              <h3>分渠道费用结构</h3>
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th>产品</th>
+                    <th>渠道</th>
+                    <th>总费用-MTD</th>
+                    <th>K-MTD</th>
+                    <th>FS-MTD</th>
+                    <th>总费用-RE</th>
+                    <th>K-RE</th>
+                    <th>FS-RE</th>
+                    <th>总费用-BP</th>
+                    <th>K-BP</th>
+                    <th>FS-BP</th>
+                    <th>总费用进度-MTD/BP</th>
+                    <th>总费用进度-RE/BP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredChannelRows.map(row => `
+                    <tr>
+                      <td>${escapeHtml(row.product)}</td>
+                      <td>${escapeHtml(row.channel)}</td>
+                      <td class="number">${formatCurrency(row.mtdCost)}</td>
+                      <td class="number">${formatCurrency(row.kMtd)}</td>
+                      <td class="number">${formatCurrency(row.fsMtd)}</td>
+                      <td class="number">${formatCurrency(row.reCost)}</td>
+                      <td class="number">${formatCurrency(row.kRe)}</td>
+                      <td class="number">${formatCurrency(row.fsRe)}</td>
+                      <td class="number">${formatCurrency(row.bpCost)}</td>
+                      <td class="number">${formatCurrency(row.kBp)}</td>
+                      <td class="number">${formatCurrency(row.fsBp)}</td>
+                      <td class="number">${formatPercent(ratio(row.mtdCost, row.bpCost))}</td>
+                      <td class="number">${formatPercent(ratio(row.reCost, row.bpCost))}</td>
+                    </tr>
+                  `).join("") || `<tr><td colspan="13" class="empty">当前筛选条件下暂无分渠道数据。</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          ${renderAdminEditor("external-module2", "补充费用拆解、资源倾斜和预算调整说明")}
+        </section>
+      `;
+    }
+
+    function renderTracking() {
+      const overviewRows = data.external.overview.filter(item => !String(item.stage || "").includes("进度"));
+      const overviewMtd = overviewRows.find(item => item.stageKey === "MTD" || String(item.stage || "").startsWith("MTD")) || {};
+      const overviewMtdCpm = overviewMtd.cpm ? Number(String(overviewMtd.cpm).replace(/[^\d.-]/g, "")) : null;
+      const trackingProductGroups = [
+        { label: "限糖原味大师希腊500g", aliases: ["限糖原味大师希腊500g"] },
+        { label: "限糖原味冷萃希腊90g+朗姆红提", aliases: ["限糖原味冷萃希腊90g+朗姆红提", "限糖原味冷萃希腊90g", "朗姆红提希腊酸奶"] },
+        { label: "0蔗糖冷萃希腊90g", aliases: ["0蔗糖冷萃希腊90g"] },
+        { label: "0蔗糖冷萃希腊70g", aliases: ["0蔗糖冷萃希腊70g"] },
+        { label: "全线0蔗糖冷萃希腊90g", aliases: ["全线0蔗糖冷萃希腊90g"] },
+        { label: "全线原味冷萃希腊90g", aliases: ["全线原味冷萃希腊90g"] },
+        { label: "山楂干噎", aliases: ["山楂干噎"] },
+      ];
+      const productOptions = trackingProductGroups.map(item => item.label);
+      const productAliasMap = new Map(trackingProductGroups.map(item => [item.label, item.aliases]));
+      const creatorAttributeOptions = uniqueValues(data.tracking.entries, "creatorAttribute");
+      const channelOptions = uniqueValues(
+        data.tracking.entries.map(entry => ({ trackingChannel: entry.channel2 || entry.channel1 || "—" })),
+        "trackingChannel"
+      );
+      const selectedTrackingAliases = state.tracking.product === "all"
+        ? null
+        : (productAliasMap.get(state.tracking.product) || [state.tracking.product]);
+      const filteredBaseRows = data.tracking.entries
+        .filter(entry => {
+          if (selectedTrackingAliases && !selectedTrackingAliases.includes(entry.spu)) return false;
+          if (state.tracking.creatorAttribute !== "all" && entry.creatorAttribute !== state.tracking.creatorAttribute) return false;
+          if (state.tracking.channel !== "all" && (entry.channel2 || entry.channel1 || "—") !== state.tracking.channel) return false;
+          return true;
+        });
+      const isTrackingAggregateRow = (entry) => entry.publishTime === "/" && entry.creator === "/";
+      const allDetailSourceRows = data.tracking.entries.filter(entry => !isTrackingAggregateRow(entry));
+      const aggregateSourceRows = filteredBaseRows.filter(isTrackingAggregateRow);
+      const detailSourceRows = filteredBaseRows.filter(entry => !isTrackingAggregateRow(entry));
+      const totalInteractions = detailSourceRows.reduce((acc, entry) => acc + (entry.interactions || 0), 0);
+      const detailRows = detailSourceRows.map(entry => {
+        const totalCost = entry.totalCost || entry.fsCost || entry.costK || 0;
+        const exposureRate = ratio(entry.interactions, entry.pv);
+        const readRate = ratio(entry.interactions, entry.reads);
+        const fsCpm = ratio(entry.fsCost, entry.fsPv) !== null ? (entry.fsCost / entry.fsPv) * 1000 : null;
+        const fsCpe = ratio(entry.fsCost, entry.fsInteractions) !== null ? entry.fsCost / entry.fsInteractions : null;
+        return {
+          ...entry,
+          totalCost,
+          exposureRate,
+          readRate,
+          fsCpm,
+          fsCpe,
+        };
+      }).sort((a, b) => compareSectionRows("tracking", a, b));
+      const globalTotalInteractions = allDetailSourceRows.reduce((acc, entry) => acc + (entry.interactions || 0), 0);
+      const globalTotalDetailCost = allDetailSourceRows.reduce((acc, entry) => acc + (entry.totalCost || entry.fsCost || entry.costK || 0), 0);
+      const globalTotalNewAudience = allDetailSourceRows.reduce((acc, entry) => acc + (entry.newAudience || 0), 0);
+      const globalTotalDeepAudience = allDetailSourceRows.reduce((acc, entry) => acc + (entry.deepAudience || 0), 0);
+      const aggregateRows = [...aggregateSourceRows]
+        .sort((a, b) => (a.sourceIndex ?? 0) - (b.sourceIndex ?? 0))
+        .map(entry => {
+        const totalCost = entry.totalCost || entry.fsCost || entry.costK || 0;
+        const exposureRate = ratio(entry.interactions, entry.pv);
+        const readRate = ratio(entry.interactions, entry.reads);
+        const fsCpm = ratio(entry.fsCost, entry.fsPv) !== null ? (entry.fsCost / entry.fsPv) * 1000 : null;
+        const fsCpe = ratio(entry.fsCost, entry.fsInteractions) !== null ? entry.fsCost / entry.fsInteractions : null;
+        return {
+          ...entry,
+          publishTime: "—",
+          creator: "TTL",
+          link: "",
+          creatorAttribute: "—",
+          totalCost,
+          exposureRate,
+          readRate,
+          fsCpm,
+          fsCpe,
+          isTtl: true,
+          isSubTtl: true,
+        };
+      });
+      const ttlRow = allDetailSourceRows.length ? {
+        spu: "TTL",
+        publishTime: "—",
+        creator: "TTL",
+        link: "",
+        creatorAttribute: "全量",
+        channel1: "全渠道",
+        channel2: "全渠道",
+        newAudience: globalTotalNewAudience,
+        deepAudience: globalTotalDeepAudience,
+        costK: allDetailSourceRows.reduce((acc, entry) => acc + (entry.costK || 0), 0),
+        pv: allDetailSourceRows.reduce((acc, entry) => acc + (entry.pv || 0), 0),
+        reads: allDetailSourceRows.reduce((acc, entry) => acc + (entry.reads || 0), 0),
+        likes: allDetailSourceRows.reduce((acc, entry) => acc + (entry.likes || 0), 0),
+        saves: allDetailSourceRows.reduce((acc, entry) => acc + (entry.saves || 0), 0),
+        comments: allDetailSourceRows.reduce((acc, entry) => acc + (entry.comments || 0), 0),
+        interactions: globalTotalInteractions,
+        fsCost: allDetailSourceRows.reduce((acc, entry) => acc + (entry.fsCost || 0), 0),
+        fsPv: allDetailSourceRows.reduce((acc, entry) => acc + (entry.fsPv || 0), 0),
+        fsInteractions: allDetailSourceRows.reduce((acc, entry) => acc + (entry.fsInteractions || 0), 0),
+        totalCost: globalTotalDetailCost,
+        totalCpm: null,
+        totalCpe: null,
+        integratedCost: null,
+        tiCost: null,
+        tiShare: null,
+        exposureRate: null,
+        readRate: null,
+        fsCpm: null,
+        fsCpe: null,
+        isTtl: true,
+      } : null;
+      if (ttlRow) {
+        ttlRow.integratedCost = ttlRow.newAudience ? ttlRow.fsCost / ttlRow.newAudience : null;
+        ttlRow.tiCost = ttlRow.deepAudience ? ttlRow.fsCost / ttlRow.deepAudience : null;
+        ttlRow.tiShare = ratio(ttlRow.deepAudience, ttlRow.newAudience);
+        ttlRow.totalCpm = overviewMtdCpm;
+        ttlRow.exposureRate = ratio(ttlRow.interactions, ttlRow.pv);
+        ttlRow.readRate = ratio(ttlRow.interactions, ttlRow.reads);
+        ttlRow.totalCpe = ttlRow.interactions ? ttlRow.totalCost / ttlRow.interactions : null;
+      }
+      const tableRows = ttlRow ? [ttlRow, ...aggregateRows, ...detailRows] : [...aggregateRows, ...detailRows];
+      return `
+        <section class="panel" id="tracking">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>模块3：站外投放-达人明细</h2>
+                ${renderSectionPill("pill-tracking", "执行沉淀")}
+              </div>
+              <div class="panel-subtitle">表头按 7 月版补齐为明细视图，缺失字段保留列头并按当前底表口径展示已有内容。</div>
+            </div>
+            <div class="filter-row">
+              <select id="tracking-filter-product" class="real-select">
+                <option value="all">全部投放产品</option>
+                ${productOptions.map(product => `<option value="${escapeHtml(product)}" ${state.tracking.product === product ? "selected" : ""}>${escapeHtml(product)}</option>`).join("")}
+              </select>
+              <select id="tracking-filter-channel" class="real-select">
+                <option value="all">全部渠道</option>
+                ${channelOptions.map(channel => `<option value="${escapeHtml(channel)}" ${state.tracking.channel === channel ? "selected" : ""}>${escapeHtml(channel)}</option>`).join("")}
+              </select>
+              <select id="tracking-filter-creator-attribute" class="real-select">
+                <option value="all">全部达人属性</option>
+                ${creatorAttributeOptions.map(attribute => `<option value="${escapeHtml(attribute)}" ${state.tracking.creatorAttribute === attribute ? "selected" : ""}>${escapeHtml(attribute)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="single-stack">
+            <div class="chart-block">
+              <div class="table-scroll">
+                <table class="compact-table wide-table">
+                  <thead>
+                    <tr>
+                      <th>${renderSortButton("spu", "投放产品")}</th>
+                      <th>${renderSortButton("publishTime", "发布时间")}</th>
+                      <th>${renderSortButton("creator", "博主")}</th>
+                      <th>内容链接</th>
+                      <th>${renderSortButton("creatorAttribute", "达人属性")}</th>
+                      <th>${renderSortButton("channel2", "渠道")}</th>
+                      <th>${renderSortButton("pv", "曝光量", "tracking")}</th>
+                      <th>${renderSortButton("reads", "阅读量")}</th>
+                      <th>${renderSortButton("likes", "赞")}</th>
+                      <th>${renderSortButton("saves", "收藏")}</th>
+                      <th>${renderSortButton("comments", "评论")}</th>
+                      <th>${renderSortButton("interactions", "互动量合计")}</th>
+                      <th>${renderSortButton("exposureRate", "曝光互动率")}</th>
+                      <th>${renderSortButton("readRate", "阅读互动率")}</th>
+                      <th>${renderSortButton("costK", "费用-K")}</th>
+                      <th>${renderSortButton("fsCost", "费用-FS")}</th>
+                      <th>${renderSortButton("totalCost", "总费用")}</th>
+                      <th>${renderSortButton("fsCpm", "FS-CPM")}</th>
+                      <th>${renderSortButton("fsCpe", "FS-CPE")}</th>
+                      <th>${renderSortButton("totalCpm", "整体CPM")}</th>
+                      <th>${renderSortButton("totalCpe", "整体CPE")}</th>
+                      <th>${renderSortButton("newAudience", "新增种草人群")}</th>
+                      <th>${renderSortButton("deepAudience", "深度种草人群")}</th>
+                      <th>${renderSortButton("integratedCost", "I+TI综合成本")}</th>
+                      <th>${renderSortButton("tiCost", "TI成本")}</th>
+                      <th>${renderSortButton("tiShare", "TI占比")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${tableRows.length ? tableRows.map(entry => {
+                      return `
+                        <tr class="${entry.isTtl ? (entry.isSubTtl ? "ttl-subrow" : "ttl-row") : ""}">
+                          <td>${escapeHtml(entry.spu || "—")}</td>
+                          <td>${escapeHtml(formatDateLabel(entry.publishTime))}</td>
+                          <td>${escapeHtml(entry.creator)}</td>
+                          <td>${entry.link ? `<a class="entry-link" href="${escapeHtml(entry.link)}" target="_blank" rel="noreferrer">查看</a>` : "—"}</td>
+                          <td>${escapeHtml(entry.creatorAttribute || "—")}</td>
+                          <td>${escapeHtml(entry.channel2 || entry.channel1 || "—")}</td>
+                          <td class="number">${formatNumber(entry.pv)}</td>
+                          <td class="number">${formatNumber(entry.reads)}</td>
+                          <td class="number">${formatNumber(entry.likes)}</td>
+                          <td class="number">${formatNumber(entry.saves)}</td>
+                          <td class="number">${formatNumber(entry.comments)}</td>
+                          <td class="number">${formatNumber(entry.interactions)}</td>
+                          <td class="number">${formatPercent(entry.exposureRate)}</td>
+                          <td class="number">${formatPercent(entry.readRate)}</td>
+                          <td class="number">${formatCurrency(entry.costK)}</td>
+                          <td class="number">${formatCurrency(entry.fsCost)}</td>
+                          <td class="number">${formatCurrency(entry.totalCost)}</td>
+                          <td class="number">${entry.fsCpm === null ? "—" : formatCurrencyPlain(entry.fsCpm)}</td>
+                          <td class="number">${entry.fsCpe === null ? "—" : formatCurrencyPlain(entry.fsCpe)}</td>
+                          <td class="number">${formatCurrencyPlain(entry.totalCpm)}</td>
+                          <td class="number">${formatCurrencyPlain(entry.totalCpe)}</td>
+                          <td class="number">${formatNumber(entry.newAudience)}</td>
+                          <td class="number">${formatNumber(entry.deepAudience)}</td>
+                          <td class="number">${formatCurrencyPlainOneDecimal(entry.integratedCost)}</td>
+                          <td class="number">${formatCurrencyPlainOneDecimal(entry.tiCost)}</td>
+                          <td class="number">${formatPercent(entry.tiShare)}</td>
+                        </tr>
+                      `;
+                    }).join("") : `<tr><td colspan="26" class="empty">当前筛选条件下暂无达人明细。</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          ${renderAdminEditor("tracking", "补充达人表现复盘、内容问题和后续跟进动作")}
+        </section>
+      `;
+    }
+
+    function renderCutfruitNowTracking() {
+      const productOptions = uniqueValues(data.cutfruitNow.entries, "spu");
+      const creatorAttributeOptions = uniqueValues(data.cutfruitNow.entries, "creatorAttribute");
+      const platformOptions = uniqueValues(data.cutfruitNow.entries, "platform");
+      const filteredBaseRows = data.cutfruitNow.entries
+        .filter(entry => {
+          if (state.cutfruitNow.product !== "all" && entry.spu !== state.cutfruitNow.product) return false;
+          if (state.cutfruitNow.platform !== "all" && entry.platform !== state.cutfruitNow.platform) return false;
+          if (state.cutfruitNow.creatorAttribute !== "all" && entry.creatorAttribute !== state.cutfruitNow.creatorAttribute) return false;
+          return true;
+        });
+      const detailRows = filteredBaseRows.map(entry => {
+        const totalCost = entry.totalCost || entry.fsCost || entry.costK || 0;
+        const exposureRate = ratio(entry.interactions, entry.pv);
+        const readRate = ratio(entry.interactions, entry.reads);
+        const fsCpm = ratio(entry.fsCost, entry.fsPv) !== null ? (entry.fsCost / entry.fsPv) * 1000 : null;
+        const fsCpe = ratio(entry.fsCost, entry.fsInteractions) !== null ? entry.fsCost / entry.fsInteractions : null;
+        return {
+          ...entry,
+          totalCost,
+          exposureRate,
+          readRate,
+          fsCpm,
+          fsCpe,
+        };
+      }).sort((a, b) => compareSectionRows("cutfruitNow", a, b));
+      const totalInteractions = detailRows.reduce((acc, entry) => acc + (entry.interactions || 0), 0);
+      const totalDetailCost = detailRows.reduce((acc, entry) => acc + (entry.totalCost || 0), 0);
+      const totalNewAudience = detailRows.reduce((acc, entry) => acc + (entry.newAudience || 0), 0);
+      const totalDeepAudience = detailRows.reduce((acc, entry) => acc + (entry.deepAudience || 0), 0);
+      const ttlRow = detailRows.length ? {
+        spu: "TTL",
+        platform: "全平台",
+        publishTime: "—",
+        creator: "TTL",
+        link: "",
+        creatorAttribute: "全量",
+        newAudience: totalNewAudience,
+        deepAudience: totalDeepAudience,
+        costK: detailRows.reduce((acc, entry) => acc + (entry.costK || 0), 0),
+        pv: detailRows.reduce((acc, entry) => acc + (entry.pv || 0), 0),
+        reads: detailRows.reduce((acc, entry) => acc + (entry.reads || 0), 0),
+        likes: detailRows.reduce((acc, entry) => acc + (entry.likes || 0), 0),
+        saves: detailRows.reduce((acc, entry) => acc + (entry.saves || 0), 0),
+        comments: detailRows.reduce((acc, entry) => acc + (entry.comments || 0), 0),
+        interactions: totalInteractions,
+        fsCost: detailRows.reduce((acc, entry) => acc + (entry.fsCost || 0), 0),
+        fsPv: detailRows.reduce((acc, entry) => acc + (entry.fsPv || 0), 0),
+        fsInteractions: detailRows.reduce((acc, entry) => acc + (entry.fsInteractions || 0), 0),
+        totalCost: totalDetailCost,
+        totalCpm: null,
+        totalCpe: null,
+        integratedCost: null,
+        tiCost: null,
+        tiShare: null,
+        exposureRate: null,
+        readRate: null,
+        fsCpm: null,
+        fsCpe: null,
+        isTtl: true,
+      } : null;
+      if (ttlRow) {
+        ttlRow.integratedCost = ttlRow.newAudience ? ttlRow.fsCost / ttlRow.newAudience : null;
+        ttlRow.tiCost = ttlRow.deepAudience ? ttlRow.fsCost / ttlRow.deepAudience : null;
+        ttlRow.tiShare = ratio(ttlRow.deepAudience, ttlRow.newAudience);
+        ttlRow.totalCpm = ttlRow.pv ? (ttlRow.totalCost / ttlRow.pv) * 1000 : null;
+        ttlRow.totalCpe = ttlRow.interactions ? ttlRow.totalCost / ttlRow.interactions : null;
+      }
+      const tableRows = ttlRow ? [ttlRow, ...detailRows] : [];
+      return `
+        <section class="panel" id="cutfruit-now">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>切果NOW-达人投放明细</h2>
+                ${renderSectionPill("pill-cutfruit-now", "执行沉淀")}
+              </div>
+              <div class="panel-subtitle">新增的切果 NOW 执行阶段数据沉淀，按与模块 3 相同的明细风格展示，便于继续对照投放表现。</div>
+            </div>
+            <div class="filter-row">
+              <select id="cutfruit-now-filter-product" class="real-select">
+                <option value="all">全部投放产品</option>
+                ${productOptions.map(product => `<option value="${escapeHtml(product)}" ${state.cutfruitNow.product === product ? "selected" : ""}>${escapeHtml(product)}</option>`).join("")}
+              </select>
+              <select id="cutfruit-now-filter-platform" class="real-select">
+                <option value="all">全部内容平台</option>
+                ${platformOptions.map(platform => `<option value="${escapeHtml(platform)}" ${state.cutfruitNow.platform === platform ? "selected" : ""}>${escapeHtml(platform)}</option>`).join("")}
+              </select>
+              <select id="cutfruit-now-filter-creator-attribute" class="real-select">
+                <option value="all">全部达人属性</option>
+                ${creatorAttributeOptions.map(attribute => `<option value="${escapeHtml(attribute)}" ${state.cutfruitNow.creatorAttribute === attribute ? "selected" : ""}>${escapeHtml(attribute)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="single-stack">
+            <div class="chart-block">
+              <div class="table-scroll">
+                <table class="compact-table wide-table">
+                  <thead>
+                    <tr>
+                      <th>${renderSortButton("spu", "投放产品", "cutfruitNow")}</th>
+                      <th>${renderSortButton("publishTime", "发布时间", "cutfruitNow")}</th>
+                      <th>${renderSortButton("creator", "博主", "cutfruitNow")}</th>
+                      <th>${renderSortButton("creatorAttribute", "达人属性", "cutfruitNow")}</th>
+                      <th>内容链接</th>
+                      <th>${renderSortButton("costK", "费用-K", "cutfruitNow")}</th>
+                      <th>${renderSortButton("pv", "曝光量")}</th>
+                      <th>${renderSortButton("reads", "阅读量", "cutfruitNow")}</th>
+                      <th>${renderSortButton("likes", "赞", "cutfruitNow")}</th>
+                      <th>${renderSortButton("saves", "收藏", "cutfruitNow")}</th>
+                      <th>${renderSortButton("comments", "评论", "cutfruitNow")}</th>
+                      <th>${renderSortButton("interactions", "互动量合计", "cutfruitNow")}</th>
+                      <th>${renderSortButton("exposureRate", "曝光互动率", "cutfruitNow")}</th>
+                      <th>${renderSortButton("readRate", "阅读互动率", "cutfruitNow")}</th>
+                      <th>${renderSortButton("fsCost", "FS费用-累计", "cutfruitNow")}</th>
+                      <th>${renderSortButton("fsPv", "FS展现量-累计", "cutfruitNow")}</th>
+                      <th>${renderSortButton("fsInteractions", "FS互动量-累计", "cutfruitNow")}</th>
+                      <th>${renderSortButton("totalCost", "总费用", "cutfruitNow")}</th>
+                      <th>${renderSortButton("fsCpm", "FS-CPM", "cutfruitNow")}</th>
+                      <th>${renderSortButton("fsCpe", "FS-CPE", "cutfruitNow")}</th>
+                      <th>${renderSortButton("totalCpm", "整体CPM", "cutfruitNow")}</th>
+                      <th>${renderSortButton("totalCpe", "整体CPE", "cutfruitNow")}</th>
+                      <th>${renderSortButton("newAudience", "新增种草人群", "cutfruitNow")}</th>
+                      <th>${renderSortButton("deepAudience", "深度种草人群", "cutfruitNow")}</th>
+                      <th>${renderSortButton("integratedCost", "I+TI综合成本", "cutfruitNow")}</th>
+                      <th>${renderSortButton("tiCost", "TI成本", "cutfruitNow")}</th>
+                      <th>${renderSortButton("tiShare", "TI占比", "cutfruitNow")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${tableRows.length ? tableRows.map(entry => `
+                      <tr class="${entry.isTtl ? "ttl-row" : ""}">
+                        <td>${escapeHtml(entry.spu || "—")}</td>
+                        <td>${escapeHtml(formatDateLabel(entry.publishTime))}</td>
+                        <td>${escapeHtml(entry.creator)}</td>
+                        <td>${escapeHtml(entry.creatorAttribute || "—")}</td>
+                        <td>${entry.link ? `<a class="entry-link" href="${escapeHtml(entry.link)}" target="_blank" rel="noreferrer">查看</a>` : "—"}</td>
+                        <td class="number">${formatCurrency(entry.costK)}</td>
+                        <td class="number">${formatNumber(entry.pv)}</td>
+                        <td class="number">${formatNumber(entry.reads)}</td>
+                        <td class="number">${formatNumber(entry.likes)}</td>
+                        <td class="number">${formatNumber(entry.saves)}</td>
+                        <td class="number">${formatNumber(entry.comments)}</td>
+                        <td class="number">${formatNumber(entry.interactions)}</td>
+                        <td class="number">${formatPercent(entry.exposureRate)}</td>
+                        <td class="number">${formatPercent(entry.readRate)}</td>
+                        <td class="number">${formatCurrency(entry.fsCost)}</td>
+                        <td class="number">${formatNumber(entry.fsPv)}</td>
+                        <td class="number">${formatNumber(entry.fsInteractions)}</td>
+                        <td class="number">${formatCurrency(entry.totalCost)}</td>
+                        <td class="number">${entry.fsCpm === null ? "—" : formatCurrencyPlain(entry.fsCpm)}</td>
+                        <td class="number">${entry.fsCpe === null ? "—" : formatCurrencyPlain(entry.fsCpe)}</td>
+                        <td class="number">${formatCurrencyPlain(entry.totalCpm)}</td>
+                        <td class="number">${formatCurrencyPlain(entry.totalCpe)}</td>
+                        <td class="number">${formatNumber(entry.newAudience)}</td>
+                        <td class="number">${formatNumber(entry.deepAudience)}</td>
+                        <td class="number">${formatCurrencyPlainOneDecimal(entry.integratedCost)}</td>
+                        <td class="number">${formatCurrencyPlainOneDecimal(entry.tiCost)}</td>
+                        <td class="number">${formatPercent(entry.tiShare)}</td>
+                      </tr>
+                    `).join("") : `<tr><td colspan="27" class="empty">当前筛选条件下暂无切果 NOW 明细。</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          ${renderAdminEditor("cutfruit-now", "补充切果NOW达人投放复盘、内容问题和后续跟进动作")}
+        </section>
+      `;
+    }
+
+    function renderPos() {
+      const meituanSeries = data.pos.meituan.series.slice(0, 4);
+      const meituanDates = data.pos.meituan.dates;
+      const pupuCompareSeries = [
+        data.pos.pupuJune.series.find(item => item.name === "总计"),
+        data.pos.pupuMay.series.find(item => item.name === "总计")
+      ].filter(Boolean);
+
+      return `
+        <section class="panel" id="pos">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>模块4：K投放 POS BySKU 销量提升对比</h2>
+                <span class="section-pill">POS参考</span>
+              </div>
+              <div class="panel-subtitle">保持 7 月看板里的 POS 参考角色，用来辅助判断投放前后商品销量变化，不直接并入预算达成。</div>
+            </div>
+          </div>
+          <div class="double-grid">
+            <div class="chart-block">
+              <h3>美团 POS（日序列）</h3>
+              ${lineChartSvg(meituanSeries, meituanDates, ["#d6652f", "#5a6a3d", "#b04b3b", "#f0b86b"])}
+              <div class="status-row">
+                ${stackedLegend(meituanSeries.map(item => item.name), ["#d6652f", "#5a6a3d", "#b04b3b", "#f0b86b"])}
+              </div>
+            </div>
+            <div class="chart-block">
+              <h3>朴朴 POS 总计对比</h3>
+              ${pupuCompareSeries.length ? lineChartSvg(pupuCompareSeries, data.pos.pupuJune.dates, ["#5a6a3d", "#d6652f"]) : `<div class="empty">暂无可渲染的总计序列。</div>`}
+              <div class="status-row">
+                ${stackedLegend(["2026-06 总计", "2026-05 总计"], ["#5a6a3d", "#d6652f"])}
+              </div>
+            </div>
+          </div>
+          <div class="chart-block" style="margin-top:18px;">
+            <h3>POS 说明</h3>
+            <div class="footnote">
+              美团参考区目前覆盖 2026 年 6 月 1 日到 6 月 23 日；朴朴同时保留了 2026 年 6 月和 2026 年 5 月两个参考段。
+              这部分页面没有新增推演逻辑，只做结构化与可视化，方便后面继续叠加更完整的 8 月销售回传。
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCutfruit() {
+      const budget = data.cutfruit.budget;
+      const scheduleSeries = (data.cutfruit.scheduleSeries || []).map((item, index) => ({
+        name: item.product,
+        values: item.values || [],
+        color: ["#2d6f53", "#e18b39", "#5b8def", "#d05f7c", "#8b6fdf", "#46a89a"][index % 6],
+      }));
+      const scheduleChart = scheduleSeries.length
+        ? groupedBarChartSvg({
+            categories: data.cutfruit.scheduleDates || [],
+            series: scheduleSeries,
+            yLabelFormatter: value => `${Math.round(value)}`,
+            valueFormatter: value => `${Math.round(value)}`,
+            tooltipKind: "schedule",
+            tickCount: 2,
+            chartHeight: 308,
+            leftPadding: 48,
+            bottomPadding: 42,
+          })
+        : emptyBarChartState("当前暂无笔记排期");
+      return `
+        <section class="panel" id="cutfruit">
+          <div class="panel-header">
+            <div>
+              <div class="section-title-row">
+                <h2>切果Now品牌投放</h2>
+                ${renderSectionPill("pill-cutfruit", "补充模块")}
+              </div>
+              <div class="panel-subtitle">原底表下半部分单独留了切果 now 品牌投放区域，这里作为附录补充展示，视觉上跟主看板保持同套风格。</div>
+            </div>
+          </div>
+          <div class="single-stack">
+            <div class="summary-grid-3">
+              ${renderSummaryCard({
+                title: "费用",
+                progressLines: [
+                  { label: "MTD / BP", value: ratio(budget.mtd, budget.bp) },
+                  { label: "RE / BP", value: ratio(budget.re, budget.bp) },
+                ],
+                mtdLabel: "MTD",
+                mtdValue: formatCurrency(budget.mtd),
+                reLabel: "RE",
+                reValue: formatCurrency(budget.re),
+                bpLabel: "BP",
+                bpValue: formatCurrency(budget.bp)
+              })}
+              ${renderSummaryCard({
+                title: "CPM",
+                progressLines: [
+                  { label: "MTD / BP", value: ratio(budget.cpmMtd, budget.cpmBp) },
+                  { label: "RE / BP", value: ratio(budget.cpmRe, budget.cpmBp) },
+                ],
+                mtdLabel: "MTD",
+                mtdValue: formatCurrencyPlain(budget.cpmMtd),
+                reLabel: "RE",
+                reValue: formatCurrencyPlain(budget.cpmRe),
+                bpLabel: "BP",
+                bpValue: formatCurrencyPlain(budget.cpmBp)
+              })}
+              ${renderSummaryCard({
+                title: "PV",
+                progressLines: [
+                  { label: "MTD / BP", value: ratio(budget.pvMtd, budget.pvBp) },
+                  { label: "RE / BP", value: ratio(budget.pvRe, budget.pvBp) },
+                ],
+                mtdLabel: "MTD",
+                mtdValue: formatNumber(budget.pvMtd),
+                reLabel: "RE",
+                reValue: formatNumber(budget.pvRe),
+                bpLabel: "BP",
+                bpValue: formatNumber(budget.pvBp)
+              })}
+            </div>
+            <div class="execution-layout">
+              <div class="chart-block">
+                <h3>执行进度</h3>
+                <div class="metrics-grid">
+                  ${data.cutfruit.execution.map(row => `
+                    <div class="metric-pill">
+                      <div class="label">${escapeHtml(row.metric)}</div>
+                      <strong>${escapeHtml(row.ttl || "待补数")}</strong>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="chart-block schedule-chart-block">
+                <h3>笔记排期</h3>
+                <div class="chart-meta">图例为产品，X 轴为日期，悬浮可看数量。</div>
+                ${scheduleChart}
+              </div>
+            </div>
+          </div>
+          ${renderAdminEditor("cutfruit", "补充切果Now项目备注和后续动作")}
+        </section>
+      `;
+    }
+
+    function attachChartTooltips() {
+      document.querySelectorAll(".bar-chart-shell").forEach((shell) => {
+        const tooltip = shell.querySelector(".chart-tooltip");
+        if (!tooltip) return;
+
+        const hideTooltip = () => {
+          tooltip.classList.remove("is-visible");
+          tooltip.setAttribute("aria-hidden", "true");
+        };
+
+        const showTooltip = (target, event) => {
+          const product = target.getAttribute("data-tooltip-product") || "";
+          const date = target.getAttribute("data-tooltip-date") || "";
+          const series = target.getAttribute("data-tooltip-series") || "";
+          const value = target.getAttribute("data-tooltip-value") || "";
+          const kind = target.getAttribute("data-tooltip-kind") || "";
+          tooltip.innerHTML = kind === "schedule"
+            ? `
+              <div class="tooltip-title">${escapeHtml(series || product)}</div>
+              <div class="tooltip-line">日期：${escapeHtml(product)}</div>
+              <div class="tooltip-line">数量：${escapeHtml(value)}</div>
+            `
+            : series
+              ? `
+                <div class="tooltip-title">${escapeHtml(product)}</div>
+                <div class="tooltip-line">口径：${escapeHtml(series)}</div>
+                <div class="tooltip-line">费用：${escapeHtml(value)}</div>
+              `
+              : `
+                <div class="tooltip-title">${escapeHtml(product)}</div>
+                <div class="tooltip-line">日期：${escapeHtml(date)}</div>
+                <div class="tooltip-line">数量：${escapeHtml(value)}</div>
+              `;
+          tooltip.classList.add("is-visible");
+          tooltip.setAttribute("aria-hidden", "false");
+
+          const shellRect = shell.getBoundingClientRect();
+          const tooltipRect = tooltip.getBoundingClientRect();
+          let left = event.clientX - shellRect.left + 12;
+          let top = event.clientY - shellRect.top - tooltipRect.height - 12;
+
+          if (left + tooltipRect.width > shellRect.width - 8) {
+            left = shellRect.width - tooltipRect.width - 8;
+          }
+          if (left < 8) {
+            left = 8;
+          }
+          if (top < 8) {
+            top = event.clientY - shellRect.top + 12;
+          }
+
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        };
+
+        shell.addEventListener("pointermove", (event) => {
+          const target = event.target.closest("[data-tooltip]");
+          if (!target || !shell.contains(target)) {
+            hideTooltip();
+            return;
+          }
+          showTooltip(target, event);
+        });
+
+        shell.addEventListener("pointerleave", hideTooltip);
+      });
+    }
+
+    function attachHandlers() {
+      const productSelect = document.getElementById("filter-product");
+      const channelSelect = document.getElementById("filter-channel");
+      const trackingProductSelect = document.getElementById("tracking-filter-product");
+      const trackingChannelSelect = document.getElementById("tracking-filter-channel");
+      const trackingCreatorAttributeSelect = document.getElementById("tracking-filter-creator-attribute");
+      const cutfruitNowProductSelect = document.getElementById("cutfruit-now-filter-product");
+      const cutfruitNowPlatformSelect = document.getElementById("cutfruit-now-filter-platform");
+      const cutfruitNowCreatorAttributeSelect = document.getElementById("cutfruit-now-filter-creator-attribute");
+      const loginForm = document.getElementById("admin-login-form");
+      const logoutButton = document.getElementById("admin-logout-button");
+      attachChartTooltips();
+      document.querySelectorAll("[data-admin-note]").forEach((textarea) => {
+        textarea.addEventListener("input", (event) => {
+          const key = event.target.dataset.adminNote;
+          state.adminNotes[key] = event.target.value;
+          saveAdminNotes(state.adminNotes);
+        });
+      });
+      document.querySelectorAll("[data-admin-pill]").forEach((input) => {
+        input.addEventListener("input", (event) => {
+          const key = event.target.dataset.adminPill;
+          state.adminNotes[key] = event.target.value;
+          saveAdminNotes(state.adminNotes);
+        });
+      });
+      if (loginForm) {
+        loginForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const input = document.getElementById("admin-password-input");
+          loginAdmin(input ? input.value : "");
+        });
+      }
+      if (logoutButton) {
+        logoutButton.addEventListener("click", () => {
+          logoutAdmin();
+        });
+      }
+      if (productSelect) {
+        productSelect.addEventListener("change", (event) => {
+          state.externalModule2.product = event.target.value;
+          renderApp();
+        });
+      }
+      if (channelSelect) {
+        channelSelect.addEventListener("change", (event) => {
+          state.externalModule2.channel = event.target.value;
+          renderApp();
+        });
+      }
+      if (trackingProductSelect) {
+        trackingProductSelect.addEventListener("change", (event) => {
+          state.tracking.product = event.target.value;
+          renderApp();
+        });
+      }
+      if (trackingChannelSelect) {
+        trackingChannelSelect.addEventListener("change", (event) => {
+          state.tracking.channel = event.target.value;
+          renderApp();
+        });
+      }
+      if (trackingCreatorAttributeSelect) {
+        trackingCreatorAttributeSelect.addEventListener("change", (event) => {
+          state.tracking.creatorAttribute = event.target.value;
+          renderApp();
+        });
+      }
+      if (cutfruitNowProductSelect) {
+        cutfruitNowProductSelect.addEventListener("change", (event) => {
+          state.cutfruitNow.product = event.target.value;
+          renderApp();
+        });
+      }
+      if (cutfruitNowPlatformSelect) {
+        cutfruitNowPlatformSelect.addEventListener("change", (event) => {
+          state.cutfruitNow.platform = event.target.value;
+          renderApp();
+        });
+      }
+      if (cutfruitNowCreatorAttributeSelect) {
+        cutfruitNowCreatorAttributeSelect.addEventListener("change", (event) => {
+          state.cutfruitNow.creatorAttribute = event.target.value;
+          renderApp();
+        });
+      }
+      document.querySelectorAll("[data-sort-field]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          toggleSectionSort(event.currentTarget.dataset.sortTarget || "tracking", event.currentTarget.dataset.sortField);
+        });
+      });
+    }
+
+    function renderLoadingState() {
+      app.innerHTML = `
+        <section class="panel">
+          <div class="empty">看板加载中，请稍候...</div>
+        </section>
+      `;
+    }
+
+    function renderApp() {
+      if (!data) {
+        renderLoadingState();
+        return;
+      }
+      app.innerHTML = [
+        renderOverview(),
+        renderCombinedSummary(),
+        renderExternalOverview(),
+        renderExternalModule1(),
+        renderExternalModule2(),
+        renderTracking(),
+        renderCutfruit(),
+        renderCutfruitNowTracking()
+      ].join("");
+      attachHandlers();
+    }
+
+    async function initializeApp() {
+      renderLoadingState();
+      try {
+        if (!window.DASHBOARD_DATA) {
+          const response = await fetch(`./data.js?v=${Date.now()}`, { cache: "no-store" });
+          const script = await response.text();
+          const blob = new Blob([script], { type: "application/javascript" });
+          const url = URL.createObjectURL(blob);
+          await new Promise((resolve, reject) => {
+            const el = document.createElement("script");
+            el.src = url;
+            el.onload = resolve;
+            el.onerror = reject;
+            document.head.appendChild(el);
+          });
+          URL.revokeObjectURL(url);
+        }
+        data = window.DASHBOARD_DATA;
+        await syncAdminSession();
+        renderApp();
+      } catch (error) {
+        showFatalError(error);
+      }
+    }
+
+    initializeApp();
+  </script>
+</body>
+</html>
