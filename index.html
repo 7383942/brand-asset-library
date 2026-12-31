@@ -47,7 +47,7 @@
 
     <section class="lc-card card-hover" id="board">
       <header>
-        <span class="lc-title">素材明细</span>
+        <span class="lc-title" id="boardTitle">素材明细</span>
         <span class="lc-tabs board-tabs" id="boardTabs">
           <span class="lc-tab on" data-t="all">全部</span>
           <span class="lc-tab" data-t="brand">品牌市场</span>
@@ -64,7 +64,11 @@
           </div>
         </div>
       </header>
-      <div class="feed-wrap"><div class="feed-scroll lc-scroll" id="feedScroll"><div class="feed" id="feed"></div></div></div>
+      <div class="feed-wrap" id="feedWrap"><div class="feed-scroll lc-scroll" id="feedScroll"><div class="feed" id="feed"></div></div></div>
+      <div class="data-table-wrap" id="dataTableWrap" style="display:none">
+        <div class="data-table-meta" id="dataTableMeta"></div>
+        <table class="data-table" id="dataTable"></table>
+      </div>
     </section>
 
     <section class="lc-card card-hover" id="rankCard">

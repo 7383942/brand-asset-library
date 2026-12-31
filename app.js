@@ -159,7 +159,7 @@
   function sanitizeState() {
     var boards = ['all', 'brand', 'cut', 'video', 'normal', 'content'];
     if (boards.indexOf(STATE.boardTab) < 0) STATE.boardTab = 'all';
-    if (['published', 'source', 'pending'].indexOf(STATE.dir) < 0) STATE.dir = 'published';
+    if (['published', 'data', 'source', 'pending'].indexOf(STATE.dir) < 0) STATE.dir = 'published';
     if (['sku', 'month', 'channel', 'direction'].indexOf(STATE.sideTab) < 0) STATE.sideTab = 'sku';
     if (['hot', 'new', 'dist', 'filter'].indexOf(STATE.rankTab) < 0) STATE.rankTab = 'hot';
     if (!SORT_DEF[STATE.sort]) STATE.sort = 'hot';
@@ -191,10 +191,11 @@
       (n.tg || []).join(' '), a._ctype].join(' ').toLowerCase();
   }
   function activeRows() {
-    if (STATE.dir !== 'published') return [];
-    return ROWS;
+    if (STATE.dir === 'published' || STATE.dir === 'data') return ROWS;
+    return [];
   }
   function dirMeta() {
+    if (STATE.dir === 'data') return { name: '用推已发布内容数据', sub: '每条笔记的投放数据表', empty: '' };
     if (STATE.dir === 'source') return { name: '源素材', sub: '待接入', empty: '该目录内容尚未接入' };
     if (STATE.dir === 'pending') return { name: '待发布成片', sub: '待接入', empty: '该目录内容尚未接入' };
     return { name: '已发布博主内容', sub: '已发布笔记素材库', empty: '' };
@@ -253,11 +254,11 @@
     var sc = $('kpiScope');
     if (sc) {
       var dm = dirMeta();
-      if (STATE.dir !== 'published') {
+      if (STATE.dir === 'source' || STATE.dir === 'pending') {
         sc.textContent = dm.name + ' · 暂无数据';
         sc.onclick = null; sc.style.cursor = 'default';
       } else {
-        sc.textContent = filtersActive() || tabsActive() ? fmt(base.length) + ' 条 · 清除筛选' : fmt(base.length) + ' 条资产';
+        sc.textContent = filtersActive() || tabsActive() ? fmt(base.length) + ' 条 · 清除筛选' : fmt(base.length) + (STATE.dir === 'data' ? ' 条数据' : ' 条资产');
         sc.onclick = (filtersActive() || tabsActive()) ? clearFilters : null;
         sc.style.cursor = (filtersActive() || tabsActive()) ? 'pointer' : 'default';
       }
@@ -271,12 +272,13 @@
     var ds = $('dirScope'); if (ds) ds.textContent = dm.name;
     var dirs = [
       { id: 'published', name: '已发布博主内容', sub: '已发布笔记素材库', count: ROWS.length },
+      { id: 'data', name: '用推已发布内容数据', sub: '每条笔记的投放数据表', count: ROWS.length },
       { id: 'source', name: '源素材', sub: '待接入', count: 0 },
       { id: 'pending', name: '待发布成片', sub: '待接入', count: 0 }
     ];
     host.innerHTML = dirs.map(function (d) {
       var on = STATE.dir === d.id;
-      var ct = d.id === 'published' ? fmt(d.count) + ' 条' : '—';
+      var ct = (d.id === 'published' || d.id === 'data') ? fmt(d.count) + ' 条' : '—';
       return '<div class="dir-item' + (on ? ' on' : '') + '" data-dir="' + d.id + '">' +
         '<div class="dir-top"><span class="dir-name">' + esc(d.name) + '</span><span class="dir-ct">' + ct + '</span></div>' +
         '<div class="dir-sub">' + esc(d.sub) + '</div></div>';
@@ -337,8 +339,62 @@
     return '<div class="cover ' + (hasImg ? 'has-img' : 'no-img') + '" style="background:' + colorOf(a) + '">' + cover + ptag + hot + vtag + imgn + noContent +
       '<div class="ph"><div class="ph-top"><i></i>' + esc(a.sku || '未分类') + '</div><div class="ph-txt">' + esc(a._title || '（无标题）') + '</div></div></div>';
   }
+  function cpmOf(a) {
+    if (a.cpm != null && a.cpm !== '' && !isNaN(Number(a.cpm))) return Number(a.cpm);
+    var pv = Number(a.pv) || 0;
+    var cost = a.cost;
+    if (pv > 0 && cost != null && cost !== '' && !isNaN(Number(cost))) return Number(cost) / pv * 1000;
+    return null;
+  }
+  function fmtCpm2(v) {
+    if (v == null || v === '' || isNaN(Number(v))) return '—';
+    return Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function numTd(v) {
+    if (v == null || v === '' || isNaN(Number(v))) return '—';
+    return fmtRaw(v, 0);
+  }
+  function renderDataTable() {
+    var wrap = $('dataTableWrap'), table = $('dataTable'), meta = $('dataTableMeta');
+    if (!wrap || !table) return;
+    var list = baseRows().slice().sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || '')) || String(a.id).localeCompare(String(b.id));
+    });
+    var fc = $('feedCount'); if (fc) fc.textContent = fmt(list.length) + ' 条';
+    if (meta) meta.textContent = '共 ' + fmt(list.length) + ' 条 · 整体CPM = 总费用 / 曝光 × 1000 · 点击行可查看笔记详情';
+    if (!list.length) {
+      table.innerHTML = '<tbody><tr><td colspan="10"><div class="lc-state"><div class="t">当前筛选下没有数据</div><div class="d">调整筛选或清除搜索关键词后再查看。</div><div class="x" id="dataClear">清除筛选</div></div></td></tr></tbody>';
+      var dc = $('dataClear'); if (dc) dc.onclick = clearFilters;
+      return;
+    }
+    var head = '<thead><tr><th>平台</th><th>产品</th><th>发布时间</th><th>博主</th><th class="num">曝光</th><th class="num">阅读</th><th class="num">点赞</th><th class="num">收藏</th><th class="num">评论</th><th class="num">整体CPM</th></tr></thead>';
+    var body = list.map(function (a) {
+      var product = a.product || a.scope || a.sku || '—';
+      return '<tr data-id="' + esc(a.id) + '">' +
+        '<td>' + esc(a.platform || '—') + '</td>' +
+        '<td class="prod" title="' + esc(product) + '">' + esc(product) + '</td>' +
+        '<td class="mono">' + esc(a.date || '—') + '</td>' +
+        '<td class="author" title="' + esc(a.creator || '') + '">' + esc(a.creator || '—') + '</td>' +
+        '<td class="num">' + esc(numTd(a.pv)) + '</td>' +
+        '<td class="num">' + esc(numTd(a.reads)) + '</td>' +
+        '<td class="num">' + esc(numTd(a.likes)) + '</td>' +
+        '<td class="num">' + esc(numTd(a.saves)) + '</td>' +
+        '<td class="num">' + esc(numTd(a.comments)) + '</td>' +
+        '<td class="num"><b>' + esc(fmtCpm2(cpmOf(a))) + '</b></td>' +
+        '</tr>';
+    }).join('');
+    table.innerHTML = head + '<tbody>' + body + '</tbody>';
+  }
   function renderFeed() {
     var host = $('feed'); if (!host || !DATA) return;
+    var isData = STATE.dir === 'data';
+    var dtWrap = $('dataTableWrap'), feedWrap = $('feedWrap'), boardTabs = $('boardTabs'), sortWrap = document.querySelector('#board .sort-wrap'), btitle = $('boardTitle');
+    if (dtWrap) dtWrap.style.display = isData ? 'block' : 'none';
+    if (feedWrap) feedWrap.style.display = isData ? 'none' : 'flex';
+    if (boardTabs) boardTabs.style.display = isData ? 'none' : '';
+    if (sortWrap) sortWrap.style.display = isData ? 'none' : '';
+    if (btitle) btitle.textContent = isData ? '用推已发布内容数据' : '素材明细';
+    if (isData) { renderDataTable(); return; }
     var list = boardRows();
     var fc = $('feedCount'); if (fc) fc.textContent = fmt(list.length) + ' 条';
     if (!list.length) {
@@ -373,7 +429,7 @@
     if (fp) fp.style.display = isFilter ? 'flex' : 'none';
     box.style.display = isFilter ? 'none' : '';
     if (isFilter) return;
-    if (STATE.dir !== 'published') {
+    if (STATE.dir === 'source' || STATE.dir === 'pending') {
       var dm = dirMeta();
       box.classList.add('is-empty');
       box.innerHTML = '<div class="lc-state"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '。</div><div class="x" id="dirBackRank">查看已发布博主内容</div></div>';
@@ -840,6 +896,8 @@
     if (bt) { STATE.boardTab = bt.dataset.t; saveState(); closeAllPops(); renderAll(); return; }
     var rt = e.target.closest('#rankTabs .lc-tab');
     if (rt) { STATE.rankTab = rt.dataset.t; saveState(); closeAllPops(); renderAll(); return; }
+    var dtr = e.target.closest('#dataTableWrap tbody tr[data-id]');
+    if (dtr) { openDetail(dtr.dataset.id, true); return; }
     var note = e.target.closest('#feed .note');
     if (note) { openDetail(note.dataset.id, true); return; }
     var rrow = e.target.closest('#rankList .rrow[data-id]');

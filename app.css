@@ -139,6 +139,19 @@ body{-webkit-font-smoothing:antialiased}
 .note-tags{display:flex;gap:4px;flex-wrap:wrap;max-height:18px;overflow:hidden}
 .ntag{display:inline-block;max-width:100%;height:18px;line-height:18px;padding:0 5px;border-radius:3px;background:var(--lc-paper,#f6f7f9);background:var(--lc-hover);color:var(--lc-ink-3);font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+
+/* data directory table */
+.data-table-wrap{flex:1;min-height:0;overflow:auto;margin:0 -10px -8px;padding:0 10px 12px}
+.data-table-meta{font-size:9px;color:var(--lc-ink-4);padding:2px 0 8px}
+.data-table{border-collapse:collapse;width:100%;min-width:760px;font-size:11px;color:var(--lc-ink-2)}
+.data-table th{position:sticky;top:0;background:#fff;z-index:2;text-align:left;font-size:9px;font-weight:500;color:var(--lc-ink-3);letter-spacing:.04em;border-bottom:1px solid var(--lc-line-strong);padding:8px 6px;white-space:nowrap}
+.data-table td{border-bottom:1px solid var(--lc-line);padding:7px 6px;vertical-align:middle;white-space:nowrap}
+.data-table tbody tr{cursor:pointer}
+.data-table tbody tr:hover{background:var(--lc-hover)}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.data-table td.prod,.data-table td.author{max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.data-table td.mono{font-variant-numeric:tabular-nums}
+
 /* right rank card */
 .rank-body{flex:1;min-height:0;margin:0 -10px -8px;display:flex;flex-direction:column}
 .rlist{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 10px 8px}
