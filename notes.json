@@ -6,7 +6,7 @@
   "withContent": 234,
   "fallback": 2,
   "images": 802,
-  "videos": 116,
+  "videos": 157,
   "linkUpdated": "2026-12-31",
   "mediaBackfilled": "2026-12-31"
  },
@@ -1773,9 +1773,18 @@
    "v": {
     "duration": 145
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a5f0379000000000f012740?xsec_token=MBZtAMQNZ5cbu3QYRrV7a8hFzuO10fU4IlDDi-I5pm2U4=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a5f0379000000000f012740?xsec_token=MBZtAMQNZ5cbu3QYRrV7a8hL5PJ3rG6nVrBGG8-2pd95E=&xsec_source=pc_pgy",
    "nid": "6a5f0379000000000f012740",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202607-007/v-1.mp4",
+    "media/notes/YT-202607-007/v-2.mp4"
+   ],
+   "vd": 145.0,
+   "video": {
+    "parts": 2,
+    "duration": 145.0
+   }
   },
   {
    "i": "YT-202607-008",
@@ -2285,9 +2294,18 @@
    "v": {
     "duration": 136
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a62ed3c000000000f00bd2f?xsec_token=MB_HfH20FPeR0PW1SEu9IltB71nT98CGWzIqut_OwQJT0=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a62ed3c000000000f00bd2f?xsec_token=MB_HfH20FPeR0PW1SEu9IltEgHiJOxHo7Zfb6zAIvgkOk=&xsec_source=pc_pgy",
    "nid": "6a62ed3c000000000f00bd2f",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202607-018/v-1.mp4",
+    "media/notes/YT-202607-018/v-2.mp4"
+   ],
+   "vd": 136.0,
+   "video": {
+    "parts": 2,
+    "duration": 136.0
+   }
   },
   {
    "i": "YT-202607-019",
@@ -2522,9 +2540,18 @@
    "v": {
     "duration": 123
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a82d20e00000000330347d9?xsec_token=MBEGGrFg8ZMkc5hEJ1tmtC6tPcW9EOF4ljzP6yzcKHHnA=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a82d20e00000000330347d9?xsec_token=MBEGGrFg8ZMkc5hEJ1tmtC6rFabIwbYIGbc4jhYNAbvps=&xsec_source=pc_pgy",
    "nid": "6a82d20e00000000330347d9",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-002/v-1.mp4",
+    "media/notes/YT-202608-002/v-2.mp4"
+   ],
+   "vd": 123.0,
+   "video": {
+    "parts": 2,
+    "duration": 123.0
+   }
   },
   {
    "i": "YT-202608-003",
@@ -2597,9 +2624,19 @@
    "v": {
     "duration": 236
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a82c5920000000025013283?xsec_token=MBEGGrFg8ZMkc5hEJ1tmtC6qZdzAIdcHX9bSKqPDL35xQ=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a82c5920000000025013283?xsec_token=MBEGGrFg8ZMkc5hEJ1tmtC6pTIlGKCCzQqMCm8wJFlHvw=&xsec_source=pc_pgy",
    "nid": "6a82c5920000000025013283",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-004/v-1.mp4",
+    "media/notes/YT-202608-004/v-2.mp4",
+    "media/notes/YT-202608-004/v-3.mp4"
+   ],
+   "vd": 236.0,
+   "video": {
+    "parts": 3,
+    "duration": 236.0
+   }
   },
   {
    "i": "YT-202608-005",
@@ -2758,9 +2795,17 @@
    "v": {
     "duration": 64
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a87f4ef0000000005014c08?xsec_token=MBPef4SJ9izujI5rUHMJvw4Wh-_ZBLmTefx9BJNO-yv7U=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a87f4ef0000000005014c08?xsec_token=MBPef4SJ9izujI5rUHMJvw4TQGcp-oyf7U-b3xKf4HGQY=&xsec_source=pc_pgy",
    "nid": "6a87f4ef0000000005014c08",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-008/v-1.mp4"
+   ],
+   "vd": 64.0,
+   "video": {
+    "parts": 1,
+    "duration": 64.0
+   }
   },
   {
    "i": "YT-202608-009",
@@ -2793,9 +2838,17 @@
    "v": {
     "duration": 87
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6a8b013c00000000280214ee?source=webshare&xhsshare=pc_web&xsec_token=CBOzWy1MRmd-ZSUJ_4hCG9bFMcjFBIFbWLARL44b4C59U=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6a8b013c00000000280214ee?xsec_token=MBZoyYA2b-N6_FNcVTh4f3O3ACjidv7maNClaZZ1D2BF8=&xsec_source=pc_pgy",
    "nid": "6a8b013c00000000280214ee",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-009/v-1.mp4"
+   ],
+   "vd": 87.0,
+   "video": {
+    "parts": 1,
+    "duration": 87.0
+   }
   },
   {
    "i": "YT-202608-010",
@@ -2868,7 +2921,7 @@
    "v": {
     "duration": 50
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a8bda710000000014028731?xsec_token=MBZoyYA2b-N6_FNcVTh4f3OwNQeeuEELi1XpUVpm3LkpY=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a8bda710000000014028731?xsec_token=MBZoyYA2b-N6_FNcVTh4f3O-Mj2l3kYUBOX6DwsocIPgs=&xsec_source=pc_pgy",
    "nid": "6a8bda710000000014028731",
    "hasContent": true,
    "linkUpdatedAt": "2026-12-30",
@@ -2912,9 +2965,17 @@
    "v": {
     "duration": 50
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a8bda710000000014028731?xsec_token=MBZoyYA2b-N6_FNcVTh4f3O5Mg1ZRV8hS7SBH9cT5GCts=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a8bda710000000014028731?xsec_token=MBZoyYA2b-N6_FNcVTh4f3O-Mj2l3kYUBOX6DwsocIPgs=&xsec_source=pc_pgy",
    "nid": "6a8bda710000000014028731",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-012/v-1.mp4"
+   ],
+   "vd": 50.0,
+   "video": {
+    "parts": 1,
+    "duration": 50.0
+   }
   },
   {
    "i": "YT-202608-013",
@@ -3408,7 +3469,7 @@
     "冷萃酸奶",
     "甜品治愈一切"
    ],
-   "pd": "2026-08-27",
+   "pd": "2026-08-26",
    "ip": "",
    "a": "不爱吃甜",
    "l": 36,
@@ -3421,9 +3482,17 @@
    "v": {
     "duration": 72
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6a8ec2e500000000290353e5?source=webshare&xhsshare=pc_web&xsec_token=ABH9iaatSaHjW_Gh7f5RQfnfsNEd-zmhqrZCHxGGtvN3U=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6a8ec2e500000000290353e5?xsec_token=MBAPfpMrMtgHw4E1d78m8qwapKDxemQ64a2GbPuqFUgDs=&xsec_source=pc_pgy",
    "nid": "6a8ec2e500000000290353e5",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-024/v-1.mp4"
+   ],
+   "vd": 72.0,
+   "video": {
+    "parts": 1,
+    "duration": 72.0
+   }
   },
   {
    "i": "YT-202608-025",
@@ -3456,9 +3525,19 @@
    "v": {
     "duration": 231
    },
-   "nu": "https://www.xiaohongshu.com/explore/6a8ea2de00000000210269ab?xsec_token=MBAPfpMrMtgHw4E1d78m8qwfsrZRmXHDgzsKUJEFETgRw=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6a8ea2de00000000210269ab?xsec_token=MBAPfpMrMtgHw4E1d78m8qwZY8FUO3g60rbNVD-DDwHkA=&xsec_source=pc_pgy",
    "nid": "6a8ea2de00000000210269ab",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202608-025/v-1.mp4",
+    "media/notes/YT-202608-025/v-2.mp4",
+    "media/notes/YT-202608-025/v-3.mp4"
+   ],
+   "vd": 231.0,
+   "video": {
+    "parts": 3,
+    "duration": 231.0
+   }
   },
   {
    "i": "YT-202608-026",
@@ -6354,9 +6433,18 @@
    "v": {
     "duration": 104
    },
-   "nu": "https://www.xiaohongshu.com/explore/6ae5b5050000000025012adf?xsec_token=MBRZiTiDyd9Z_buROgcxYyrzNttCiggQO467xwgqZdmpA=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6ae5b5050000000025012adf?xsec_token=MBRZiTiDyd9Z_buROgcxYyr481kzHg3g68wMH7ExoH1vA=&xsec_source=pc_pgy",
    "nid": "6ae5b5050000000025012adf",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202610-027/v-1.mp4",
+    "media/notes/YT-202610-027/v-2.mp4"
+   ],
+   "vd": 104.0,
+   "video": {
+    "parts": 2,
+    "duration": 104.0
+   }
   },
   {
    "i": "YT-202611-001",
@@ -6492,9 +6580,18 @@
    "v": {
     "duration": 110
    },
-   "nu": "https://www.xiaohongshu.com/explore/6afafb54000000002a00fdbb?xsec_token=MBgpIK3mWrIiBhKwdYGmPlmtaKOKFvQWc7gEVGEba5WIQ=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6afafb54000000002a00fdbb?xsec_token=MBgpIK3mWrIiBhKwdYGmPlmgExF5HtcEvG0NEsjt7dGaw=&xsec_source=pc_pgy",
    "nid": "6afafb54000000002a00fdbb",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-004/v-1.mp4",
+    "media/notes/YT-202611-004/v-2.mp4"
+   ],
+   "vd": 110.0,
+   "video": {
+    "parts": 2,
+    "duration": 110.0
+   }
   },
   {
    "i": "YT-202611-005",
@@ -6526,9 +6623,19 @@
    "v": {
     "duration": 256
    },
-   "nu": "https://www.xiaohongshu.com/explore/6afaa8c6000000002b01b0c7?xsec_token=MBgpIK3mWrIiBhKwdYGmPlmjdug5bVlw_xM2IrGZ_YiHA=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6afaa8c6000000002b01b0c7?xsec_token=MBgpIK3mWrIiBhKwdYGmPlmjKD7CMx7Zhub09W8lfc6xI=&xsec_source=pc_pgy",
    "nid": "6afaa8c6000000002b01b0c7",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-005/v-1.mp4",
+    "media/notes/YT-202611-005/v-2.mp4",
+    "media/notes/YT-202611-005/v-3.mp4"
+   ],
+   "vd": 256.0,
+   "video": {
+    "parts": 3,
+    "duration": 256.0
+   }
   },
   {
    "i": "YT-202611-006",
@@ -6560,9 +6667,18 @@
    "v": {
     "duration": 153
    },
-   "nu": "https://www.xiaohongshu.com/explore/6afc3335000000002b03517a?app_platform=ios&app_version=9.54.2&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBHRte3QRh56bykV55LfKA8BtDlb48gS0Am8HUkkWr_Ns=&author_share=1&xhsshare=WeixinSession&shareRedId=ODw7Qjs1Rz42NzUyOTgwNjg3OThJRkhL&apptime=1794914113&share_id=f2cf92aaee884fabb330cbae50c0ac92&track_code=AwSc0Sxlmvu&wechatWid=6f3b2ef0608f96fe849609300f26b2de&wechatOrigin=menu",
+   "nu": "https://www.xiaohongshu.com/explore/6afc3335000000002b03517a?xsec_token=MBMzDlPYdnMKchi8EqksxQ-pkmbgFSaK2_6BjhOBYPjB0=&xsec_source=pc_pgy",
    "nid": "6afc3335000000002b03517a",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-006/v-1.mp4",
+    "media/notes/YT-202611-006/v-2.mp4"
+   ],
+   "vd": 153.0,
+   "video": {
+    "parts": 2,
+    "duration": 153.0
+   }
   },
   {
    "i": "YT-202611-007",
@@ -6625,9 +6741,18 @@
    "v": {
     "duration": 140
    },
-   "nu": "https://www.xiaohongshu.com/explore/6afd74420000000018039bfa?xsec_token=MB2uBsUy8E1XYuZBkF0vPPftRdME5WYw-fyiG61lg5o0k=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6afd74420000000018039bfa?xsec_token=MB2uBsUy8E1XYuZBkF0vPPfhK6G-GxOUvoBDL9YfwiPIY=&xsec_source=pc_pgy",
    "nid": "6afd74420000000018039bfa",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-008/v-1.mp4",
+    "media/notes/YT-202611-008/v-2.mp4"
+   ],
+   "vd": 140.0,
+   "video": {
+    "parts": 2,
+    "duration": 140.0
+   }
   },
   {
    "i": "YT-202611-009",
@@ -6786,9 +6911,17 @@
    "v": {
     "duration": 78
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6afedf02000000002a02b934?source=webshare&xhsshare=pc_web&xsec_token=ABXLDLMZJzbAuxiK36TeZzRgwr4yGQVMR5sTCGEMulq2I=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6afedf02000000002a02b934?xsec_token=MBmYGQOvFpVvpoScUQ3QvmG8_AGuI-_EQJ51IfAUwWSmQ=&xsec_source=pc_pgy",
    "nid": "6afedf02000000002a02b934",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-012/v-1.mp4"
+   ],
+   "vd": 78.0,
+   "video": {
+    "parts": 1,
+    "duration": 78.0
+   }
   },
   {
    "i": "YT-202611-013",
@@ -6806,8 +6939,7 @@
     "乐纯",
     "冷萃希腊酸奶",
     "小象超市",
-    "更浓一点更好一点",
-    "小宝们喜欢自己做吃的嘛？"
+    "更浓一点更好一点"
    ],
    "pd": "2026-11-20",
    "ip": "",
@@ -6822,9 +6954,17 @@
    "v": {
     "duration": 32
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6affe363000000001802da40?source=webshare&xhsshare=pc_web&xsec_token=CBZ_OM9XJCgsDZVj9Ba35120z1XqW1wjxi0ayRIzWGXcE=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6affe363000000001802da40?xsec_token=MBShZSm6k-RMOUoQPHhA_DZTDFwCYTQd-X77OvfYA8d7g=&xsec_source=pc_pgy",
    "nid": "6affe363000000001802da40",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-013/v-1.mp4"
+   ],
+   "vd": 32.0,
+   "video": {
+    "parts": 1,
+    "duration": 32.0
+   }
   },
   {
    "i": "YT-202611-014",
@@ -6857,9 +6997,17 @@
    "v": {
     "duration": 43
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b00344f0000000018027966?source=webshare&xhsshare=pc_web&xsec_token=ABSW_pxsgDku0XMbGLelsyuh-rzS-tpprvGJufkdGK1h0=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b00344f0000000018027966?xsec_token=MBZ-x36ZMI2G7Jl52YRc_0UFv_ujwu24qnMNTRDZiMLLY=&xsec_source=pc_pgy",
    "nid": "6b00344f0000000018027966",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-014/v-1.mp4"
+   ],
+   "vd": 43.0,
+   "video": {
+    "parts": 1,
+    "duration": 43.0
+   }
   },
   {
    "i": "YT-202611-015",
@@ -6892,9 +7040,18 @@
    "v": {
     "duration": 111
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0169230000000023010405?source=webshare&xhsshare=pc_web&xsec_token=ABYsBkYEg5GcX5qwvMyDKlRnqu1vVnydK8QyFlAT2jhYw=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0169230000000023010405?xsec_token=MB4IuwwYVlJZeb-YJkCdrvGEXqobwnJKgLZHd6aDR92j4=&xsec_source=pc_pgy",
    "nid": "6b0169230000000023010405",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-015/v-1.mp4",
+    "media/notes/YT-202611-015/v-2.mp4"
+   ],
+   "vd": 111.0,
+   "video": {
+    "parts": 2,
+    "duration": 111.0
+   }
   },
   {
    "i": "YT-202611-016",
@@ -6924,9 +7081,17 @@
    "v": {
     "duration": 55
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0157600000000016018489?source=webshare&xhsshare=pc_web&xsec_token=ABYsBkYEg5GcX5qwvMyDKlRrP0onU-v8KFHzfc0AZk3eE=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0157600000000016018489?xsec_token=MB4IuwwYVlJZeb-YJkCdrvGM2uz2IL65J7JPKLtZ-US7Y=&xsec_source=pc_pgy",
    "nid": "6b0157600000000016018489",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-016/v-1.mp4"
+   ],
+   "vd": 55.0,
+   "video": {
+    "parts": 1,
+    "duration": 55.0
+   }
   },
   {
    "i": "YT-202611-017",
@@ -6959,9 +7124,17 @@
    "v": {
     "duration": 70
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b012bfc000000002a0240d1?source=webshare&xhsshare=pc_web&xsec_token=ABYsBkYEg5GcX5qwvMyDKlRmG_I73uX4e89R6N_S0-YvY=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b012bfc000000002a0240d1?xsec_token=MB4IuwwYVlJZeb-YJkCdrvGAlMPaziCFHwdQdFoa6VSBI=&xsec_source=pc_pgy",
    "nid": "6b012bfc000000002a0240d1",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-017/v-1.mp4"
+   ],
+   "vd": 70.0,
+   "video": {
+    "parts": 1,
+    "duration": 70.0
+   }
   },
   {
    "i": "YT-202611-019",
@@ -6994,14 +7167,22 @@
    "v": {
     "duration": 86
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b02830c000000002a02bfc1?source=webshare&xhsshare=pc_web&xsec_token=ABKvKWP0cicFgDm5SIlFAynTZTnBed4K69fUWsYdqhtb4=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b02830c000000002a02bfc1?xsec_token=MBTjkdBpX39Hg4ucDQELx1ljsK_FuMB5mOGjMecNj8KBY=&xsec_source=pc_pgy",
    "nid": "6b02830c000000002a02bfc1",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-019/v-1.mp4"
+   ],
+   "vd": 86.0,
+   "video": {
+    "parts": 1,
+    "duration": 86.0
+   }
   },
   {
    "i": "YT-202611-020",
    "platform": "小红书",
-   "ty": "视频",
+   "ty": "图文",
    "t": "女大学生宿舍早餐吃什么（简单diy版）",
    "m": "hello大家好，我是小陈\n\t\n今天是一期我常吃的早餐🥣\n都是我平时在宿舍吃的\n像我一样的宿舍党可以参考✅\n\t\n基本上我的固定搭配：\n\t\n1️⃣蛋➕饮品\n2️⃣酸奶碗\n3️⃣粗粮➕牛奶/酸奶\n\t\n这三种都比较方便\n我还会囤一些酸奶在宿舍\n这样就不用早起去食堂了🤓🤓\n\t\n1️⃣牛奶➕鸡蛋🥚\n2️⃣小笼包\n3️⃣酸奶碗\n4️⃣酸奶➕粗粮\n5️⃣饭团\n6️⃣牛肉卷\n7️⃣水果羹\n8️⃣三明治\n9️⃣鸡蛋饼\n\t\n很多时候我的早餐都是自己diy的\n平时做水果三明治或者酸奶碗的频率都很高！\n我用的是在小象超市入手的乐纯0蔗糖冷萃希腊酸奶\n因为它的质地很扎实 所以可以吃的饱饱的\n这样一小杯也才121大卡\n奶香奶香的 就像在吃奶酪一样🧀\n而且0️⃣蔗🍬的 吃起来也没什么负担🫶\n我常吃的就是橘子三明治🥪\n这个搭配真的很美味🤤\n感兴趣的姐妹们也可以试试 ✅✅\n\t\n#乐纯[话题]# #冷萃希腊酸奶[话题]# #小象超市[话题]# #更浓一点更好一点[话题]##0蔗糖酸奶[话题]# #我的日常饮食[话题]# #宿舍早餐[话题]# #早餐吃什么推荐[话题]# #饮食记录[话题]# #一天吃什么[话题]#",
    "tg": [
@@ -7043,8 +7224,7 @@
     "media/notes/YT-202611-020/17.jpg",
     "media/notes/YT-202611-020/18.jpg"
    ],
-   "v": null,
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0018a3000000002b026bd1?source=webshare&xhsshare=pc_web&xsec_token=CBoMUzMB8KACx9flkL0uFvIvMrdp56fFmPnrYwxayOMWc=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0018a3000000002b026bd1?xsec_token=MBZ-x36ZMI2G7Jl52YRc_0UK57YC9Z4WXRIwTkvL71Q9U=&xsec_source=pc_pgy",
    "nid": "6b0018a3000000002b026bd1",
    "hasContent": true
   },
@@ -7147,9 +7327,18 @@
    "v": {
     "duration": 107
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b03c2d4000000002a02feb1?source=webshare&xhsshare=pc_web&xsec_token=CBY5Sf0yRsUT3RHY7m828flLtqQ2_MCZz7TKzlWlRO-ZU=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b03c2d4000000002a02feb1?xsec_token=MB63ddh9kac9W6o3O4dZk-BSs_X2S6f2UfzA6hXue7yh0=&xsec_source=pc_pgy",
    "nid": "6b03c2d4000000002a02feb1",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-024/v-1.mp4",
+    "media/notes/YT-202611-024/v-2.mp4"
+   ],
+   "vd": 107.0,
+   "video": {
+    "parts": 2,
+    "duration": 107.0
+   }
   },
   {
    "i": "YT-202611-025",
@@ -7320,9 +7509,18 @@
    "v": {
     "duration": 158
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b00211b000000002a013add?source=webshare&xhsshare=pc_web&xsec_token=ABSW_pxsgDku0XMbGLelsyutxw9SraLEyDNB48PErHJss=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b00211b000000002a013add?xsec_token=MBZ-x36ZMI2G7Jl52YRc_0UM5jJJTV_TeIOq8s0wwd_GE=&xsec_source=pc_pgy",
    "nid": "6b00211b000000002a013add",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-028/v-1.mp4",
+    "media/notes/YT-202611-028/v-2.mp4"
+   ],
+   "vd": 158.0,
+   "video": {
+    "parts": 2,
+    "duration": 158.0
+   }
   },
   {
    "i": "YT-202611-029",
@@ -7340,11 +7538,7 @@
     "乐纯",
     "干噎酸奶糖葫芦",
     "朴朴超市",
-    "甜品",
-    "01:36",
-    "01:08",
-    "00:35",
-    "00:04"
+    "甜品"
    ],
    "pd": "2026-11-24",
    "ip": "",
@@ -7359,9 +7553,18 @@
    "v": {
     "duration": 136
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b051ba2000000002b034a28?source=webshare&xhsshare=pc_web&xsec_token=ABmNvvegnhZxwNuWly4vdd_kcdN6CZw1drEypDubOiru4=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b051ba2000000002b034a28?xsec_token=MB26PoNSggRYuPf6l6r7M2ws3Q93Pp6LqHy5wEEYZ6mUU=&xsec_source=pc_pgy",
    "nid": "6b051ba2000000002b034a28",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-029/v-1.mp4",
+    "media/notes/YT-202611-029/v-2.mp4"
+   ],
+   "vd": 136.0,
+   "video": {
+    "parts": 2,
+    "duration": 136.0
+   }
   },
   {
    "i": "YT-202611-030",
@@ -7394,9 +7597,19 @@
    "v": {
     "duration": 277
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b052c97000000002b03acf9?source=webshare&xhsshare=pc_web&xsec_token=ABmNvvegnhZxwNuWly4vdd_nXbpXJ8ElQ8RfKpGKjCJNc=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b052c97000000002b03acf9?xsec_token=MB26PoNSggRYuPf6l6r7M2wrESCdKpZNczEqMcwy7Cbwo=&xsec_source=pc_pgy",
    "nid": "6b052c97000000002b03acf9",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-030/v-1.mp4",
+    "media/notes/YT-202611-030/v-2.mp4",
+    "media/notes/YT-202611-030/v-3.mp4"
+   ],
+   "vd": 277.0,
+   "video": {
+    "parts": 3,
+    "duration": 277.0
+   }
   },
   {
    "i": "YT-202611-031",
@@ -7428,9 +7641,17 @@
    "v": {
     "duration": 88
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0579b500000000230113e9?source=webshare&xhsshare=pc_web&xsec_token=ABmNvvegnhZxwNuWly4vdd_jdxYzp03l04KpWvwnWnPmI=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0579b500000000230113e9?xsec_token=MB26PoNSggRYuPf6l6r7M2wtwUhiKWP3jLL5D54Shv4Jo=&xsec_source=pc_pgy",
    "nid": "6b0579b500000000230113e9",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-031/v-1.mp4"
+   ],
+   "vd": 88.0,
+   "video": {
+    "parts": 1,
+    "duration": 88.0
+   }
   },
   {
    "i": "YT-202611-032",
@@ -7501,9 +7722,17 @@
    "v": {
     "duration": 37
    },
-   "nu": "https://www.xiaohongshu.com/explore/6b06a020000000002b01139a?xsec_token=MB-LY8BK0tX2H7JijopZVzYCkqh-dQK2EftuDrXWyyaxM=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6b06a020000000002b01139a?xsec_token=MB-LY8BK0tX2H7JijopZVzYOQbq4xcb0arLtRzS855vKU=&xsec_source=pc_pgy",
    "nid": "6b06a020000000002b01139a",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-033/v-1.mp4"
+   ],
+   "vd": 37.0,
+   "video": {
+    "parts": 1,
+    "duration": 37.0
+   }
   },
   {
    "i": "YT-202611-034",
@@ -7577,9 +7806,17 @@
    "v": {
     "duration": 47
    },
-   "nu": "https://www.xiaohongshu.com/explore/6b06c2480000000025013d0e?xsec_token=MB-LY8BK0tX2H7JijopZVzYDF5nXwhyYCiwEhL1HKY_c4=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6b06c2480000000025013d0e?xsec_token=MB-LY8BK0tX2H7JijopZVzYCWjrzSXCj42qmChhaXf_e0=&xsec_source=pc_pgy",
    "nid": "6b06c2480000000025013d0e",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-035/v-1.mp4"
+   ],
+   "vd": 47.0,
+   "video": {
+    "parts": 1,
+    "duration": 47.0
+   }
   },
   {
    "i": "YT-202611-037",
@@ -7684,9 +7921,17 @@
    "v": {
     "duration": 70
    },
-   "nu": "https://www.xiaohongshu.com/explore/6b06c82a000000002b0249cb?xsec_token=ABHwJjDJOD6fu3p4jy72XHQT3Jtx8Wi4MXL8coywJV_Wc=&xsec_source=pc_user",
+   "nu": "https://www.xiaohongshu.com/explore/6b06c82a000000002b0249cb?xsec_token=MB-LY8BK0tX2H7JijopZVzYKdUzvcMkzYQluiEeBIjulI=&xsec_source=pc_pgy",
    "nid": "6b06c82a000000002b0249cb",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-040/v-1.mp4"
+   ],
+   "vd": 70.0,
+   "video": {
+    "parts": 1,
+    "duration": 70.0
+   }
   },
   {
    "i": "YT-202611-041",
@@ -7719,9 +7964,17 @@
    "v": {
     "duration": 83
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b07fdf1000000002b01ab30?source=webshare&xhsshare=pc_web&xsec_token=AB4UV4Lqy_2RqcsUQeJvBOvPlIiFFAYLyMUTDYDKZb2yQ=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b07fdf1000000002b01ab30?xsec_token=MBiCgjc_41UNnPgp5xb2TUYhPnJx2nK9Rym9K5DVNlXH8=&xsec_source=pc_pgy",
    "nid": "6b07fdf1000000002b01ab30",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-041/v-1.mp4"
+   ],
+   "vd": 83.0,
+   "video": {
+    "parts": 1,
+    "duration": 83.0
+   }
   },
   {
    "i": "YT-202611-042",
@@ -7754,9 +8007,17 @@
    "v": {
     "duration": 70
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b07c5ff000000002b01ced3?source=webshare&xhsshare=pc_web&xsec_token=AB4UV4Lqy_2RqcsUQeJvBOvKlP8skW7GBHvS1r9eB17nA=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b07c5ff000000002b01ced3?xsec_token=MBiCgjc_41UNnPgp5xb2TUYjCaJAoeORNXgL4wTiPc-xs=&xsec_source=pc_pgy",
    "nid": "6b07c5ff000000002b01ced3",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-042/v-1.mp4"
+   ],
+   "vd": 70.0,
+   "video": {
+    "parts": 1,
+    "duration": 70.0
+   }
   },
   {
    "i": "YT-202611-043",
@@ -7789,9 +8050,18 @@
    "v": {
     "duration": 132
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b07f576000000002a019142?source=webshare&xhsshare=pc_web&xsec_token=CBoeCkiX2uupIp6RjlxJCUQgUGpb93tl7YzB6uNxpGXBs=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b07f576000000002a019142?xsec_token=MBiCgjc_41UNnPgp5xb2TUYvLCMQ0d5KwUG-ept0sCric=&xsec_source=pc_pgy",
    "nid": "6b07f576000000002a019142",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-043/v-1.mp4",
+    "media/notes/YT-202611-043/v-2.mp4"
+   ],
+   "vd": 132.0,
+   "video": {
+    "parts": 2,
+    "duration": 132.0
+   }
   },
   {
    "i": "YT-202611-044",
@@ -7819,9 +8089,17 @@
    "v": {
     "duration": 66
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b08dca5000000001b01cbd0?source=webshare&xhsshare=pc_web&xsec_token=CBDUG-Yb92txLggc1XtL96rNFqAslv_R_3IPYVaeRfcIQ=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b08dca5000000001b01cbd0?xsec_token=MBMt7tqK4B0jZ-zEnDjkrbx0frHlfdhoqCWFt-Z8hE0EA=&xsec_source=pc_pgy",
    "nid": "6b08dca5000000001b01cbd0",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-044/v-1.mp4"
+   ],
+   "vd": 66.0,
+   "video": {
+    "parts": 1,
+    "duration": 66.0
+   }
   },
   {
    "i": "YT-202611-045",
@@ -7854,9 +8132,18 @@
    "v": {
     "duration": 124
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b08e9d9000000002303f2cb?source=webshare&xhsshare=pc_web&xsec_token=CB0htzMbxQuGO5ZhuGemqYZq1VGYeI29h2WY_IJpbDCtE=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b08e9d9000000002303f2cb?xsec_token=MBMt7tqK4B0jZ-zEnDjkrbx-d60r81h-zUQgX0XeSJiTc=&xsec_source=pc_pgy",
    "nid": "6b08e9d9000000002303f2cb",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-045/v-1.mp4",
+    "media/notes/YT-202611-045/v-2.mp4"
+   ],
+   "vd": 124.0,
+   "video": {
+    "parts": 2,
+    "duration": 124.0
+   }
   },
   {
    "i": "YT-202611-046",
@@ -7888,9 +8175,18 @@
    "v": {
     "duration": 117
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b095ccb0000000023010da4?source=webshare&xhsshare=pc_web&xsec_token=MBE0gULnDq3fcNWHiHuroVbqG5FMfMj70-b28DLeOhqtI=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b095ccb0000000023010da4?xsec_token=MBZtw9IDE-Z2U7LL5ASkZrSRp1TUYldw5dS2IQz4Hfvso=&xsec_source=pc_pgy",
    "nid": "6b095ccb0000000023010da4",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-046/v-1.mp4",
+    "media/notes/YT-202611-046/v-2.mp4"
+   ],
+   "vd": 117.0,
+   "video": {
+    "parts": 2,
+    "duration": 117.0
+   }
   },
   {
    "i": "YT-202611-047",
@@ -7922,9 +8218,18 @@
    "v": {
     "duration": 185
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b07dd48000000002b039ea0?source=webshare&xhsshare=pc_web&xsec_token=AB4UV4Lqy_2RqcsUQeJvBOvDlxSXaLNfQDchGq5D5Qrv4=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b07dd48000000002b039ea0?xsec_token=MBiCgjc_41UNnPgp5xb2TUYiA2PnjtLirHDszilymn96I=&xsec_source=pc_pgy",
    "nid": "6b07dd48000000002b039ea0",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-047/v-1.mp4",
+    "media/notes/YT-202611-047/v-2.mp4"
+   ],
+   "vd": 185.0,
+   "video": {
+    "parts": 2,
+    "duration": 185.0
+   }
   },
   {
    "i": "YT-202611-049",
@@ -7957,9 +8262,22 @@
    "v": {
     "duration": 599
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0a9020000000002b024a8d?source=webshare&xhsshare=pc_web&xsec_token=AB9WBSS9ZYGco242P2Cn54kx-WLtyqW4EhNY1r8oDKL1o=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0a9020000000002b024a8d?xsec_token=MB5eg0-8d5-0_LByvMkp_Xo7d0Obeb2F5u1lbZwrsqM0c=&xsec_source=pc_pgy",
    "nid": "6b0a9020000000002b024a8d",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-049/v-1.mp4",
+    "media/notes/YT-202611-049/v-2.mp4",
+    "media/notes/YT-202611-049/v-3.mp4",
+    "media/notes/YT-202611-049/v-4.mp4",
+    "media/notes/YT-202611-049/v-5.mp4",
+    "media/notes/YT-202611-049/v-6.mp4"
+   ],
+   "vd": 599.0,
+   "video": {
+    "parts": 6,
+    "duration": 599.0
+   }
   },
   {
    "i": "YT-202611-051",
@@ -7991,9 +8309,18 @@
    "v": {
     "duration": 172
    },
-   "nu": "https://www.xiaohongshu.com/explore/6b0bcc55000000002b030c1a?xsec_token=MBwc4UfX28hNr6JcffqoXIJzOO5a5K57BDG4Y_NlE2J7Y=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6b0bcc55000000002b030c1a?xsec_token=MBwc4UfX28hNr6JcffqoXIJ_H3u1N3ttjbVu8AJfMKydU=&xsec_source=pc_pgy",
    "nid": "6b0bcc55000000002b030c1a",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-051/v-1.mp4",
+    "media/notes/YT-202611-051/v-2.mp4"
+   ],
+   "vd": 172.0,
+   "video": {
+    "parts": 2,
+    "duration": 172.0
+   }
   },
   {
    "i": "YT-202611-052",
@@ -8024,9 +8351,19 @@
    "v": {
     "duration": 251
    },
-   "nu": "https://www.xiaohongshu.com/explore/6b0afc5000000000260246f1?xsec_token=MB5eg0-8d5-0_LByvMkp_Xo5B_Kbk6CxV2kQWsFBSKv3Y=&xsec_source=pc_pgy",
+   "nu": "https://www.xiaohongshu.com/explore/6b0afc5000000000260246f1?xsec_token=MB5eg0-8d5-0_LByvMkp_Xo1U9mD8d2ua6wD7JMYEZviY=&xsec_source=pc_pgy",
    "nid": "6b0afc5000000000260246f1",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-052/v-1.mp4",
+    "media/notes/YT-202611-052/v-2.mp4",
+    "media/notes/YT-202611-052/v-3.mp4"
+   ],
+   "vd": 251.0,
+   "video": {
+    "parts": 3,
+    "duration": 251.0
+   }
   },
   {
    "i": "YT-202611-053",
@@ -8035,21 +8372,7 @@
    "t": "网上很火的商用批发零食到底有多离谱？！",
    "m": "#00:17[时刻]#半熟芝士\n#00:52[时刻]#酸奶\n#01:31[时刻]#diy酸奶膏\n#02:33[时刻]#炒鸡大蟹柳\n#02:57[时刻]#土耳其烤肉#商用零食[话题]# #按斤称的零食[话题]# #干噎酸奶[话题]# #零食[话题]# #烤肉[话题]# #甜品[话题]# #蟹柳[话题]# #半熟芝士[话题]# #酸奶膏[话题]# #乐纯[话题]#",
    "tg": [
-    "商用零食",
-    "按斤称的零食",
-    "干噎酸奶",
-    "零食",
-    "烤肉",
-    "甜品",
-    "蟹柳",
-    "半熟芝士",
-    "酸奶膏",
-    "乐纯",
-    "00:17",
-    "00:52",
-    "01:31",
-    "02:33",
-    "02:57"
+    "土耳其烤肉"
    ],
    "pd": "2026-11-29",
    "ip": "",
@@ -8064,9 +8387,19 @@
    "v": {
     "duration": 235
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0bbab6000000002a01844b?source=webshare&xhsshare=pc_web&xsec_token=CBRLwv3eyj9aNZdaRgxnez3nZT8Y7OO5TkItcQCxJ1n_Y=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0bbab6000000002a01844b?xsec_token=MBwc4UfX28hNr6JcffqoXIJ1AckRXfISoFiBvBKPReRrs=&xsec_source=pc_pgy",
    "nid": "6b0bbab6000000002a01844b",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-053/v-1.mp4",
+    "media/notes/YT-202611-053/v-2.mp4",
+    "media/notes/YT-202611-053/v-3.mp4"
+   ],
+   "vd": 235.0,
+   "video": {
+    "parts": 3,
+    "duration": 235.0
+   }
   },
   {
    "i": "YT-202611-054",
@@ -8159,19 +8492,7 @@
     "美食测评howto",
     "朴朴甜品",
     "干噎酸奶",
-    "乐纯酸奶",
-    "04:58",
-    "04:40",
-    "04:21",
-    "04:03",
-    "03:42",
-    "03:08",
-    "02:42",
-    "02:15",
-    "01:39",
-    "01:18",
-    "00:46",
-    "00:22"
+    "乐纯酸奶"
    ],
    "pd": "2026-11-30",
    "ip": "福建",
@@ -8186,9 +8507,20 @@
    "v": {
     "duration": 318
    },
-   "nu": "https://www.xiaohongshu.com/discovery/item/6b0d66d0000000002a03befd?source=webshare&xhsshare=pc_web&xsec_token=ABmZdkCJ80wpwE2Io-I8WpoLNCM2eyeNRwykrdbgz_dEk=&xsec_source=pc_share",
+   "nu": "https://www.xiaohongshu.com/explore/6b0d66d0000000002a03befd?xsec_token=MBUARlLkICwoDYGYu_ptgiREfhtltlghmPQ6SCFF1BqsM=&xsec_source=pc_pgy",
    "nid": "6b0d66d0000000002a03befd",
-   "hasContent": true
+   "hasContent": true,
+   "vp": [
+    "media/notes/YT-202611-056/v-1.mp4",
+    "media/notes/YT-202611-056/v-2.mp4",
+    "media/notes/YT-202611-056/v-3.mp4",
+    "media/notes/YT-202611-056/v-4.mp4"
+   ],
+   "vd": 318.0,
+   "video": {
+    "parts": 4,
+    "duration": 318.0
+   }
   },
   {
    "i": "YT-202612-002",
