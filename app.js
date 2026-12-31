@@ -157,7 +157,7 @@
     return Object.keys(m);
   }
   function sanitizeState() {
-    var boards = ['all', 'brand', 'cut', 'video', 'normal', 'hot', 'content', 'fav'];
+    var boards = ['all', 'brand', 'cut', 'video', 'normal', 'content'];
     if (boards.indexOf(STATE.boardTab) < 0) STATE.boardTab = 'all';
     if (['sku', 'month', 'channel', 'direction'].indexOf(STATE.sideTab) < 0) STATE.sideTab = 'sku';
     if (['hot', 'new', 'dist'].indexOf(STATE.rankTab) < 0) STATE.rankTab = 'hot';
@@ -205,9 +205,7 @@
       else if (tab === 'cut') list = list.filter(function (a) { return a.scope === '切果NOW'; });
       else if (tab === 'video') list = list.filter(function (a) { return a._ctype === '视频'; });
       else if (tab === 'normal') list = list.filter(function (a) { return a._ctype === '图文'; });
-      else if (tab === 'hot') list = list.filter(function (a) { return a.hot === '是'; });
       else if (tab === 'content') list = list.filter(function (a) { return a._has; });
-      else if (tab === 'fav') list = list.filter(function (a) { return !!STATE.favs[a.id]; });
     }
     var def = SORT_DEF[sortKey || STATE.sort] || SORTS[0];
     if (def[0] === 'new') {
@@ -228,22 +226,14 @@
   function renderKPIs() {
     var host = $('kpis'); if (!host || !DATA) return;
     var base = baseRows();
-    var brand = base.filter(function (a) { return a.scope === '品牌市场'; }).length;
-    var cut = base.filter(function (a) { return a.scope === '切果NOW'; }).length;
-    var hotN = base.filter(function (a) { return a.hot === '是'; }).length;
-    var contentN = base.filter(function (a) { return a._has; }).length;
-    var creators = {};
-    base.forEach(function (a) {
-      if (a.creator) creators[a.creator] = 1;
-    });
+    var videoN = base.filter(function (a) { return a._ctype === '视频'; }).length;
+    var normalN = base.filter(function (a) { return a._ctype === '图文'; }).length;
+    var imgN = base.reduce(function (sum, a) { return sum + (a._imgs ? a._imgs.length : 0); }, 0);
     var clean = !filtersActive();
     var items = [
-      ['素材总数', fmt(base.length), '全库', 'all', true],
-      ['品牌市场', fmt(brand), '品牌投放', 'brand', true],
-      ['切果NOW', fmt(cut), '独立口径', 'cut', true],
-      ['爆文候选', fmt(hotN), '点赞≥2000或阅读≥5万', 'hot', true],
-      ['已采正文', fmt(contentN), contentN ? '含封面 / 正文 / 标签' : '待采集', 'content', true],
-      ['达人数', fmt(Object.keys(creators).length), '位', '', false]
+      ['视频笔记', fmt(videoN), '内容形式：视频', 'video', true],
+      ['图文笔记', fmt(normalN), '内容形式：图文', 'normal', true],
+      ['图片素材', fmt(imgN), '已入库图片', '', false]
     ];
     host.innerHTML = items.map(function (it) {
       var lab = it[0], val = it[1], sub = it[2], tab = it[3], click = it[4];
@@ -325,14 +315,12 @@
     host.classList.remove('is-empty');
     host.innerHTML = list.map(function (a) {
       var tags = (a._tags || []).filter(Boolean).slice(0, 3);
-      var fav = STATE.favs[a.id] ? ' on' : '';
       return '<article class="note' + (a._has ? '' : ' no-content') + '" data-id="' + esc(a.id) + '" tabindex="0">' +
         coverHtml(a) +
         '<div class="note-body"><div class="note-title">' + esc(a._title || '（无标题）') + '</div>' +
         '<div class="note-meta"><span class="avatar">' + esc(firstName(a.creator || (a._n && a._n.a))) + '</span>' +
         '<span class="note-author">' + esc(a.creator || (a._n && a._n.a) || '未知作者') + '</span>' +
-        '<span class="note-like"><svg viewBox="0 0 14 13" aria-hidden="true"><path d="M7 11.8S1.6 8.4 1.6 4.7A2.9 2.9 0 0 1 7 3a2.9 2.9 0 0 1 5.4 1.7C12.4 8.4 7 11.8 7 11.8z"/></svg>' + esc(fmt(a._like)) + '</span>' +
-        '<span class="favbtn' + fav + '" data-fav="' + esc(a.id) + '" data-tip="' + (fav ? '取消收藏' : '收藏') + '"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M1 1h8v10L5 8.5 1 11z"/></svg></span></div>' +
+        '<span class="note-like"><svg viewBox="0 0 14 13" aria-hidden="true"><path d="M7 11.8S1.6 8.4 1.6 4.7A2.9 2.9 0 0 1 7 3a2.9 2.9 0 0 1 5.4 1.7C12.4 8.4 7 11.8 7 11.8z"/></svg>' + esc(fmt(a._like)) + '</span></div>' +
         (tags.length ? '<div class="note-tags">' + tags.map(function (t) { return '<span class="ntag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
         '</div></article>';
     }).join('');
@@ -766,12 +754,6 @@
       copyText(cp.getAttribute('data-copy')).then(function () {
         toast(cp.getAttribute('data-copy-label') || '已复制');
       }, function () { toast('复制失败，请手动选择复制'); });
-      return;
-    }
-    var fav = e.target.closest('[data-fav]');
-    if (fav) {
-      e.preventDefault(); e.stopPropagation();
-      toggleFav(fav.getAttribute('data-fav'));
       return;
     }
     if (e.target.closest('a[href]')) return;

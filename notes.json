@@ -2,10 +2,10 @@
  "meta": {
   "generated": "2026-12-31",
   "source": "原平台笔记内容采集（公开笔记页/分享页）+ 资产库主表 + 蒲公英笔记详情补采",
-  "total": 239,
-  "withContent": 235,
-  "fallback": 4,
-  "images": 806,
+  "total": 236,
+  "withContent": 234,
+  "fallback": 2,
+  "images": 802,
   "videos": 116,
   "linkUpdated": "2026-12-31",
   "mediaBackfilled": "2026-12-31"
@@ -1317,26 +1317,6 @@
     "parts": 1,
     "duration": 63.0
    }
-  },
-  {
-   "i": "YT-202606-032",
-   "platform": "小红书",
-   "ty": "视频",
-   "t": "治愈系生活vlog，运动后吃干噎酸奶轻负担零食",
-   "m": "",
-   "tg": [],
-   "pd": "2026-06-30",
-   "ip": "",
-   "a": "Piko",
-   "l": 32,
-   "c": 1,
-   "cm": 1,
-   "sh": 34,
-   "imgs": [],
-   "v": null,
-   "nu": "https://www.xiaohongshu.com/explore/6a43a8010000000007027646?xsec_token=MB3rSe2_5FNIsagKauRxi6lHQk6RAGqCYlqqSKU_-ftKM=&xsec_source=pc_pgy",
-   "nid": "",
-   "hasContent": false
   },
   {
    "i": "YT-202606-033",
@@ -3731,35 +3711,6 @@
    "linkUpdatedAt": "2026-12-30"
   },
   {
-   "i": "YT-202608-032",
-   "platform": "小红书",
-   "ty": "图文",
-   "t": "笑晕！小象超市偷偷玩梗小s芭比台词",
-   "m": "小象超市文案杀疯了\n谁还记得芭比要去当兵这段，小s的兵偷偷入职小象超市belike\n\t\n#小象超市[话题]# #我爱逛超市[话题]# #小s[话题]#",
-   "tg": [
-    "小象超市",
-    "我爱逛超市",
-    "小s"
-   ],
-   "pd": "2026-08-12",
-   "ip": "",
-   "a": "不知名小美日记",
-   "l": 0,
-   "c": 0,
-   "cm": 0,
-   "sh": 0,
-   "imgs": [
-    "media/notes/YT-202608-032/01.jpg",
-    "media/notes/YT-202608-032/02.jpg",
-    "media/notes/YT-202608-032/03.jpg",
-    "media/notes/YT-202608-032/04.jpg"
-   ],
-   "nu": "https://www.xiaohongshu.com/explore/6a7c93e10000000008012c3d?xsec_token=MBgw9aMcBAxoYI-gbmVFIyxaDYNdRbmyCS8Mx0cYKgwXg=&xsec_source=pc_pgy",
-   "nid": "6a7c93e10000000008012c3d",
-   "hasContent": true,
-   "linkUpdatedAt": "2026-12-31"
-  },
-  {
    "i": "YT-202608-033",
    "platform": "小红书",
    "ty": "视频",
@@ -4580,26 +4531,6 @@
     "parts": 2,
     "duration": 196.0
    }
-  },
-  {
-   "i": "YT-202609-012",
-   "platform": "小红书",
-   "ty": "图文",
-   "t": "",
-   "m": "",
-   "tg": [],
-   "pd": "2026-09-22",
-   "ip": "",
-   "a": "鸡腿🍯",
-   "l": 5,
-   "c": 3,
-   "cm": 6,
-   "sh": 14,
-   "imgs": [],
-   "v": null,
-   "nu": "https://www.xiaohongshu.com/discovery/item/6aabca58000000001202409a?source=webshare&xhsshare=pc_web&xsec_token=ABDyMaFQL7B5iDzEPrckZrN5znEuWCtrTqhOg5CRrv6c4=&xsec_source=pc_share",
-   "nid": "",
-   "hasContent": false
   },
   {
    "i": "YT-202609-013",
