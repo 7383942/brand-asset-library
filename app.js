@@ -47,7 +47,7 @@
   };
 
   var LS_KEY = 'ytal-v03-state';
-  var DATA = null, ROWS = [], ROW_BY_ID = {}, sourceOpen = true;
+  var DATA = null, ROWS = [], ROW_BY_ID = {}, AI_DATA = { items: [], meta: { categories: [] } }, sourceOpen = true;
   var STATE = {
     q: '', type: '', sku: '', month: '', channel: '', direction: '',
     boardTab: 'all', dir: 'source-published', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
@@ -113,8 +113,14 @@
     showLoading();
     fetchJSON('data.json').then(function (data) {
       DATA = data;
-      return fetchJSON('notes.json').catch(function () { return { notes: [] }; });
-    }).then(function (notesDoc) {
+      return Promise.all([
+        fetchJSON('notes.json').catch(function () { return { notes: [] }; }),
+        fetchJSON('ai_collection.json').catch(function () { return { items: [], meta: { categories: [] } }; })
+      ]);
+    }).then(function (bundle) {
+      var notesDoc = bundle[0], aiDoc = bundle[1];
+      AI_DATA = (aiDoc && Array.isArray(aiDoc.items)) ? aiDoc : { items: [], meta: { categories: [] } };
+      if (!AI_DATA.meta) AI_DATA.meta = { categories: [] };
       var notesMap = {};
       ((notesDoc && notesDoc.notes) || []).forEach(function (n) { if (n && n.i) notesMap[n.i] = n; });
       if (!DATA || !DATA.rows || !DATA.meta) throw new Error('数据格式错误');
@@ -245,10 +251,11 @@
   /* ---------------- render: KPI ---------------- */
   function renderKPIs() {
     var host = $('kpis'); if (!host || !DATA) return;
-    var base = baseRows();
+    var isAI = STATE.dir === 'source-ai';
+    var base = isAI ? [] : baseRows();
     var videoN = base.filter(function (a) { return a._ctype === '视频'; }).length;
     var normalN = base.filter(function (a) { return a._ctype === '图文'; }).length;
-    var imgN = base.reduce(function (sum, a) { return sum + (a._imgs ? a._imgs.length : 0); }, 0);
+    var imgN = isAI ? (AI_DATA.items || []).length : base.reduce(function (sum, a) { return sum + (a._imgs ? a._imgs.length : 0); }, 0);
     var clean = !filtersActive();
     var items = [
       ['视频笔记', fmt(videoN), '内容形式：视频', 'video', false],
@@ -263,7 +270,10 @@
     var sc = $('kpiScope');
     if (sc) {
       var dm = dirMeta();
-      if (STATE.dir === 'source-ai' || STATE.dir === 'pending') {
+      if (STATE.dir === 'source-ai') {
+        sc.textContent = 'AI 全网搜集 · ' + fmt(imgN) + ' 张图';
+        sc.onclick = null; sc.style.cursor = 'default';
+      } else if (STATE.dir === 'pending') {
         sc.textContent = dm.name + ' · 暂无数据';
         sc.onclick = null; sc.style.cursor = 'default';
       } else {
@@ -281,7 +291,7 @@
     var ds = $('dirScope'); if (ds) ds.textContent = dm.name;
     function itemHtml(d, cls) {
       var on = STATE.dir === d.id;
-      var ct = (d.id === 'published' || d.id === 'data' || d.id === 'source-published') ? fmt(d.count) + (d.id === 'source-published' ? ' 张图' : ' 条') : '—';
+      var ct = (d.id === 'source-ai') ? fmt((AI_DATA.items || []).length) + ' 张图' : ((d.id === 'published' || d.id === 'data' || d.id === 'source-published') ? fmt(d.count) + (d.id === 'source-published' ? ' 张图' : ' 条') : '—');
       return '<div class="dir-item' + (cls ? ' ' + cls : '') + (on ? ' on' : '') + '"' + (d.toggle ? ' data-dir-toggle="' + d.toggle + '"' : ' data-dir="' + d.id + '"') + '>' +
         '<div class="dir-top"><span class="dir-name">' + esc(d.name) + '</span><span class="dir-ct">' + ct + '</span></div>' +
         '<div class="dir-sub">' + esc(d.sub) + '</div></div>';
@@ -291,7 +301,7 @@
     if (sourceOpen) {
       html += '<div class="dir-children">' +
         itemHtml({ id: 'source-published', name: '博主已发布内容', sub: '已发布博主原始素材', count: ROWS.reduce(function (n, a) { return n + ((a._imgs || []).length || 0); }, 0) }, 'child') +
-        itemHtml({ id: 'source-ai', name: 'AI 全网搜集', sub: '待接入', count: 0 }, 'child') +
+        itemHtml({ id: 'source-ai', name: 'AI 全网搜集', sub: 'LC-8498 · 已分类素材', count: 0 }, 'child') +
         '</div>';
     }
     html += '</div>';
@@ -412,6 +422,59 @@
       '<div class="gcap"><b>' + esc(a._title || '（无标题）') + '</b><span>' + esc(a.creator || (a._n && a._n.a) || '未知作者') + (a.date ? ' · ' + esc(a.date) : '') + '</span></div>' +
       '</article>';
   }
+  function aiTile(it) {
+    var badges = '<span class="gbadge">' + esc(it.sourceLabel || '') + ' · ' + esc(it.author || '') + '</span>' +
+      '<span class="gbadge r">img' + String(it.imgIndex != null ? it.imgIndex : 0).padStart(2, '0') + '</span>';
+    return '<article class="gtile ai-tile" data-ai="' + esc(it.id) + '" tabindex="0" title="' + esc(it.noteTitle || '') + '">' +
+      '<div class="gimg" style="background:#f1f1f1"><img src="' + esc(it.image || '') + '" alt="" loading="lazy"><div class="gbadges">' + badges + '</div></div>' +
+      '<div class="gcap"><b>' + esc(it.noteTitle || '') + '</b><span>' + esc(it.topic || '') + (it.noteDate ? ' · ' + esc(it.noteDate) : '') + '</span></div></article>';
+  }
+  function renderAIGallery() {
+    var host = $('feed'); if (!host) return;
+    var fc = $('feedCount');
+    var items = AI_DATA.items || [];
+    if (!items.length) {
+      host.className = 'feed ai-gallery'; host.classList.add('is-empty');
+      if (fc) fc.textContent = '0 张图';
+      host.innerHTML = '<div class="lc-state"><div class="t">AI 全网搜集暂无素材</div><div class="d">暂未加载到 LC-8498 的素材数据。</div></div>';
+      return;
+    }
+    var meta = AI_DATA.meta || {};
+    var cats = meta.categories || [];
+    var html = '<div class="ai-top"><div class="ai-top-t">来源：' + esc(meta.source || 'LC-8498') + ' · ' + esc(meta.sourceTitle || '') + '</div>' +
+      '<div class="ai-top-s">' + esc(meta.note || '') + ' · 共 ' + fmt(items.length) + ' 张图</div></div>';
+    cats.forEach(function (c) {
+      var list = items.filter(function (x) { return x.categoryId === c.id; });
+      html += '<section class="ai-section"><div class="ai-cat"><span class="ai-cat-n">' + esc(c.name) + '</span><span class="ai-cat-ct">' + fmt(list.length) + ' 张</span></div>';
+      if (!list.length) html += '<div class="ai-empty">' + esc(c.note || '本轮暂无该类素材') + '</div>';
+      else html += '<div class="ai-grid">' + list.map(function (it) { return aiTile(it); }).join('') + '</div>';
+      html += '</section>';
+    });
+    host.className = 'feed ai-gallery';
+    host.classList.remove('is-empty');
+    host.innerHTML = html;
+    if (fc) fc.textContent = fmt(items.length) + ' 张图';
+  }
+  function openAIModal(id) {
+    var it = (AI_DATA.items || []).filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    var modal = $('aiModal'); if (!modal) return;
+    var img = $('aiModalImg'); if (img) { img.src = it.image || ''; img.alt = it.noteTitle || ''; }
+    var k = $('aiModalKicker'); if (k) k.textContent = 'LC-8498 · AI 全网搜集 · ' + (it.category || '');
+    var t = $('aiModalTitle'); if (t) t.textContent = it.noteTitle || '（无标题）';
+    var m = $('aiModalMeta');
+    if (m) m.innerHTML = '<span>' + esc(it.sourceLabel || '') + ' · ' + esc(it.author || '') + ' · img' + String(it.imgIndex != null ? it.imgIndex : 0).padStart(2, '0') + '</span>' +
+      '<span>' + esc(it.noteDate || '') + '</span><span>点赞 ' + esc(it.likes || '—') + ' · 收藏 ' + esc(it.saves || '—') + '</span>' +
+      (it.topic ? '<span>选题：' + esc(it.topic) + '</span>' : '');
+    var n = $('aiModalNote');
+    if (n) n.innerHTML = '<span class="ai-note-label">原笔记链接</span><code>' + esc(it.noteUrl || '') + '</code>';
+    modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
+  }
+  function closeAIModal() {
+    var modal = $('aiModal'); if (!modal) return;
+    modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true');
+    var img = $('aiModalImg'); if (img) img.src = '';
+  }
   function renderFeed() {
     var host = $('feed'); if (!host || !DATA) return;
     var isData = STATE.dir === 'data';
@@ -421,6 +484,9 @@
     if (sortWrap) sortWrap.style.display = isData ? 'none' : '';
     if (btitle) btitle.textContent = boardTitleOf();
     if (isData) { renderDataTable(); return; }
+    var isAI = STATE.dir === 'source-ai';
+    if (sortWrap) sortWrap.style.display = isAI ? 'none' : '';
+    if (isAI) { renderAIGallery(); return; }
     var list = boardRows();
     var isImages = STATE.dir === 'source-published';
     var fc = $('feedCount');
@@ -943,6 +1009,10 @@
     if (bt) { STATE.boardTab = bt.dataset.t; saveState(); closeAllPops(); renderAll(); return; }
     var rt = e.target.closest('#rankTabs .lc-tab');
     if (rt) { STATE.rankTab = rt.dataset.t; saveState(); closeAllPops(); renderAll(); return; }
+    if (e.target.closest('#aiClose')) { closeAIModal(); return; }
+    if (e.target.closest('#aiModal [data-ai-close]')) { closeAIModal(); return; }
+    var ait = e.target.closest('#feed .gtile[data-ai]');
+    if (ait) { openAIModal(ait.getAttribute('data-ai')); return; }
     var dtr = e.target.closest('#dataTableWrap tbody tr[data-id]');
     if (dtr) { openDetail(dtr.dataset.id, true); return; }
     var note = e.target.closest('#feed .note, #feed .gtile');
@@ -986,8 +1056,10 @@
   }, false);
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeAllPops(); if (STATE.selected) closeDetail(); }
+    if (e.key === 'Escape') { closeAIModal(); closeAllPops(); if (STATE.selected) closeDetail(); }
     if (e.key === 'Enter' && e.target && e.target.closest) {
+      var ait = e.target.closest('#feed .gtile[data-ai]');
+      if (ait) { openAIModal(ait.getAttribute('data-ai')); return; }
       var note = e.target.closest('#feed .note, #feed .gtile');
       if (note) openDetail(note.dataset.id, true);
     }

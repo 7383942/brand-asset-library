@@ -77,6 +77,21 @@
   <div class="dbody lc-scroll" id="dBody"></div>
 </div>
 
+
+<div id="aiModal" aria-hidden="true">
+  <div class="ai-mask" data-ai-close></div>
+  <div class="ai-dialog" role="dialog" aria-modal="true" aria-label="AI 素材预览">
+    <button class="ai-x" id="aiClose" type="button" aria-label="关闭">×</button>
+    <div class="ai-photo"><img id="aiModalImg" alt=""></div>
+    <div class="ai-info">
+      <div class="ai-kicker" id="aiModalKicker"></div>
+      <h3 id="aiModalTitle"></h3>
+      <div class="ai-meta" id="aiModalMeta"></div>
+      <div class="ai-note" id="aiModalNote"></div>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
