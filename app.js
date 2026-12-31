@@ -50,7 +50,7 @@
   var DATA = null, ROWS = [], ROW_BY_ID = {}, sourceOpen = true;
   var STATE = {
     q: '', type: '', sku: '', month: '', channel: '', direction: '',
-    boardTab: 'all', dir: 'published', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
+    boardTab: 'all', dir: 'source-published', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
   };
 
   var SORTS = [
@@ -159,7 +159,7 @@
   function sanitizeState() {
     var boards = ['all', 'brand', 'cut', 'video', 'normal', 'content'];
     if (boards.indexOf(STATE.boardTab) < 0) STATE.boardTab = 'all';
-    if (['published', 'data', 'source-published', 'source-ai', 'pending'].indexOf(STATE.dir) < 0) STATE.dir = 'published';
+    if (['data', 'source-published', 'source-ai', 'pending'].indexOf(STATE.dir) < 0) STATE.dir = 'source-published';
     STATE.boardTab = 'all';
     if (['sku', 'month', 'channel', 'direction'].indexOf(STATE.sideTab) < 0) STATE.sideTab = 'sku';
     if (['hot', 'new', 'dist', 'filter'].indexOf(STATE.rankTab) < 0) STATE.rankTab = 'hot';
@@ -192,7 +192,7 @@
       (n.tg || []).join(' '), a._ctype].join(' ').toLowerCase();
   }
   function activeRows() {
-    if (STATE.dir === 'published' || STATE.dir === 'data' || STATE.dir === 'source-published') return ROWS;
+    if (STATE.dir === 'data' || STATE.dir === 'source-published') return ROWS;
     return [];
   }
   function dirMeta() {
@@ -200,14 +200,14 @@
     if (STATE.dir === 'source-published') return { name: '博主已发布内容', sub: '源素材', empty: '该目录内容尚未接入' };
     if (STATE.dir === 'source-ai') return { name: 'AI 全网搜集', sub: '源素材', empty: '该目录内容尚未接入' };
     if (STATE.dir === 'pending') return { name: '待发布成片', sub: '待接入', empty: '该目录内容尚未接入' };
-    return { name: '已发布博主内容', sub: '已发布笔记素材库', empty: '' };
+    return { name: '博主已发布内容', sub: '源素材', empty: '' };
   }
   function boardTitleOf() {
     if (STATE.dir === 'data') return '用推已发布内容数据';
     if (STATE.dir === 'source-published') return '源素材 · 博主已发布内容';
     if (STATE.dir === 'source-ai') return '源素材 · AI 全网搜集';
     if (STATE.dir === 'pending') return '待发布成片';
-    return '已发布博主内容';
+    return '源素材 · 博主已发布内容';
   }
   function baseRows(exclude) {
     var q = STATE.q.trim().toLowerCase();
@@ -287,8 +287,6 @@
         '<div class="dir-sub">' + esc(d.sub) + '</div></div>';
     }
     var html = '';
-    html += itemHtml({ id: 'published', name: '已发布博主内容', sub: '已发布笔记素材库', count: ROWS.length });
-    html += itemHtml({ id: 'data', name: '用推已发布内容数据', sub: '每条笔记的投放数据表', count: ROWS.length });
     html += '<div class="dir-group">' + itemHtml({ id: 'source', name: '源素材', sub: '博主已发布内容 / AI 全网搜集', count: 0, toggle: 'source' }, 'dir-parent' + (sourceOpen ? ' open' : ''));
     if (sourceOpen) {
       html += '<div class="dir-children">' +
@@ -298,6 +296,7 @@
     }
     html += '</div>';
     html += itemHtml({ id: 'pending', name: '待发布成片', sub: '待接入', count: 0 });
+    html += itemHtml({ id: 'data', name: '用推已发布内容数据', sub: '每条笔记的投放数据表', count: ROWS.length });
     host.innerHTML = html;
     host.classList.remove('is-empty');
   }
@@ -431,7 +430,7 @@
       if (STATE.dir === 'source-ai' || STATE.dir === 'pending') {
         var dm = dirMeta();
         if (fc) fc.textContent = '0 条';
-        host.innerHTML = '<div class="lc-state" style="grid-column:1/-1"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '；当前仅“已发布博主内容”有 ' + fmt(ROWS.length) + ' 条素材。</div><div class="x" id="dirBack">查看已发布博主内容</div></div>';
+        host.innerHTML = '<div class="lc-state" style="grid-column:1/-1"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '；当前仅“博主已发布内容”有 ' + fmt(ROWS.length) + ' 条素材。</div><div class="x" id="dirBack">查看博主已发布内容</div></div>';
       } else {
         if (fc) fc.textContent = '0 条';
         host.innerHTML = '<div class="lc-state" style="grid-column:1/-1"><div class="t">当前筛选下没有素材</div><div class="d">已入库 ' + fmt(activeRows().length) + ' 条素材中，同时满足当前筛选条件的是 0 条；这不代表数据缺失。</div><div class="x" id="clearBtn">清除筛选</div></div>';
@@ -474,7 +473,7 @@
     if (STATE.dir === 'source' || STATE.dir === 'pending') {
       var dm = dirMeta();
       box.classList.add('is-empty');
-      box.innerHTML = '<div class="lc-state"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '。</div><div class="x" id="dirBackRank">查看已发布博主内容</div></div>';
+      box.innerHTML = '<div class="lc-state"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '。</div><div class="x" id="dirBackRank">查看博主已发布内容</div></div>';
       return;
     }
     if (STATE.rankTab === 'dist') {
@@ -929,7 +928,7 @@
       return;
     }
     if (e.target.closest('#dirBack') || e.target.closest('#dirBackRank')) {
-      STATE.dir = 'published'; saveState(); closeAllPops(); renderAll();
+      STATE.dir = 'source-published'; saveState(); closeAllPops(); renderAll();
       return;
     }
     var srow = e.target.closest('#sideList .srow[data-k]');
