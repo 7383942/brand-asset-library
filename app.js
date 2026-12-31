@@ -480,7 +480,7 @@
       '<span>' + esc(it.noteDate || '') + '</span><span>点赞 ' + esc(it.likes || '—') + ' · 收藏 ' + esc(it.saves || '—') + '</span>' +
       (it.topic ? '<span>选题：' + esc(it.topic) + '</span>' : '');
     var n = $('aiModalNote');
-    if (n) n.innerHTML = '<span class="ai-note-label">原笔记链接</span><code>' + esc(it.noteUrl || '') + '</code>';
+    if (n) n.innerHTML = '<span class="ai-note-label">原笔记链接</span>' + (it.noteUrl ? '<a class="case-url" href="' + esc(it.noteUrl) + '" target="_blank" rel="noopener noreferrer">打开小红书笔记 ↗</a><code>' + esc(it.noteUrl) + '</code>' : '<span>—</span>');
     modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
   }
   function closeAIModal() {
@@ -506,18 +506,19 @@
     var all = CASE_DATA.items || [];
     var list = caseRows();
     if (fc) fc.textContent = fmt(list.length) + (list.length !== all.length ? ' / ' + fmt(all.length) : '') + ' 条';
-    if (meta) meta.textContent = '来源：LC-8498 · 高赞笔记 ' + fmt(all.length) + ' 条 · 点击行查看完整信息';
+    if (meta) meta.textContent = '来源：LC-8498 · 高赞笔记 ' + fmt(all.length) + ' 条 · 点击行直接跳转小红书，点“详情”看完整信息';
     if (!list.length) {
-      table.innerHTML = '<tbody><tr><td colspan="14"><div class="lc-state"><div class="t">当前筛选下没有案例笔记</div><div class="d">调整搜索词或类型筛选后再查看。</div><div class="x" id="caseClear">清除筛选</div></div></td></tr></tbody>';
+      table.innerHTML = '<tbody><tr><td colspan="15"><div class="lc-state"><div class="t">当前筛选下没有案例笔记</div><div class="d">调整搜索词或类型筛选后再查看。</div><div class="x" id="caseClear">清除筛选</div></div></td></tr></tbody>';
       var cc = $('caseClear'); if (cc) cc.onclick = clearFilters;
       return;
     }
-    var head = '<thead><tr><th>序号</th><th>博主</th><th>标题</th><th>形式</th><th>发布日期</th><th class="num">点赞</th><th class="num">收藏</th><th class="num">评论</th><th class="num">转发</th><th>商业化</th><th>关联度</th><th>可做</th><th>选题方向</th><th>标签</th></tr></thead>';
+    var head = '<thead><tr><th>序号</th><th>博主</th><th>标题</th><th>形式</th><th>发布日期</th><th class="num">点赞</th><th class="num">收藏</th><th class="num">评论</th><th class="num">转发</th><th>商业化</th><th>关联度</th><th>可做</th><th>选题方向</th><th>标签</th><th>操作</th></tr></thead>';
     var body = list.map(function (a) {
-      return '<tr data-case="' + esc(a.id) + '">' +
+      var url = a.url || '';
+      return '<tr data-case="' + esc(a.id) + '" data-url="' + esc(url) + '">' +
         '<td class="seq">' + String(a.seq || 0).padStart(3, '0') + '</td>' +
         '<td class="author" title="' + esc(a.author) + '">' + esc(a.author || '—') + '</td>' +
-        '<td class="ctitle" title="' + esc(a.title) + '">' + esc(a.title || '—') + '</td>' +
+        '<td class="ctitle" title="' + esc(a.title) + '">' + (url ? '<a class="case-title-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title || '—') + '</a>' : esc(a.title || '—')) + '</td>' +
         '<td>' + esc(a.contentType || '—') + '</td>' +
         '<td class="mono">' + esc(a.date || '—') + '</td>' +
         '<td class="num">' + esc(a.likes || '—') + '</td>' +
@@ -528,7 +529,8 @@
         '<td>' + esc(a.relevance || '—') + '</td>' +
         '<td>' + esc(a.usable || '—') + '</td>' +
         '<td class="topic" title="' + esc(a.topicMain) + '">' + esc(a.topicMain || '—') + '</td>' +
-        '<td class="tags" title="' + esc(a.tags) + '">' + esc(a.tags || '—') + '</td></tr>';
+        '<td class="tags" title="' + esc(a.tags) + '">' + esc(a.tags || '—') + '</td>' +
+        '<td class="act">' + (url ? '<a class="case-open" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">小红书 ↗</a>' : '—') + '<button class="case-detail-btn" type="button" data-case-detail="' + esc(a.id) + '">详情</button></td></tr>';
     }).join('');
     table.innerHTML = head + '<tbody>' + body + '</tbody>';
   }
@@ -544,8 +546,9 @@
       '<span>商业化：' + esc(a.commercial || '—') + '</span><span>关联度：' + esc(a.relevance || '—') + '</span><span>可做素材：' + esc(a.usable || '—') + '</span>';
     var body = $('caseBody');
     if (body) {
+      var linkHtml = a.url ? '<a class="case-url" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">打开小红书笔记 ↗</a><code>' + esc(a.url) + '</code>' : '—';
       var rows = [
-        ['内容链接', '<code>' + esc(a.url || '—') + '</code>'],
+        ['内容链接', linkHtml],
         ['选题方向（主）', esc(a.topicMain || '—')],
         ['次要方向', esc(a.topicMinor || '—')],
         ['命中搜索词', esc(a.searchWords || '—')],
@@ -1106,8 +1109,15 @@
     if (e.target.closest('#aiModal [data-ai-close]')) { closeAIModal(); return; }
     if (e.target.closest('#caseClose')) { closeCaseModal(); return; }
     if (e.target.closest('#caseModal [data-case-close]')) { closeCaseModal(); return; }
+    var cdb = e.target.closest('#caseTableWrap .case-detail-btn');
+    if (cdb) { openCaseModal(cdb.getAttribute('data-case-detail')); return; }
     var ctr = e.target.closest('#caseTableWrap tbody tr[data-case]');
-    if (ctr) { openCaseModal(ctr.getAttribute('data-case')); return; }
+    if (ctr) {
+      if (e.target.closest('a')) return;
+      var curl = ctr.getAttribute('data-url');
+      if (curl) window.open(curl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     var af = e.target.closest('#feed .ai-filter[data-ai-cat]');
     if (af) { aiCat = af.getAttribute('data-ai-cat') || 'all'; renderAIGallery(); return; }
     var ait = e.target.closest('#feed .gtile[data-ai]');
