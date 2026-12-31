@@ -61,6 +61,22 @@ body{-webkit-font-smoothing:antialiased}
 .srow.h{height:20px;flex:0 0 20px;border-bottom:1px solid var(--lc-line);cursor:default;color:var(--lc-ink-4);font-size:9px;letter-spacing:.04em}
 .srow.h:hover{background:transparent}
 
+
+/* directory navigation + moved filter tab */
+.dir-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.dir-item{border:1px solid var(--lc-line);border-radius:8px;padding:11px 12px;background:#fff;cursor:pointer;transition:border-color .12s,background .12s}
+.dir-item:hover{background:var(--lc-hover);border-color:var(--lc-line-strong)}
+.dir-item.on{border-color:var(--xhs-red);background:#fff7f8}
+.dir-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dir-name{font-size:12px;font-weight:600;color:var(--lc-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-ct{font-size:10px;color:var(--lc-ink-3);white-space:nowrap}
+.dir-item.on .dir-ct{color:var(--xhs-red)}
+.dir-sub{font-size:9px;color:var(--lc-ink-4);margin-top:4px;line-height:1.3}
+.filter-pane{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 -10px -8px}
+.filter-tabs{padding:0 10px 6px;gap:8px;margin-left:0 !important;flex-wrap:wrap;flex:0 0 auto}
+.filter-tabs .lc-tab{min-width:30px;font-size:10.5px}
+.filter-pane .slist{padding:0 10px 8px}
+
 /* KPI */
 .kpis{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--lc-line);border:0;margin:0 -10px -8px;border-radius:0 0 var(--lc-radius) var(--lc-radius);overflow:hidden}
 .kpi{background:#fff;padding:7px 9px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;cursor:pointer}
@@ -77,8 +93,8 @@ body{-webkit-font-smoothing:antialiased}
 /* content board / XHS feed */
 .board-tabs{margin-left:8px;gap:8px}
 .board-tabs .lc-tab{min-width:36px}
-#rankCard .lc-tabs{gap:8px;margin-left:8px}
-#rankCard .lc-tab{min-width:34px}
+#rankCard .lc-tabs{gap:6px;margin-left:6px}
+#rankCard .lc-tab{min-width:30px}
 .board-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .count-lbl{font-size:9px;color:var(--lc-ink-4);white-space:nowrap}
 .sort-wrap{position:relative}

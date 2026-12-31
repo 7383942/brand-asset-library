@@ -50,7 +50,7 @@
   var DATA = null, ROWS = [], ROW_BY_ID = {};
   var STATE = {
     q: '', type: '', sku: '', month: '', channel: '', direction: '',
-    boardTab: 'all', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
+    boardTab: 'all', dir: 'published', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
   };
 
   var SORTS = [
@@ -67,7 +67,7 @@
     try {
       localStorage.setItem(LS_KEY, JSON.stringify({
         q: STATE.q, type: STATE.type, sku: STATE.sku, month: STATE.month, channel: STATE.channel,
-        direction: STATE.direction, boardTab: STATE.boardTab, sideTab: STATE.sideTab,
+        direction: STATE.direction, boardTab: STATE.boardTab, dir: STATE.dir, sideTab: STATE.sideTab,
         rankTab: STATE.rankTab, sort: STATE.sort, favs: STATE.favs
       }));
     } catch (e) {}
@@ -76,7 +76,7 @@
     try {
       var s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
       if (!s || typeof s !== 'object') return;
-      ['q', 'type', 'sku', 'month', 'channel', 'direction', 'boardTab', 'sideTab', 'rankTab', 'sort'].forEach(function (k) {
+      ['q', 'type', 'sku', 'month', 'channel', 'direction', 'boardTab', 'dir', 'sideTab', 'rankTab', 'sort'].forEach(function (k) {
         if (typeof s[k] === 'string') STATE[k] = s[k];
       });
       if (s.favs && typeof s.favs === 'object') STATE.favs = s.favs;
@@ -93,7 +93,7 @@
   }
   function showLoading() {
     var sk = '<div class="lc-skel">' + new Array(8).join('<i></i>') + '</div>';
-    ['sideList', 'feed', 'rankList'].forEach(function (id) {
+    ['dirList', 'sideList', 'feed', 'rankList'].forEach(function (id) {
       var el = $(id); if (el) el.innerHTML = sk;
     });
     var k = $('kpis');
@@ -102,7 +102,7 @@
   }
   function showError(msg) {
     var html = '<div class="lc-state err"><div class="t">资产数据加载失败</div><div class="d">' + esc(msg || '网络错误') + '；其他功能不受影响，可稍后重试。</div><div class="x" id="retryBtn">重试</div></div>';
-    ['sideList', 'feed', 'rankList'].forEach(function (id) {
+    ['dirList', 'sideList', 'feed', 'rankList'].forEach(function (id) {
       var el = $(id); if (el) { el.classList.add('is-empty'); el.innerHTML = html; }
     });
     var k = $('kpis'); if (k) k.innerHTML = html;
@@ -159,8 +159,9 @@
   function sanitizeState() {
     var boards = ['all', 'brand', 'cut', 'video', 'normal', 'content'];
     if (boards.indexOf(STATE.boardTab) < 0) STATE.boardTab = 'all';
+    if (['published', 'source', 'pending'].indexOf(STATE.dir) < 0) STATE.dir = 'published';
     if (['sku', 'month', 'channel', 'direction'].indexOf(STATE.sideTab) < 0) STATE.sideTab = 'sku';
-    if (['hot', 'new', 'dist'].indexOf(STATE.rankTab) < 0) STATE.rankTab = 'hot';
+    if (['hot', 'new', 'dist', 'filter'].indexOf(STATE.rankTab) < 0) STATE.rankTab = 'hot';
     if (!SORT_DEF[STATE.sort]) STATE.sort = 'hot';
     if (['', '视频', '图文'].indexOf(STATE.type) < 0) STATE.type = '';
     if (STATE.sku && uniqVals('sku').indexOf(STATE.sku) < 0) STATE.sku = '';
@@ -189,9 +190,18 @@
     return [a._title, n.m, a.creator, a.product, a.sku, a.direction, a.channel, a.platform, a.id,
       (n.tg || []).join(' '), a._ctype].join(' ').toLowerCase();
   }
+  function activeRows() {
+    if (STATE.dir !== 'published') return [];
+    return ROWS;
+  }
+  function dirMeta() {
+    if (STATE.dir === 'source') return { name: '源素材', sub: '待接入', empty: '该目录内容尚未接入' };
+    if (STATE.dir === 'pending') return { name: '待发布成片', sub: '待接入', empty: '该目录内容尚未接入' };
+    return { name: '已发布博主内容', sub: '已发布笔记素材库', empty: '' };
+  }
   function baseRows(exclude) {
     var q = STATE.q.trim().toLowerCase();
-    return ROWS.filter(function (a) {
+    return activeRows().filter(function (a) {
       if (!matchFacets(a, exclude)) return false;
       if (q && hayOf(a).indexOf(q) < 0) return false;
       return true;
@@ -242,14 +252,38 @@
     }).join('');
     var sc = $('kpiScope');
     if (sc) {
-      sc.textContent = filtersActive() || tabsActive() ? fmt(base.length) + ' 条 · 清除筛选' : fmt(base.length) + ' 条资产';
-      sc.onclick = (filtersActive() || tabsActive()) ? clearFilters : null;
-      sc.style.cursor = (filtersActive() || tabsActive()) ? 'pointer' : 'default';
+      var dm = dirMeta();
+      if (STATE.dir !== 'published') {
+        sc.textContent = dm.name + ' · 暂无数据';
+        sc.onclick = null; sc.style.cursor = 'default';
+      } else {
+        sc.textContent = filtersActive() || tabsActive() ? fmt(base.length) + ' 条 · 清除筛选' : fmt(base.length) + ' 条资产';
+        sc.onclick = (filtersActive() || tabsActive()) ? clearFilters : null;
+        sc.style.cursor = (filtersActive() || tabsActive()) ? 'pointer' : 'default';
+      }
     }
   }
 
-  /* ---------------- render: side facets ---------------- */
+  /* ---------------- render: side directory + facets ---------------- */
   function renderSide() {
+    var host = $('dirList'); if (!host || !DATA) return;
+    var dm = dirMeta();
+    var ds = $('dirScope'); if (ds) ds.textContent = dm.name;
+    var dirs = [
+      { id: 'published', name: '已发布博主内容', sub: '已发布笔记素材库', count: ROWS.length },
+      { id: 'source', name: '源素材', sub: '待接入', count: 0 },
+      { id: 'pending', name: '待发布成片', sub: '待接入', count: 0 }
+    ];
+    host.innerHTML = dirs.map(function (d) {
+      var on = STATE.dir === d.id;
+      var ct = d.id === 'published' ? fmt(d.count) + ' 条' : '—';
+      return '<div class="dir-item' + (on ? ' on' : '') + '" data-dir="' + d.id + '">' +
+        '<div class="dir-top"><span class="dir-name">' + esc(d.name) + '</span><span class="dir-ct">' + ct + '</span></div>' +
+        '<div class="dir-sub">' + esc(d.sub) + '</div></div>';
+    }).join('');
+    host.classList.remove('is-empty');
+  }
+  function renderFacets() {
     var host = $('sideList'); if (!host || !DATA) return;
     var key = STATE.sideTab;
     var exclude = {}; exclude[key] = 1;
@@ -309,7 +343,12 @@
     var fc = $('feedCount'); if (fc) fc.textContent = fmt(list.length) + ' 条';
     if (!list.length) {
       host.classList.add('is-empty');
-      host.innerHTML = '<div class="lc-state" style="column-span:all"><div class="t">当前筛选下没有素材</div><div class="d">已入库 ' + fmt(ROWS.length) + ' 条素材中，同时满足当前筛选条件的是 0 条；这不代表数据缺失。</div><div class="x" id="clearBtn">清除筛选</div></div>';
+      if (STATE.dir !== 'published') {
+        var dm = dirMeta();
+        host.innerHTML = '<div class="lc-state" style="column-span:all"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '；当前仅“已发布博主内容”有 ' + fmt(ROWS.length) + ' 条素材。</div><div class="x" id="dirBack">查看已发布博主内容</div></div>';
+      } else {
+        host.innerHTML = '<div class="lc-state" style="column-span:all"><div class="t">当前筛选下没有素材</div><div class="d">已入库 ' + fmt(activeRows().length) + ' 条素材中，同时满足当前筛选条件的是 0 条；这不代表数据缺失。</div><div class="x" id="clearBtn">清除筛选</div></div>';
+      }
       return;
     }
     host.classList.remove('is-empty');
@@ -329,6 +368,17 @@
   /* ---------------- render: rank & distribution ---------------- */
   function renderRank() {
     var box = $('rankList'); if (!box || !DATA) return;
+    var isFilter = STATE.rankTab === 'filter';
+    var fp = $('filterPane');
+    if (fp) fp.style.display = isFilter ? 'flex' : 'none';
+    box.style.display = isFilter ? 'none' : '';
+    if (isFilter) return;
+    if (STATE.dir !== 'published') {
+      var dm = dirMeta();
+      box.classList.add('is-empty');
+      box.innerHTML = '<div class="lc-state"><div class="t">' + esc(dm.name) + '目录暂无数据</div><div class="d">' + esc(dm.empty) + '。</div><div class="x" id="dirBackRank">查看已发布博主内容</div></div>';
+      return;
+    }
     if (STATE.rankTab === 'dist') {
       var base = baseRows();
       var byPlatform = {}, byType = {}, byTier = {};
@@ -375,7 +425,7 @@
   /* ---------------- render all / sync ---------------- */
   function renderAll() {
     if (!DATA) return;
-    renderKPIs(); renderSide(); renderFeed(); renderRank();
+    renderKPIs(); renderSide(); renderFacets(); renderFeed(); renderRank();
     document.querySelectorAll('#sideTabs .lc-tab').forEach(function (t) { t.classList.toggle('on', t.dataset.t === STATE.sideTab); });
     document.querySelectorAll('#boardTabs .lc-tab').forEach(function (t) { t.classList.toggle('on', t.dataset.t === STATE.boardTab); });
     document.querySelectorAll('#rankTabs .lc-tab').forEach(function (t) { t.classList.toggle('on', t.dataset.t === STATE.rankTab); });
@@ -428,7 +478,7 @@
       var facetsFound = [];
       [['sku', 'SKU线'], ['channel', '渠道'], ['month', '月份'], ['direction', '内容方向']].forEach(function (f) {
         var seen = {};
-        ROWS.forEach(function (a) {
+        activeRows().forEach(function (a) {
           var v = f[0] === 'channel' ? (a.channel || '未标注') : a[f[0]];
           if (!v) return;
           if (kw && String(v).toLowerCase().indexOf(kw) >= 0 && !seen[v]) { seen[v] = 1; facetsFound.push([f[0], v, f[1]]); }
@@ -440,8 +490,8 @@
         }).join('');
       }
       var matched = kw
-        ? ROWS.filter(function (a) { return hayOf(a).indexOf(kw) >= 0; }).slice().sort(function (a, b) { return b._like - a._like; })
-        : ROWS.slice().sort(function (a, b) { return b._like - a._like; });
+        ? activeRows().filter(function (a) { return hayOf(a).indexOf(kw) >= 0; }).slice().sort(function (a, b) { return b._like - a._like; })
+        : activeRows().slice().sort(function (a, b) { return b._like - a._like; });
       matched = matched.slice(0, 8);
       if (matched.length) {
         html += '<div class="g">' + (kw ? '内容' : '高赞内容') + '</div>' + matched.map(function (a) {
@@ -452,7 +502,7 @@
       pop.classList.add('on');
     }
     q.addEventListener('focus', renderPop);
-    q.addEventListener('input', function () { STATE.q = q.value; saveState(); renderPop(); renderKPIs(); renderSide(); renderFeed(); renderRank(); });
+    q.addEventListener('input', function () { STATE.q = q.value; saveState(); renderPop(); renderKPIs(); renderFacets(); renderFeed(); renderRank(); });
     q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pop.classList.remove('on'); q.blur(); } });
     pop.addEventListener('click', function (e) {
       var r = e.target.closest('.r'); if (!r) return;
@@ -655,7 +705,7 @@
   }
 
   /* ---------------- custom scrollbars ---------------- */
-  var SB_MAP = [['side', 'sideList'], ['board', 'feedScroll'], ['rankCard', 'rankList']];
+  var SB_MAP = [['board', 'feedScroll'], ['rankCard', 'rankList']];
   function sbAttach(cardId, elId) {
     var card = $(cardId), el = $(elId);
     if (!card || !el || el.dataset.sb) return;
@@ -766,6 +816,16 @@
         STATE.boardTab = tab;
         saveState(); closeAllPops(); renderAll();
       }
+      return;
+    }
+    var dit = e.target.closest('#dirList .dir-item[data-dir]');
+    if (dit) {
+      STATE.dir = dit.getAttribute('data-dir') || 'published';
+      saveState(); closeAllPops(); renderAll();
+      return;
+    }
+    if (e.target.closest('#dirBack') || e.target.closest('#dirBackRank')) {
+      STATE.dir = 'published'; saveState(); closeAllPops(); renderAll();
       return;
     }
     var srow = e.target.closest('#sideList .srow[data-k]');

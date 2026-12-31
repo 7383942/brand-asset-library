@@ -34,15 +34,10 @@
   <div class="grid lc-grid">
     <section class="lc-card card-hover" id="side">
       <header>
-        <span class="lc-title">筛选</span>
-        <span class="lc-tabs" id="sideTabs">
-          <span class="lc-tab on" data-t="sku">SKU线</span>
-          <span class="lc-tab" data-t="month">月份</span>
-          <span class="lc-tab" data-t="channel">渠道</span>
-          <span class="lc-tab" data-t="direction">方向</span>
-        </span>
+        <span class="lc-title">目录</span>
+        <span class="lc-sub" id="dirScope"></span>
       </header>
-      <div class="side-body"><div class="slist lc-scroll" id="sideList"></div></div>
+      <div class="side-body"><div class="dir-list lc-scroll" id="dirList"></div></div>
     </section>
 
     <section class="lc-card" id="kpiCard">
@@ -79,9 +74,21 @@
           <span class="lc-tab on" data-t="hot">点赞榜</span>
           <span class="lc-tab" data-t="new">最新</span>
           <span class="lc-tab" data-t="dist">分布</span>
+          <span class="lc-tab" data-t="filter">筛选</span>
         </span>
       </header>
-      <div class="rank-body"><div class="rlist lc-scroll" id="rankList"></div></div>
+      <div class="rank-body">
+        <div class="rlist lc-scroll" id="rankList"></div>
+        <div class="filter-pane" id="filterPane" style="display:none">
+          <span class="lc-tabs filter-tabs" id="sideTabs">
+            <span class="lc-tab on" data-t="sku">SKU线</span>
+            <span class="lc-tab" data-t="month">月份</span>
+            <span class="lc-tab" data-t="channel">渠道</span>
+            <span class="lc-tab" data-t="direction">方向</span>
+          </span>
+          <div class="slist lc-scroll" id="sideList"></div>
+        </div>
+      </div>
     </section>
   </div>
 </div>
