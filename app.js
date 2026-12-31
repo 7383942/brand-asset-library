@@ -47,7 +47,7 @@
   };
 
   var LS_KEY = 'ytal-v03-state';
-  var DATA = null, ROWS = [], ROW_BY_ID = {}, AI_DATA = { items: [], meta: { categories: [] } }, sourceOpen = true, aiCat = 'all';
+  var DATA = null, ROWS = [], ROW_BY_ID = {}, AI_DATA = { items: [], meta: { categories: [] } }, CASE_DATA = { items: [], meta: {} }, sourceOpen = true, aiCat = 'all';
   var STATE = {
     q: '', type: '', sku: '', month: '', channel: '', direction: '',
     boardTab: 'all', dir: 'source-published', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
@@ -115,12 +115,15 @@
       DATA = data;
       return Promise.all([
         fetchJSON('notes.json').catch(function () { return { notes: [] }; }),
-        fetchJSON('ai_collection.json').catch(function () { return { items: [], meta: { categories: [] } }; })
+        fetchJSON('ai_collection.json').catch(function () { return { items: [], meta: { categories: [] } }; }),
+        fetchJSON('cases.json').catch(function () { return { items: [], meta: {} }; })
       ]);
     }).then(function (bundle) {
-      var notesDoc = bundle[0], aiDoc = bundle[1];
+      var notesDoc = bundle[0], aiDoc = bundle[1], caseDoc = bundle[2];
       AI_DATA = (aiDoc && Array.isArray(aiDoc.items)) ? aiDoc : { items: [], meta: { categories: [] } };
       if (!AI_DATA.meta) AI_DATA.meta = { categories: [] };
+      CASE_DATA = (caseDoc && Array.isArray(caseDoc.items)) ? caseDoc : { items: [], meta: {} };
+      if (!CASE_DATA.meta) CASE_DATA.meta = {};
       var notesMap = {};
       ((notesDoc && notesDoc.notes) || []).forEach(function (n) { if (n && n.i) notesMap[n.i] = n; });
       if (!DATA || !DATA.rows || !DATA.meta) throw new Error('数据格式错误');
@@ -205,6 +208,7 @@
     if (STATE.dir === 'data') return { name: '达人投放数据', sub: '', empty: '' };
     if (STATE.dir === 'source-published') return { name: '博主已发布内容', sub: '源素材', empty: '该目录内容尚未接入' };
     if (STATE.dir === 'source-ai') return { name: 'AI 全网搜集', sub: '源素材', empty: '该目录内容尚未接入' };
+    if (STATE.dir === 'cases') return { name: '案例笔记库', sub: '', empty: '' };
     if (STATE.dir === 'pending') return { name: '待发布成片', sub: '待接入', empty: '该目录内容尚未接入' };
     return { name: '博主已发布内容', sub: '源素材', empty: '' };
   }
@@ -212,6 +216,7 @@
     if (STATE.dir === 'data') return '达人投放数据';
     if (STATE.dir === 'source-published') return '源素材 · 博主已发布内容';
     if (STATE.dir === 'source-ai') return '源素材 · AI 全网搜集';
+    if (STATE.dir === 'cases') return '案例笔记库';
     if (STATE.dir === 'pending') return '待发布成片';
     return '源素材 · 博主已发布内容';
   }
@@ -291,7 +296,7 @@
     var ds = $('dirScope'); if (ds) ds.textContent = dm.name;
     function itemHtml(d, cls) {
       var on = STATE.dir === d.id;
-      var ct = (d.id === 'source-ai') ? fmt((AI_DATA.items || []).length) + ' 张图' : ((d.id === 'published' || d.id === 'data' || d.id === 'source-published') ? fmt(d.count) + (d.id === 'source-published' ? ' 张图' : ' 条') : '—');
+      var ct = (d.id === 'source-ai') ? fmt((AI_DATA.items || []).length) + ' 张图' : ((d.id === 'cases') ? fmt((CASE_DATA.items || []).length) + ' 条' : ((d.id === 'published' || d.id === 'data' || d.id === 'source-published') ? fmt(d.count) + (d.id === 'source-published' ? ' 张图' : ' 条') : '—'));
       return '<div class="dir-item' + (cls ? ' ' + cls : '') + (on ? ' on' : '') + '"' + (d.toggle ? ' data-dir-toggle="' + d.toggle + '"' : ' data-dir="' + d.id + '"') + '>' +
         '<div class="dir-top"><span class="dir-name">' + esc(d.name) + '</span><span class="dir-ct">' + ct + '</span></div></div>';
     }
@@ -304,6 +309,7 @@
         '</div>';
     }
     html += '</div>';
+    html += itemHtml({ id: 'cases', name: '案例笔记库', sub: '', count: 0 });
     html += itemHtml({ id: 'pending', name: '待发布成片', sub: '待接入', count: 0 });
     html += itemHtml({ id: 'data', name: '达人投放数据', sub: '', count: ROWS.length });
     host.innerHTML = html;
@@ -482,15 +488,95 @@
     modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true');
     var img = $('aiModalImg'); if (img) img.src = '';
   }
+  function caseHay(a) {
+    return [a.seq, a.author, a.title, a.contentType, a.date, a.topicMain, a.topicMinor, a.searchWords, a.tags, a.usable, a.relevance, a.commercial].join(' ').toLowerCase();
+  }
+  function caseRows() {
+    var q = STATE.q.trim().toLowerCase();
+    var items = CASE_DATA.items || [];
+    return items.filter(function (a) {
+      if (STATE.type && a.contentType !== STATE.type) return false;
+      if (q && caseHay(a).indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function renderCaseTable() {
+    var table = $('caseTable'), meta = $('caseTableMeta'), fc = $('feedCount');
+    if (!table) return;
+    var all = CASE_DATA.items || [];
+    var list = caseRows();
+    if (fc) fc.textContent = fmt(list.length) + (list.length !== all.length ? ' / ' + fmt(all.length) : '') + ' 条';
+    if (meta) meta.textContent = '来源：LC-8498 · 高赞笔记 ' + fmt(all.length) + ' 条 · 点击行查看完整信息';
+    if (!list.length) {
+      table.innerHTML = '<tbody><tr><td colspan="14"><div class="lc-state"><div class="t">当前筛选下没有案例笔记</div><div class="d">调整搜索词或类型筛选后再查看。</div><div class="x" id="caseClear">清除筛选</div></div></td></tr></tbody>';
+      var cc = $('caseClear'); if (cc) cc.onclick = clearFilters;
+      return;
+    }
+    var head = '<thead><tr><th>序号</th><th>博主</th><th>标题</th><th>形式</th><th>发布日期</th><th class="num">点赞</th><th class="num">收藏</th><th class="num">评论</th><th class="num">转发</th><th>商业化</th><th>关联度</th><th>可做</th><th>选题方向</th><th>标签</th></tr></thead>';
+    var body = list.map(function (a) {
+      return '<tr data-case="' + esc(a.id) + '">' +
+        '<td class="seq">' + String(a.seq || 0).padStart(3, '0') + '</td>' +
+        '<td class="author" title="' + esc(a.author) + '">' + esc(a.author || '—') + '</td>' +
+        '<td class="ctitle" title="' + esc(a.title) + '">' + esc(a.title || '—') + '</td>' +
+        '<td>' + esc(a.contentType || '—') + '</td>' +
+        '<td class="mono">' + esc(a.date || '—') + '</td>' +
+        '<td class="num">' + esc(a.likes || '—') + '</td>' +
+        '<td class="num">' + esc(a.saves || '—') + '</td>' +
+        '<td class="num">' + esc(a.comments || '—') + '</td>' +
+        '<td class="num">' + esc(a.shares || '—') + '</td>' +
+        '<td>' + esc(a.commercial || '—') + '</td>' +
+        '<td>' + esc(a.relevance || '—') + '</td>' +
+        '<td>' + esc(a.usable || '—') + '</td>' +
+        '<td class="topic" title="' + esc(a.topicMain) + '">' + esc(a.topicMain || '—') + '</td>' +
+        '<td class="tags" title="' + esc(a.tags) + '">' + esc(a.tags || '—') + '</td></tr>';
+    }).join('');
+    table.innerHTML = head + '<tbody>' + body + '</tbody>';
+  }
+  function openCaseModal(id) {
+    var a = (CASE_DATA.items || []).filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    var modal = $('caseModal'); if (!modal) return;
+    var k = $('caseKicker'); if (k) k.textContent = 'LC-8498 · 案例笔记库 · #' + String(a.seq || 0).padStart(3, '0');
+    var t = $('caseTitle'); if (t) t.textContent = a.title || '（无标题）';
+    var m = $('caseMeta');
+    if (m) m.innerHTML = '<span>' + esc(a.author || '—') + '</span><span>' + esc(a.contentType || '—') + '</span><span>' + esc(a.date || '—') + '</span>' +
+      '<span>点赞 ' + esc(a.likes || '—') + ' · 收藏 ' + esc(a.saves || '—') + ' · 评论 ' + esc(a.comments || '—') + ' · 转发 ' + esc(a.shares || '—') + '</span>' +
+      '<span>商业化：' + esc(a.commercial || '—') + '</span><span>关联度：' + esc(a.relevance || '—') + '</span><span>可做素材：' + esc(a.usable || '—') + '</span>';
+    var body = $('caseBody');
+    if (body) {
+      var rows = [
+        ['内容链接', '<code>' + esc(a.url || '—') + '</code>'],
+        ['选题方向（主）', esc(a.topicMain || '—')],
+        ['次要方向', esc(a.topicMinor || '—')],
+        ['命中搜索词', esc(a.searchWords || '—')],
+        ['原始话题标签', esc(a.tags || '—')],
+        ['使用建议', esc(a.usage || '—')],
+        ['可借鉴模块', esc(a.borrow || '—')],
+        ['拍摄参考', esc(a.shootRef || '—')],
+        ['风险提示', esc(a.risk || '—')],
+        ['商业化判断依据', esc(a.commercialBasis || '—')],
+        ['判断依据', esc(a.judgeBasis || '—')]
+      ];
+      body.innerHTML = rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+    }
+    modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
+  }
+  function closeCaseModal() {
+    var modal = $('caseModal'); if (!modal) return;
+    modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true');
+  }
   function renderFeed() {
     var host = $('feed'); if (!host || !DATA) return;
     var isData = STATE.dir === 'data';
-    var dtWrap = $('dataTableWrap'), feedWrap = $('feedWrap'), sortWrap = document.querySelector('#board .sort-wrap'), btitle = $('boardTitle');
+    var isCases = STATE.dir === 'cases';
+    var dtWrap = $('dataTableWrap'), caseWrap = $('caseTableWrap'), feedWrap = $('feedWrap'), sortWrap = document.querySelector('#board .sort-wrap'), btitle = $('boardTitle');
     if (dtWrap) dtWrap.style.display = isData ? 'block' : 'none';
-    if (feedWrap) feedWrap.style.display = isData ? 'none' : 'flex';
-    if (sortWrap) sortWrap.style.display = isData ? 'none' : '';
+    if (caseWrap) caseWrap.style.display = isCases ? 'block' : 'none';
+    if (feedWrap) feedWrap.style.display = (isData || isCases) ? 'none' : 'flex';
+    if (sortWrap) sortWrap.style.display = (isData || isCases) ? 'none' : '';
     if (btitle) btitle.textContent = boardTitleOf();
     if (isData) { renderDataTable(); return; }
+    if (isCases) { renderCaseTable(); return; }
     var isAI = STATE.dir === 'source-ai';
     if (sortWrap) sortWrap.style.display = isAI ? 'none' : '';
     if (isAI) { renderAIGallery(); return; }
@@ -1018,6 +1104,10 @@
     if (rt) { STATE.rankTab = rt.dataset.t; saveState(); closeAllPops(); renderAll(); return; }
     if (e.target.closest('#aiClose')) { closeAIModal(); return; }
     if (e.target.closest('#aiModal [data-ai-close]')) { closeAIModal(); return; }
+    if (e.target.closest('#caseClose')) { closeCaseModal(); return; }
+    if (e.target.closest('#caseModal [data-case-close]')) { closeCaseModal(); return; }
+    var ctr = e.target.closest('#caseTableWrap tbody tr[data-case]');
+    if (ctr) { openCaseModal(ctr.getAttribute('data-case')); return; }
     var af = e.target.closest('#feed .ai-filter[data-ai-cat]');
     if (af) { aiCat = af.getAttribute('data-ai-cat') || 'all'; renderAIGallery(); return; }
     var ait = e.target.closest('#feed .gtile[data-ai]');
@@ -1065,7 +1155,7 @@
   }, false);
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeAIModal(); closeAllPops(); if (STATE.selected) closeDetail(); }
+    if (e.key === 'Escape') { closeAIModal(); closeCaseModal(); closeAllPops(); if (STATE.selected) closeDetail(); }
     if (e.key === 'Enter' && e.target && e.target.closest) {
       var ait = e.target.closest('#feed .gtile[data-ai]');
       if (ait) { openAIModal(ait.getAttribute('data-ai')); return; }

@@ -56,6 +56,10 @@
         <div class="data-table-meta" id="dataTableMeta"></div>
         <table class="data-table" id="dataTable"></table>
       </div>
+      <div class="data-table-wrap" id="caseTableWrap" style="display:none">
+        <div class="data-table-meta" id="caseTableMeta"></div>
+        <table class="data-table case-table" id="caseTable"></table>
+      </div>
     </section>
 
   </div>
@@ -83,6 +87,20 @@
       <h3 id="aiModalTitle"></h3>
       <div class="ai-meta" id="aiModalMeta"></div>
       <div class="ai-note" id="aiModalNote"></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="caseModal" aria-hidden="true">
+  <div class="ai-mask" data-case-close></div>
+  <div class="ai-dialog case-dialog" role="dialog" aria-modal="true" aria-label="案例笔记详情">
+    <button class="ai-x" id="caseClose" type="button" aria-label="关闭">×</button>
+    <div class="case-content">
+      <div class="ai-kicker" id="caseKicker"></div>
+      <h3 id="caseTitle"></h3>
+      <div class="ai-meta" id="caseMeta"></div>
+      <dl class="case-grid" id="caseBody"></dl>
     </div>
   </div>
 </div>
