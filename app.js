@@ -47,7 +47,7 @@
   };
 
   var LS_KEY = 'ytal-v03-state';
-  var DATA = null, ROWS = [], ROW_BY_ID = {}, AI_DATA = { items: [], meta: { categories: [] } }, sourceOpen = true;
+  var DATA = null, ROWS = [], ROW_BY_ID = {}, AI_DATA = { items: [], meta: { categories: [] } }, sourceOpen = true, aiCat = 'all';
   var STATE = {
     q: '', type: '', sku: '', month: '', channel: '', direction: '',
     boardTab: 'all', dir: 'source-published', sideTab: 'sku', rankTab: 'hot', sort: 'hot', selected: null, favs: {}
@@ -441,9 +441,17 @@
     }
     var meta = AI_DATA.meta || {};
     var cats = meta.categories || [];
-    var html = '<div class="ai-top"><div class="ai-top-t">来源：' + esc(meta.source || 'LC-8498') + ' · ' + esc(meta.sourceTitle || '') + '</div>' +
-      '<div class="ai-top-s">' + esc(meta.note || '') + ' · 共 ' + fmt(items.length) + ' 张图</div></div>';
+    if (aiCat !== 'all' && !cats.some(function (c) { return c.id === aiCat; })) aiCat = 'all';
+    var html = '<div class="ai-top"><span class="ai-top-t">来源：' + esc(meta.source || 'LC-8498') + ' · ' + esc(meta.sourceTitle || '') + '</span>' +
+      '<span class="ai-top-s">' + fmt(meta.sampleNotes || 0) + ' 条图文样本 / ' + fmt(items.length) + ' 张入板图</span></div>';
+    html += '<div class="ai-filters"><button type="button" class="ai-filter' + (aiCat === 'all' ? ' on' : '') + '" data-ai-cat="all">全部 <em>' + fmt(items.length) + '</em></button>';
     cats.forEach(function (c) {
+      var cnt = items.filter(function (x) { return x.categoryId === c.id; }).length;
+      html += '<button type="button" class="ai-filter' + (aiCat === c.id ? ' on' : '') + '" data-ai-cat="' + esc(c.id) + '">' + esc(c.short || c.name) + ' <em>' + fmt(cnt) + '</em></button>';
+    });
+    html += '</div>';
+    cats.forEach(function (c) {
+      if (aiCat !== 'all' && aiCat !== c.id) return;
       var list = items.filter(function (x) { return x.categoryId === c.id; });
       html += '<section class="ai-section"><div class="ai-cat"><span class="ai-cat-n">' + esc(c.name) + '</span><span class="ai-cat-ct">' + fmt(list.length) + ' 张</span></div>';
       if (!list.length) html += '<div class="ai-empty">' + esc(c.note || '本轮暂无该类素材') + '</div>';
@@ -1011,6 +1019,8 @@
     if (rt) { STATE.rankTab = rt.dataset.t; saveState(); closeAllPops(); renderAll(); return; }
     if (e.target.closest('#aiClose')) { closeAIModal(); return; }
     if (e.target.closest('#aiModal [data-ai-close]')) { closeAIModal(); return; }
+    var af = e.target.closest('#feed .ai-filter[data-ai-cat]');
+    if (af) { aiCat = af.getAttribute('data-ai-cat') || 'all'; renderAIGallery(); return; }
     var ait = e.target.closest('#feed .gtile[data-ai]');
     if (ait) { openAIModal(ait.getAttribute('data-ai')); return; }
     var dtr = e.target.closest('#dataTableWrap tbody tr[data-id]');
