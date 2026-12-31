@@ -202,14 +202,14 @@
     return [];
   }
   function dirMeta() {
-    if (STATE.dir === 'data') return { name: '用推已发布内容数据', sub: '每条笔记的投放数据表', empty: '' };
+    if (STATE.dir === 'data') return { name: '达人投放数据', sub: '', empty: '' };
     if (STATE.dir === 'source-published') return { name: '博主已发布内容', sub: '源素材', empty: '该目录内容尚未接入' };
     if (STATE.dir === 'source-ai') return { name: 'AI 全网搜集', sub: '源素材', empty: '该目录内容尚未接入' };
     if (STATE.dir === 'pending') return { name: '待发布成片', sub: '待接入', empty: '该目录内容尚未接入' };
     return { name: '博主已发布内容', sub: '源素材', empty: '' };
   }
   function boardTitleOf() {
-    if (STATE.dir === 'data') return '用推已发布内容数据';
+    if (STATE.dir === 'data') return '达人投放数据';
     if (STATE.dir === 'source-published') return '源素材 · 博主已发布内容';
     if (STATE.dir === 'source-ai') return '源素材 · AI 全网搜集';
     if (STATE.dir === 'pending') return '待发布成片';
@@ -293,8 +293,7 @@
       var on = STATE.dir === d.id;
       var ct = (d.id === 'source-ai') ? fmt((AI_DATA.items || []).length) + ' 张图' : ((d.id === 'published' || d.id === 'data' || d.id === 'source-published') ? fmt(d.count) + (d.id === 'source-published' ? ' 张图' : ' 条') : '—');
       return '<div class="dir-item' + (cls ? ' ' + cls : '') + (on ? ' on' : '') + '"' + (d.toggle ? ' data-dir-toggle="' + d.toggle + '"' : ' data-dir="' + d.id + '"') + '>' +
-        '<div class="dir-top"><span class="dir-name">' + esc(d.name) + '</span><span class="dir-ct">' + ct + '</span></div>' +
-        '<div class="dir-sub">' + esc(d.sub) + '</div></div>';
+        '<div class="dir-top"><span class="dir-name">' + esc(d.name) + '</span><span class="dir-ct">' + ct + '</span></div></div>';
     }
     var html = '';
     html += '<div class="dir-group">' + itemHtml({ id: 'source', name: '源素材', sub: '博主已发布内容 / AI 全网搜集', count: 0, toggle: 'source' }, 'dir-parent' + (sourceOpen ? ' open' : ''));
@@ -306,7 +305,7 @@
     }
     html += '</div>';
     html += itemHtml({ id: 'pending', name: '待发布成片', sub: '待接入', count: 0 });
-    html += itemHtml({ id: 'data', name: '用推已发布内容数据', sub: '每条笔记的投放数据表', count: ROWS.length });
+    html += itemHtml({ id: 'data', name: '达人投放数据', sub: '', count: ROWS.length });
     host.innerHTML = html;
     host.classList.remove('is-empty');
   }
