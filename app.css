@@ -228,6 +228,12 @@ body{-webkit-font-smoothing:antialiased}
 .feed-wrap .sb{right:2px;top:0;bottom:0}
 .side-body .sb,.rank-body .sb{right:2px;top:34px;bottom:8px}
 
+
+/* data directory: hide rank panel and let main content use the right column */
+.grid.data-mode{grid-template-columns:220px minmax(0,1fr)}
+.grid.data-mode #rankCard{display:none}
+.grid.data-mode #kpiCard,.grid.data-mode #board{grid-column:2}
+
 /* responsive */
 @media (max-width:1439px){
   .grid{grid-template-columns:204px minmax(0,1fr) 244px}
@@ -237,6 +243,7 @@ body{-webkit-font-smoothing:antialiased}
 }
 @media (max-width:1199px){
   .grid{grid-template-columns:190px minmax(0,1fr)}
+  .grid.data-mode{grid-template-columns:190px minmax(0,1fr)}
   #rankCard{display:none}
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .feed{column-count:3}

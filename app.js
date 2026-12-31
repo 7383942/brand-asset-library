@@ -388,6 +388,8 @@
   function renderFeed() {
     var host = $('feed'); if (!host || !DATA) return;
     var isData = STATE.dir === 'data';
+    var grid = document.querySelector('.grid');
+    if (grid) grid.classList.toggle('data-mode', isData);
     var dtWrap = $('dataTableWrap'), feedWrap = $('feedWrap'), boardTabs = $('boardTabs'), sortWrap = document.querySelector('#board .sort-wrap'), btitle = $('boardTitle');
     if (dtWrap) dtWrap.style.display = isData ? 'block' : 'none';
     if (feedWrap) feedWrap.style.display = isData ? 'none' : 'flex';
